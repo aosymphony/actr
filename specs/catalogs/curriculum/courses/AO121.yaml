@@ -51,8 +51,8 @@ modules:
     - Explain a command with subcommands as one row with its described subcommand rows (drill-down)
     - Use a stored policy in the form instead of typing every parameter
     sources:
-    - ao-fgui/README.md#the-policy-in-the-command-window-2026-10-05-policy-stage-2
-    - ao-fgui/README.md#subcommands-in-the-commands-window-2026-10-20
+    - ao-fgui/README.md#the-policy-in-the-command-window-policy-stage-2
+    - ao-fgui/README.md#subcommands-in-the-commands-window
     - ao-fgui/docs/md/processing.md#2
   - id: ao121-runs-table
     title: The runs table — history, child runs, output, acts
