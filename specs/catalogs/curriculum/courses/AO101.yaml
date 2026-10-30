@@ -13,6 +13,21 @@ modules:
 - id: ao101-m1
   title: What AO is
   lessons:
+  - id: ao101-principle
+    title: 'The AO principle: activities and parameters'
+    kind: video
+    minutes: 8
+    families: [ao, prot, pkmg, migr, wfen, fgui]
+    objectives:
+    - State the principle — every family offers a set of activities that answer "what can I do with it?", and an activity is made concrete by its parameters, nothing else
+    - Tell the three kinds of activity apart — atomic (a compiled command), compound (a workflow of commands), complex (a preset — the activity with some parameters given) — and that a card's steps are not activities
+    - Explain a parameter policy (one activity's parameters with their values, `--policy P`), a stored command (the call itself) and a schedule (only when)
+    - Show that the same activity is a CLI call, a form in the GUI's Commands window and a step of a workflow
+    sources:
+    - ao-ao/docs/md/why-we-win.md#1.1
+    - ao-ao/docs/md/steps.md
+    - ao-ao/docs/md/single-source-verb-workflows.md
+    - ao-ao/docs/md/parameters-vocabulary.md
   - id: ao101-what-is-ao
     title: AO in ten minutes
     kind: video
@@ -21,7 +36,7 @@ modules:
     objectives:
     - Say in two sentences what AO does — discover, migrate, protect, transfer and control the processing of an estate
     - Name the primary applications — protect, migrate, workflow, managed file transfer, discover — and that observability layers on top
-    - Explain that everything is invoked the same way — `aoex <verb>` or the self-service GUI
+    - Explain that everything is invoked the same way — `aoex <family> <activity>` with its parameters, or the self-service GUI
     sources:
     - ao-ao/README.md
     - ao-ao/docs/md/overview.md
@@ -126,13 +141,21 @@ modules:
     kind: quiz
     minutes: 10
     families: [ao, aoex, wfen, wlen]
-    prerequisites: [ao101-editions, ao101-cli-first-look]
+    prerequisites: [ao101-principle, ao101-editions, ao101-cli-first-look]
     objectives:
-    - Confirm the vocabulary of the course — family, product, suite, substrate, estate, edition
+    - Confirm the vocabulary of the course — activity, parameter, policy, family, product, suite, substrate, estate, edition
     sources:
     - ao-ao/docs/md/substrates-and-products.md
     quiz:
       questions:
+      - q: What does a user give to make an AO activity concrete — say, `aoex prot backup`?
+        choices:
+        - A backup job, a repository and a proxy, created with a wizard first
+        - Its parameters — on the call, or as a stored parameter policy (`--policy P`)
+        - A plan assigned to a client and a subclient
+        answer: 1
+        explain: Every family offers activities; an activity is made concrete by its parameters, nothing else. A policy is the same parameters under a name.
+        source: ao-ao/docs/md/why-we-win.md#1.1
       - q: What is a suite in AO?
         choices:
         - A product adopted for its own sake
