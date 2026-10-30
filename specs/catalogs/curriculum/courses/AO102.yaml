@@ -120,7 +120,7 @@ modules:
         - "1, 2, 3 …"
         - by timestamp only
         answer: 1
-        explain: Package ids are numbers; the timestamp format is an option of pack (`--package-id-format`).
+        explain: Package ids are numbers — 1, 2, 3 …; the spellings pkg-000001 and timestamp ids are refused by name.
         source: ao-pkmg/docs/md/data-model.md
       - q: A synthetic full is …
         choices:
