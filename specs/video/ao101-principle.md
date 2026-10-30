@@ -6,8 +6,8 @@ title: The AO principle — activities and parameters
 # The AO principle — activities and parameters
 
 The video script of lesson ao101-principle (course AO101). The facts are
-those of ao-ao/docs/md/why-we-win.md §1.1 and ao-ao/docs/md/overview.md
-(The AO principle). Each scene's `visual` block is what the video build
+those of ao-ao/docs/md/why-we-win.md §1.1, ao-ao/docs/md/overview.md
+(The AO principle) and ao-ao/docs/md/principles.md. Each scene's `visual` block is what the video build
 draws; the `at` numbers are the narration's sentences, counted from 1.
 
 ## 1. slide: One question, one answer
@@ -134,7 +134,29 @@ shots:
   caption: "started here, it is queued for the workflow engine"
 ```
 
-## 8. slide: What to remember
+## 8. slide: The principles that follow
+
+**Shows:** The principles that follow from the first, as eight cards in three columns: every surface; AO's own engines; open, provable data; families compose (the estate a family too); rights; standards as data; honesty; learnable.
+
+**Narration:** The other AO principles follow from this one. The same activity is a command line, a form, a workflow step and a scheduled job. Compound activities run on AO's own workflow engine, and every run is recorded. What AO writes can be read and proven without AO. Families compose through each other's activities, and installing AO uses the same model. Every changing activity knows who asked for it. Standards are written down as data and checked. Every claim cites its evidence, including where AO is behind. And because every family has the same shape, AO can be learned as one thing.
+
+```visual
+blocks:
+- type: cards
+  columns: 3
+  cards:
+  - {head: "every surface", body: "a command line, a form, a workflow step, a scheduled job", at: 2}
+  - {head: "AO's own engines", body: "workflows on wfen, every run recorded", at: 3}
+  - {head: "open, provable data", body: "read and proven without AO", at: 4}
+  - {head: "families compose", body: "the estate is a family too", at: 5}
+  - {head: "rights", body: "who asked, whether they may", at: 6}
+  - {head: "standards as data", body: "written down and checked", at: 7}
+  - {head: "honesty", body: "every claim cites its evidence", at: 8}
+  - {head: "learnable", body: "every family has the same shape", at: 9}
+- {type: note, text: "ao-ao/docs/md/principles.md", at: 1}
+```
+
+## 9. slide: What to remember
 
 **Shows:** Three lines: "every family offers activities — what can I do with it?"; "an activity is made concrete by its parameters, nothing else"; "one activity: a command line, a form in the GUI, a step of a workflow".
 
