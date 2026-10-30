@@ -23,7 +23,9 @@ modules:
     - Tell the three kinds of activity apart — atomic (a compiled command), compound (a workflow of commands), complex (a preset — the activity with some parameters given) — and that a card's steps are not activities
     - Explain a parameter policy (one activity's parameters with their values, `--policy P`), a stored command (the call itself) and a schedule (only when)
     - Show that the same activity is a CLI call, a form in the GUI's Commands window and a step of a workflow
+    - Name the principles that follow from it — one activity on every surface, workflows on AO's own engines, open and provable data, composable families, the estate as a family, rights and accountability, standards as data, honesty as a method, learnable by design
     sources:
+    - ao-ao/docs/md/principles.md
     - ao-ao/docs/md/why-we-win.md#1.1
     - ao-ao/docs/md/steps.md
     - ao-ao/docs/md/single-source-verb-workflows.md
@@ -96,7 +98,7 @@ modules:
     - Explain why the tiny modes of wfen and wlen are community software and what the enterprise modes add
     sources:
     - ao-ao/docs/md/editions.md#1
-    - ao-wfen/README.md#two-modes-tiny--enterprise-since-2026-10-04
+    - ao-wfen/README.md#two-modes-tiny--enterprise
     - ao-wlen/README.md
 - id: ao101-m3
   title: The two ways in
