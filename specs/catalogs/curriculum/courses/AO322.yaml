@@ -1,0 +1,122 @@
+code: AO322
+title: The workload engine in depth — clusters, placement, distributed work
+level: advanced
+track: automation
+audience: [customer, partner, staff]
+prerequisites: [AO123, AO223]
+summary: >-
+  wlen beyond one node: the cluster scheduler of the enterprise mode
+  (partitions, priorities, queues, usage), the planes that coordinate many
+  nodes (raft, nats, redb), fault tolerance by topology, placing a
+  distributed pack or restore, handing work to Slurm or HTCondor, the
+  Kubernetes operator, and workload federation.
+modules:
+- id: ao322-m1
+  title: The cluster scheduler
+  lessons:
+  - id: ao322-cluster
+    title: Partitions, nodes, queues, priorities
+    kind: lab
+    minutes: 20
+    families: [wlen]
+    objectives:
+    - Read the cluster's configuration, partitions and nodes
+    - Read the queue and the multifactor priority of waiting jobs
+    sources:
+    - ao-wlen/README.md#the-cluster-scheduler-enterprise-mode
+    - ao-wlen/docs/md/commands.md#cluster-nodes
+    lab:
+      setup:
+      - an estate with wlen in enterprise mode
+      tasks:
+      - aoex wlen cluster config
+      - aoex wlen cluster partitions
+      - aoex wlen cluster nodes
+      - aoex wlen cluster queue
+      check:
+        command: aoex wlen cluster nodes
+        proves: the cluster scheduler knows its nodes and their capacity
+  - id: ao322-against-slurm
+    title: The command set against Slurm's
+    kind: reading
+    minutes: 10
+    families: [wlen]
+    objectives:
+    - Map wlen's verbs onto Slurm's (submit, run, sched, job hold, release, requeue, cancel)
+    - Explain when wlen hands work to an existing Slurm or HTCondor instead of placing it itself
+    sources:
+    - ao-wlen/README.md#the-command-set-against-slurms
+    - ao-ao/docs/md/editions.md#1
+  - id: ao322-topology
+    title: Fault tolerance by topology
+    kind: reading
+    minutes: 12
+    families: [wlen, wfen]
+    objectives:
+    - Explain crash-fault tolerance by topology and the coordination planes
+    sources:
+    - ao-wlen/README.md#fault-tolerance-by-topology-cft-bft-by-conversion
+    - ao-wlen/docs/md/topology.md
+    - ao-ao/docs/md/clustering-the-engines.md
+- id: ao322-m2
+  title: Distributed work
+  lessons:
+  - id: ao322-distributed-pack
+    title: A distributed pack and restore
+    kind: reading
+    minutes: 15
+    families: [pkmg, ctnr, wlen]
+    objectives:
+    - Explain the four distribution strategies of pack and the locked invariants
+    - Place a restore's containers on N nodes, capacity-weighted
+    sources:
+    - ao-pkmg/docs/md/commands.md#14
+    - ao-ctnr/README.md
+  - id: ao322-k8op
+    title: AO on Kubernetes — the operator
+    kind: reading
+    minutes: 10
+    families: [k8op]
+    objectives:
+    - Explain the AoPackage custom resource and what it reconciles into — Deployment and Service, Job, CronJob, Indexed Job
+    sources:
+    - ao-k8op/README.md
+    - ao-k8op/docs/md/master.md
+  - id: ao322-federation
+    title: Workload federation across sites
+    kind: reading
+    minutes: 8
+    families: [wlfd]
+    status: planned
+    planned: >-
+      ao-wlfd (workload federation) is declared PLANNED in REPOS.toml; its
+      commands are not built beyond the first surface.
+    objectives:
+    - Federate workload across sites
+    sources:
+    - ao-wlfd/README.md
+  - id: ao322-quiz
+    title: The workload engine — check yourself
+    kind: quiz
+    minutes: 6
+    families: [wlen]
+    prerequisites: [ao322-cluster, ao322-against-slurm]
+    objectives:
+    - Confirm the workload engine concepts
+    sources:
+    - ao-wlen/README.md
+    quiz:
+      questions:
+      - q: How many work units does the tiny mode of wlen run at once on its one node?
+        choices: ["at most 64", "unlimited", "at most 4"]
+        answer: 0
+        explain: The tiny mode is one node, at most 64 work units at once.
+        source: ao-wlen/README.md
+      - q: What does AO charge for in the enterprise workload story?
+        choices:
+        - the right to schedule work at all
+        - integration with the workload manager a site already runs (Slurm, Kubernetes, HTCondor)
+        - each job
+        answer: 1
+        explain: The tiny engines are community; the commercial line is integration with the site's scheduler.
+        source: ao-ao/docs/md/editions.md#1

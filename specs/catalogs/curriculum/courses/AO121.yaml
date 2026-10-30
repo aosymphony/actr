@@ -1,0 +1,183 @@
+code: AO121
+title: Operating AO from the GUI
+level: operator
+track: platform
+audience: [customer, partner, staff]
+prerequisites: [AO101]
+summary: >-
+  The family GUI as an operator uses it: logging in, starting a command from
+  its form, following the run in the runs table and acting on it, reading
+  chains and packages, the configuration window, documents and the AI
+  window. Every run the GUI starts is queued for the workflow engine; the
+  GUI never runs a command itself.
+modules:
+- id: ao121-m1
+  title: Getting in
+  lessons:
+  - id: ao121-login
+    title: Logging in — the layered login and the account icon
+    kind: video
+    minutes: 8
+    families: [fgui, user]
+    objectives:
+    - Explain the layered login — the ao family's icon logs in for every family GUI on the host, a family's icon for that family, an area's icon for that area; most specific wins
+    - Read the account icon — red without a login, the account's initial after
+    - Explain that the AI window's account is the remote provider account, not the AO account
+    sources:
+    - ao-fgui/README.md
+    - ao-fgui/docs/md/processing.md#7
+  - id: ao121-reaching
+    title: Where the GUIs listen — ports and the estate
+    kind: reading
+    minutes: 6
+    families: [fgui, ao]
+    objectives:
+    - Find a family's GUI from the canonical port map
+    - Explain that a family GUI is branded per family and shows that family's cards
+    sources:
+    - ao-fgui/README.md#ports--one-canonical-map-user-ruled
+    - ao-ao/docs/md/reaching-the-gui.md
+- id: ao121-m2
+  title: Commands and runs
+  lessons:
+  - id: ao121-command-form
+    title: The command window — parameters, policies, subcommands
+    kind: video
+    minutes: 12
+    families: [fgui]
+    prerequisites: [ao121-login]
+    objectives:
+    - Start a command from its card's form — parameters grouped source, target, connection, workflow, workload, policy
+    - Explain a command with subcommands as one row with its described subcommand rows (drill-down)
+    - Use a stored policy in the form instead of typing every parameter
+    sources:
+    - ao-fgui/README.md#the-policy-in-the-command-window-2026-10-05-policy-stage-2
+    - ao-fgui/README.md#subcommands-in-the-commands-window-2026-10-20
+    - ao-fgui/docs/md/processing.md#2
+  - id: ao121-runs-table
+    title: The runs table — history, child runs, output, acts
+    kind: video
+    minutes: 12
+    families: [fgui, wfen]
+    prerequisites: [ao121-command-form]
+    objectives:
+    - Read a run's row — elapsed, cpu, max RSS, status — and its live output
+    - Find a run's child runs under its row (a sub-workflow is a child run with its own id, journal and record)
+    - Use the run's acts — rerun from a step, skip, force OK, hold and release
+    sources:
+    - ao-fgui/README.md
+    - ao-fgui/docs/md/processing.md#3
+    - ao-wfen/docs/md/processing.md#2
+    - ao-fgui/docs/md/gap-analysis.md
+  - id: ao121-run-a-demo
+    title: Run the protection demo from the GUI
+    kind: lab
+    minutes: 30
+    families: [fgui, prot, wfen]
+    prerequisites: [ao121-runs-table, ao102-demo-walkthrough]
+    objectives:
+    - Start demo-prot-ba-re-vf-1 from the prot GUI's example group and follow its child runs
+    - Find the run's report and the history of the run on the command line
+    sources:
+    - ao-prot/docs/md/demo-prot-ba-re-vf.md
+    lab:
+      setup:
+      - an installed prot family with its GUI, and the 2 GB of free space the 1 GB demo needs
+      tasks:
+      - In the prot GUI open the example group and start demo-prot-ba-re-vf-1
+      - Follow the run in the runs table; open the child runs backup-full, backup-delta, restore and verify-restore
+      - aoex wfen history list --limit 5
+      check:
+        command: aoex wfen history list --limit 20
+        expect-output: demo-prot-ba-re-vf-1
+        proves: the demo ran through the workflow engine and its run is in the engine's history
+- id: ao121-m3
+  title: Reading what AO holds
+  lessons:
+  - id: ao121-chains-window
+    title: Chains, packages and parquet in the GUI
+    kind: video
+    minutes: 10
+    families: [fgui, pkmg]
+    prerequisites: [ao102-chains-and-packages]
+    objectives:
+    - Explain that chains are discovered, not declared — the daemon scans its chain roots
+    - Open a chain, its packages and what a package holds
+    - Read a parquet file's footer and rows in the Parquet window
+    sources:
+    - ao-fgui/docs/md/processing.md#5
+    - ao-fgui/README.md
+  - id: ao121-configuration
+    title: The Configuration window
+    kind: video
+    minutes: 10
+    families: [fgui, cfgs]
+    objectives:
+    - Find a setting in the twelve groups and read its value, source and scope
+    - Explain global, product and own values, a FORCED global value, and resetting to the inherited one
+    sources:
+    - ao-fgui/README.md
+    - ao-ao/docs/md/configuration.md#2
+  - id: ao121-documents-ai
+    title: Documents and the AI window
+    kind: reading
+    minutes: 8
+    families: [fgui]
+    objectives:
+    - Open a family's documents in the Documents window
+    - Explain that the AI assistant proposes command lines and never runs them
+    sources:
+    - ao-fgui/docs/md/processing.md#6
+    - ao-fgui/docs/md/processing.md#8
+  - id: ao121-providers-view
+    title: The Providers view of every family
+    kind: video
+    minutes: 8
+    families: [fgui, prvd]
+    status: planned
+    planned: >-
+      The estate view providers × families and a Providers entry in every
+      family GUI are queued, not built; today the Providers view is in the
+      devops group, over a checkout, for developers and admins
+      (ao-fgui/README.md, devops group).
+    objectives:
+    - Find which providers serve a family and their state
+    sources:
+    - ao-fgui/README.md
+    - ao-prvd/README.md
+  - id: ao121-quiz
+    title: Operating from the GUI — check yourself
+    kind: quiz
+    minutes: 8
+    families: [fgui, wfen]
+    prerequisites: [ao121-runs-table, ao121-configuration]
+    objectives:
+    - Confirm how the GUI starts, shows and acts on runs
+    sources:
+    - ao-fgui/README.md
+    quiz:
+      questions:
+      - q: What happens when you submit a command in the GUI?
+        choices:
+        - The GUI runs it in the browser
+        - It is queued for the workflow engine, which runs it
+        - It is sent to a support engineer
+        answer: 1
+        explain: A run is a request in the family's queue that a workflow daemon takes.
+        source: ao-fgui/README.md
+      - q: Where do you find the steps of the demo that ran as sub-workflows?
+        choices:
+        - As child runs under the demo's row in the runs table
+        - Only in a log file
+        - Nowhere; sub-workflows are hidden
+        answer: 0
+        explain: A sub-workflow is a child run with its own id, journal and record, linked to its parent.
+        source: ao-prot/docs/md/demo-prot-ba-re-vf.md
+      - q: A value marked FORCED in the global configuration …
+        choices:
+        - can be overridden by any family
+        - holds over every family's own value
+        - applies only to the ao family
+        answer: 1
+        explain: A forced global value beats product, suite and family values.
+        source: ao-ao/docs/md/configuration.md#2

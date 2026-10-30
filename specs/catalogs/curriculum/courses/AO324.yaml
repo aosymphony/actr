@@ -1,0 +1,94 @@
+code: AO324
+title: Standards, conformance and evidence
+level: advanced
+track: operations
+audience: [customer, partner, sales, staff]
+prerequisites: [AO224]
+summary: >-
+  What AO can prove to an auditor: the standards catalogue (DORA, NIS-2,
+  BSI C5, GoBD, ISO/IEC 27001 and more) and how families reference its
+  requirements; the conformance matrix of every family; running the tests a
+  claim names into a sealed evidence record; the auditor's report per
+  standard — and what a proof does not prove.
+modules:
+- id: ao324-m1
+  title: The catalogue
+  lessons:
+  - id: ao324-standards
+    title: The standards catalogue and requirement references
+    kind: lab
+    minutes: 12
+    families: [stnd]
+    objectives:
+    - List standards in force at a date, filtered by jurisdiction or tag
+    - Resolve a reference like eu-dora:art-12 to its standard, edition and requirement
+    sources:
+    - ao-stnd/README.md
+    - ao-stnd/docs/md/references.md
+    lab:
+      setup:
+      - an installed stnd family (the catalogue is compiled in)
+      tasks:
+      - aoex stnd list --jurisdiction eu --tag backup
+      - aoex stnd resolve eu-dora:art-12
+      check:
+        command: aoex stnd resolve eu-dora:art-12
+        expect-output: art-12
+        proves: a requirement reference resolves to the catalogue's requirement
+- id: ao324-m2
+  title: Conformance and proof
+  lessons:
+  - id: ao324-conformance
+    title: The conformance matrix
+    kind: lab
+    minutes: 15
+    families: [stnd, prot]
+    prerequisites: [ao324-standards]
+    objectives:
+    - Read prot's rows of the matrix — requirement, feature or gap, met, partial or gap, claim or tested
+    - Explain why a feature without tests is reported as a claim
+    sources:
+    - ao-stnd/docs/md/conformance.md
+    - ao-ao/docs/md/conformance-matrix.md
+    lab:
+      setup:
+      - an installed stnd family and the families it reads
+      tasks:
+      - aoex stnd conformance --family prot --standard eu-dora
+      check:
+        command: aoex stnd conformance --family prot --output json
+        proves: prot's conformance claims resolve against the catalogue
+  - id: ao324-prove-report
+    title: Evidence records and the auditor's report
+    kind: reading
+    minutes: 12
+    families: [stnd]
+    prerequisites: [ao324-conformance]
+    objectives:
+    - Explain `prove` — the tests a feature names run into a sealed evidence record
+    - Explain `report` — every requirement of one standard with its features, evidence, proof and gaps
+    - Explain `verify-record` and what a proof does and does not prove
+    sources:
+    - ao-stnd/docs/md/conformance.md
+  - id: ao324-quiz
+    title: Conformance — check yourself
+    kind: quiz
+    minutes: 6
+    families: [stnd]
+    prerequisites: [ao324-prove-report]
+    objectives:
+    - Confirm the evidence model
+    sources:
+    - ao-stnd/README.md
+    quiz:
+      questions:
+      - q: A feature claims eu-dora:art-12 and names no tests. How does the matrix report it?
+        choices: [proven, a claim, a gap]
+        answer: 1
+        explain: A feature without tests is a claim and is reported as one.
+        source: ao-stnd/README.md
+      - q: Does ao-stnd assess an estate against a standard?
+        choices: [yes, no — it is a catalogue; assessing an estate is a compliance product's job]
+        answer: 1
+        explain: stnd is the catalogue, not the compliance product.
+        source: ao-stnd/README.md

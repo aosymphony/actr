@@ -1,0 +1,137 @@
+code: AO102
+title: Protection and packaging — an introduction
+level: introduction
+track: protection
+audience: [customer, partner, sales, staff]
+prerequisites: [AO101]
+summary: >-
+  How AO protects data and brings it back. Protect (prot) composes the pack /
+  unpack substrate (pkmg) under policy: backup is pack, restore is unpack,
+  archive is pack with retention, recover is a restore with verification. The
+  course explains chains and packages, full, delta and synthetic packages,
+  and why a chain can be verified offline — and shows the volume demo that
+  proves it.
+modules:
+- id: ao102-m1
+  title: Protect
+  lessons:
+  - id: ao102-prot-intro
+    title: Protect in one picture — backup, restore, archive, recover
+    kind: video
+    minutes: 8
+    families: [prot, pkmg]
+    objectives:
+    - Map the four verbs onto the substrate — backup = pack, restore = unpack, archive = pack with retention, recover = restore + verification
+    - Explain that retention and the 3-2-1-1-0 redundancy policy are two independent axes prot applies
+    - Tell a filesystem backup (walked and packed directly) from a logical asset backup (the asset's own tool produces a consistent stream that pkmg packs)
+    sources:
+    - ao-prot/README.md
+    - ao-prot/docs/md/commands.md#3
+    - ao-prot/docs/md/demo-prot-ba-re-vf.md
+  - id: ao102-what-prot-protects
+    title: What prot protects — filesystems, databases, VMs, Kubernetes, storage
+    kind: reading
+    minutes: 12
+    families: [prot, snap, extr]
+    prerequisites: [ao102-prot-intro]
+    objectives:
+    - Name the restore subcommands — restore fs, db, vm, k8s, storage — and what each targets
+    - Say which restore targets are refused today (vm and k8s have no emit writer) and which work (db through the vendor driver, storage through the ONTAP REST API)
+    - Explain that a snapshot (snap) holds a source still while it is read
+    sources:
+    - ao-prot/docs/md/commands.md#restore-db-restore-vm-restore-k8s-restore-storage
+    - ao-snap/README.md
+- id: ao102-m2
+  title: Chains and packages
+  lessons:
+  - id: ao102-chains-and-packages
+    title: Chains and packages
+    kind: video
+    minutes: 10
+    families: [pkmg, pkcm, ctnr]
+    prerequisites: [ao102-prot-intro]
+    objectives:
+    - Explain a chain — a directory that contains `chain.meta` and its packages, recognised by its content, any name (`chain` preferred)
+    - Explain packages numbered 1, 2, 3 …, each a full or a delta, and the synthetic full made without reading the source
+    - Explain containers (the content of a package) and the one package-meta file written last
+    - Explain why a chain can be verified offline — content addressing and a Merkle tree, signatures and seals
+    sources:
+    - ao-pkmg/README.md
+    - ao-pkmg/docs/md/data-model.md#2
+    - ao-pkmg/docs/md/data-model.md#3
+    - ao-pkcm/README.md
+    - ao-ctnr/README.md
+  - id: ao102-check-vs-verify
+    title: Check and verify — two different questions
+    kind: reading
+    minutes: 8
+    families: [pkmg, pkcm]
+    prerequisites: [ao102-chains-and-packages]
+    objectives:
+    - Explain `pkcm check` — is the target a chain of this source, is the mode possible, are the needed packages there — read-only, before a run
+    - Explain `pkmg chain verify` — is this a chain, and its state — and `pkcm verify` — integrity, signatures, restorability of the packages
+    sources:
+    - ao-pkcm/README.md
+    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+- id: ao102-m3
+  title: Seeing it work
+  lessons:
+  - id: ao102-demo-walkthrough
+    title: The volume demo — backup, five changes, delta, restore, verify
+    kind: video
+    minutes: 12
+    families: [prot, pkmg, util, wfen]
+    prerequisites: [ao102-chains-and-packages]
+    objectives:
+    - Follow the demo's steps — housekeeping, test data, a fresh chain, backup full, five recorded changes, backup delta, the delta proved against the changes, restore, verify, the report
+    - Explain that every family step runs as a child run of the demo's run, listed under it in the runs window
+    - Explain why the 1 GB size is enough — variety of files, not volume, decides what a backup must get right
+    sources:
+    - ao-prot/docs/md/demo-prot-ba-re-vf.md
+    - ao-prot/specs/example/wf/demo-prot-ba-re-vf-1.yaml
+  - id: ao102-quiz
+    title: Protection and packaging — check yourself
+    kind: quiz
+    minutes: 10
+    families: [prot, pkmg, pkcm]
+    prerequisites: [ao102-check-vs-verify, ao102-demo-walkthrough]
+    objectives:
+    - Confirm the protection vocabulary — chain, package, full, delta, synthetic, check, verify
+    sources:
+    - ao-prot/README.md
+    quiz:
+      questions:
+      - q: What makes an archive an archive rather than a backup?
+        choices: [It is written to tape, A retention policy, It is encrypted]
+        answer: 1
+        explain: Archive is pack with a retention policy — retention is what makes it archiving.
+        source: ao-prot/README.md
+      - q: How does prot back up a filesystem?
+        choices:
+        - With its own packer
+        - "`aoex prot backup` is a card over `aoex pkmg pack`, with every parameter of pack"
+        - Through a vendor backup product
+        answer: 1
+        explain: Backup is pack and restore is unpack.
+        source: ao-prot/docs/md/demo-prot-ba-re-vf.md
+      - q: How are the packages of a chain numbered?
+        choices:
+        - "pkg-000001, pkg-000002 …"
+        - "1, 2, 3 …"
+        - by timestamp only
+        answer: 1
+        explain: Package ids are numbers; the timestamp format is an option of pack (`--package-id-format`).
+        source: ao-pkmg/docs/md/data-model.md
+      - q: A synthetic full is …
+        choices:
+        - a full package made from a package's view without reading the source
+        - a full backup of a synthetic test tree
+        - a delta that is renamed
+        answer: 0
+        explain: pkmg synthesize manufactures a full from the chain alone.
+        source: ao-pkmg/docs/md/commands.md#the-command-surface-index
+      - q: Which command answers "is this directory a chain, and in which state" and writes nothing?
+        choices: [aoex pkmg chain init, aoex pkmg chain verify, aoex pkcm finalize]
+        answer: 1
+        explain: chain verify is read-only and exits by the chain's state; chain init creates a chain only when there is none.
+        source: ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init

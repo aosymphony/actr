@@ -1,0 +1,173 @@
+code: AO103
+title: The product families — a tour
+level: introduction
+track: products
+audience: [customer, partner, sales, staff]
+prerequisites: [AO101]
+summary: >-
+  The applications beyond protection, one lesson each at introduction level:
+  discovery, migration, the workflow and workload engines, monitoring and
+  observability, managed file transfer, document management, the IT suite
+  (ictp) and the enterprise asset management suite (eamp), and the shared
+  services every family uses — accounts, configuration, providers, standards
+  and documentation. Each lesson says what is built and what is declared but
+  not yet built.
+modules:
+- id: ao103-m1
+  title: Know, move and run
+  lessons:
+  - id: ao103-discover
+    title: Discover — read-only discovery of an estate
+    kind: video
+    minutes: 8
+    families: [disc, crwl]
+    objectives:
+    - Explain that discovery is read-only and emits assets into the canonical AO asset model
+    - Name the layers — infrastructure, application, data — and the two ways it runs (per-product discoverers, the HTTP-discoverer registry)
+    - Tell discovery (disc) from the filesystem walkers (crwl) that pack and discovery both use
+    sources:
+    - ao-disc/README.md
+    - ao-crwl/README.md
+  - id: ao103-migrate
+    title: Migrate — any-to-any, by pair and phase
+    kind: video
+    minutes: 8
+    families: [migr, extr, trfm, emit]
+    objectives:
+    - Explain a migration pair from the catalog and its phases — initial, delta, cutover
+    - Explain that pure data movement composes pack / unpack, and that system migration adds extract → transform → emit
+    - Name what trfm does — lift a tool's definition into an intermediate representation and lower it into another
+    sources:
+    - ao-migr/README.md
+    - ao-trfm/README.md
+  - id: ao103-engines
+    title: The two engines — workflow (wfen) and workload (wlen)
+    kind: video
+    minutes: 10
+    families: [wfen, wlen]
+    objectives:
+    - Explain the split — wfen decides WHAT runs and in which order, wlen decides WHERE a unit of work runs and with what
+    - "Explain that a step with `runner: ssh | slurm | htcondor` is handed to wlen, which places it on that backend"
+    - Name the two modes of each engine — tiny (open source, one node, capped) and enterprise
+    sources:
+    - ao-wfen/README.md
+    - ao-wlen/README.md
+- id: ao103-m2
+  title: Watch, transfer and keep
+  lessons:
+  - id: ao103-monitor-observe
+    title: Monitoring (moni) and observability (obsv)
+    kind: reading
+    minutes: 10
+    families: [moni, obsv]
+    objectives:
+    - Tell monitoring (checks against thresholds on the current reading, a health state, the problem lifecycle) from observability (history of metrics, logs and traces)
+    - Explain that moni is bound to AO's asset graph instead of a hand-typed host inventory
+    - Explain that obsv keeps telemetry in its own time-series store and pushes manifests to Grafana, Perses and others
+    sources:
+    - ao-moni/README.md
+    - ao-obsv/README.md
+  - id: ao103-mftr
+    title: Managed file transfer (mftr)
+    kind: reading
+    minutes: 8
+    families: [mftr]
+    objectives:
+    - Explain partner onboarding with signed self-service tokens and the hash-chained audit trail
+    - Name the protocol drivers that are wired, and explain that a declared but unwired protocol refuses by name (`not_yet_wired`)
+    sources:
+    - ao-mftr/README.md
+    - ao-mftr/docs/md/why-we-win.md#4
+  - id: ao103-dmsp
+    title: Document management (dmsp)
+    kind: reading
+    minutes: 8
+    families: [dmsp]
+    objectives:
+    - Explain libraries, document types, documents and their immutable versions, check-out and check-in
+    - Explain the hash-chained audit trail and the full-text search trimmed by read rights
+    sources:
+    - ao-dmsp/README.md
+- id: ao103-m3
+  title: The suites
+  lessons:
+  - id: ao103-ictp
+    title: The IT suite — asset, service and lifecycle management
+    kind: reading
+    minutes: 10
+    families: [ictp, asip, svip, lcit]
+    objectives:
+    - Name the suite's parts — asip (asset management), svip (service management), lcit (content and patch lifecycle)
+    - Explain lcit's flow — repositories, content views, environments, promotion, patch plan and apply
+    - Say what is library code only today (the ictp integration layer persists nothing yet)
+    sources:
+    - ao-ictp/README.md
+    - ao-asip/README.md
+    - ao-lcit/README.md
+  - id: ao103-eamp
+    title: The enterprise asset management suite (eamp)
+    kind: reading
+    minutes: 10
+    families: [eamp, asph, plnt, mntc, work, wlph]
+    objectives:
+    - Explain the thirteen products of the discipline and which five ship (asph, plnt, mntc, work, wlph)
+    - Read the discipline matrix — asset, service, workload for the physical and the IT estate
+    sources:
+    - ao-eamp/README.md
+- id: ao103-m4
+  title: The shared services
+  lessons:
+  - id: ao103-shared-services
+    title: Accounts, configuration, providers, standards, documentation
+    kind: video
+    minutes: 12
+    families: [user, cfgs, prvd, stnd, docs]
+    objectives:
+    - Explain the account plane (ao-user) — users with roles, MFA, service accounts, sessions — and segregation of duties
+    - Explain cfgs — every family's settings changed by the same rules in the GUI and on the command line
+    - Explain providers (prvd) — one outside system declared beside the code in each family that serves it
+    - Explain stnd — the standards catalogue families reference by requirement id — and docs, the documentation tooling
+    sources:
+    - ao-user/README.md
+    - ao-cfgs/README.md
+    - ao-prvd/README.md
+    - ao-stnd/README.md
+    - ao-docs/README.md
+  - id: ao103-quiz
+    title: The product families — check yourself
+    kind: quiz
+    minutes: 10
+    families: [disc, migr, wfen, wlen, moni, obsv, eamp]
+    prerequisites: [ao103-shared-services]
+    objectives:
+    - Place each family by what it does
+    sources:
+    - ao-ao/README.md
+    quiz:
+      questions:
+      - q: Which engine decides WHERE a unit of work runs and with which resources?
+        choices: [wfen, wlen, ctpl]
+        answer: 1
+        explain: wlen is the workload engine; wfen decides what runs and in which order.
+        source: ao-wlen/README.md
+      - q: What does monitoring (moni) answer that observability (obsv) does not?
+        choices:
+        - What happened over the last month
+        - Is it healthy now, and who needs to act
+        - Which dashboards exist
+        answer: 1
+        explain: moni runs checks on the current reading and walks the problem lifecycle; obsv answers from history.
+        source: ao-moni/README.md
+      - q: Discovery (disc) …
+        choices:
+        - changes the systems it scans to install agents
+        - reads source systems without touching them and emits assets into the AO asset model
+        - is the same family as the filesystem walkers
+        answer: 1
+        explain: Discovery is read-only; the walkers live in crwl.
+        source: ao-disc/README.md
+      - q: How many of the thirteen eamp products ship today?
+        choices: ["thirteen", "five", "none"]
+        answer: 1
+        explain: asph, plnt, mntc, work and wlph ship; the other eight are declared before they are built.
+        source: ao-eamp/README.md

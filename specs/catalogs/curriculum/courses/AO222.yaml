@@ -1,0 +1,143 @@
+code: AO222
+title: Accounts, rights and segregation of duties
+level: administrator
+track: platform
+audience: [customer, partner, staff]
+prerequisites: [AO221]
+summary: >-
+  The account plane: users with roles and MFA, service accounts for work no
+  person started, sessions, external identity, rights per object, and
+  segregation of duties — conflicting duties refused, four eyes on
+  destructive commands, recertification of accounts.
+modules:
+- id: ao222-m1
+  title: Accounts and roles
+  lessons:
+  - id: ao222-accounts
+    title: Users, roles, MFA and sessions
+    kind: video
+    minutes: 12
+    families: [user]
+    objectives:
+    - Explain the user store, roles as sets of permissions in the roles file, and the default roles
+    - Explain the two factors — password and TOTP — and stateless sessions revoked everywhere on logout
+    sources:
+    - ao-user/README.md
+    - ao-user/docs/md/maintaining-roles.md
+  - id: ao222-whoami
+    title: Who am I, and may I?
+    kind: lab
+    minutes: 10
+    families: [user]
+    prerequisites: [ao222-accounts]
+    objectives:
+    - Show the logged-in account, its roles and permissions
+    - List the roles and their permissions
+    - Ask whether an account may do something, and why or why not
+    sources:
+    - ao-user/docs/md/commands.md
+    lab:
+      setup:
+      - an estate with accounts enrolled, logged in with `aoex user login`
+      tasks:
+      - aoex user whoami
+      - aoex user role list
+      check:
+        command: aoex user role list --output json
+        expect-output: operator
+        proves: the roles file is read and its roles (operator among them) are listed with their permissions
+  - id: ao222-service-accounts
+    title: Service accounts for automation
+    kind: reading
+    minutes: 10
+    families: [user, wfen]
+    objectives:
+    - Explain a service account — no password, no interactive login, a key file is the only way in, admin refused
+    - Create, rotate and drop one; explain which schedules run under one
+    sources:
+    - ao-user/docs/md/commands.md
+    - ao-ao/docs/md/rights-management.md#5
+  - id: ao222-external-identity
+    title: Login options and external identity
+    kind: reading
+    minutes: 10
+    families: [user, fgui]
+    objectives:
+    - List the login options of an area or family
+    - Explain external identity providers next to the local form
+    sources:
+    - ao-user/docs/md/external-identity.md
+- id: ao222-m2
+  title: Rights and duties
+  lessons:
+  - id: ao222-rights
+    title: Rights per object — grants, denies and the scope tree
+    kind: reading
+    minutes: 15
+    families: [user, wfen, wlen]
+    objectives:
+    - Explain subjects, permissions, roles, grants and denies over the scope tree of object ids
+    - Explain the two choke points — admission in wfen once per run, wlen verifying before it places work
+    sources:
+    - ao-ao/docs/md/rights-management.md#2
+    - ao-ao/docs/md/rights-management.md#4
+  - id: ao222-sod
+    title: Segregation of duties — conflicts, four eyes, recertification
+    kind: video
+    minutes: 12
+    families: [user]
+    prerequisites: [ao222-rights]
+    objectives:
+    - Explain conflicting duties in the roles file and where they are refused
+    - Walk an approval — request, grant by another account, the run with `--approval`; no self-approval
+    - Review the accounts and record a recertification decision
+    - Explain the command-line check modes off, warn (default) and enforce
+    sources:
+    - ao-user/README.md#segregation-of-duties
+  - id: ao222-approval-lab
+    title: Four eyes on a destructive command
+    kind: lab
+    minutes: 15
+    families: [user]
+    prerequisites: [ao222-sod]
+    objectives:
+    - Request an approval, have a second account grant it, list the approvals
+    sources:
+    - ao-user/README.md#segregation-of-duties
+    lab:
+      setup:
+      - two enrolled accounts, one holding `approve`
+      tasks:
+      - aoex user approval request --for "aoex prot housekeeping prune-execute" --reason training
+      - (second account) aoex user approval grant <id>
+      - aoex user approval list
+      check:
+        command: aoex user approval list --output json
+        proves: the approval is recorded and listed for the requester
+  - id: ao222-quiz
+    title: Accounts and rights — check yourself
+    kind: quiz
+    minutes: 8
+    families: [user]
+    prerequisites: [ao222-sod]
+    objectives:
+    - Confirm the account and duty rules
+    sources:
+    - ao-user/README.md
+    quiz:
+      questions:
+      - q: Can an administrator approve their own request?
+        choices: [yes, no — no self-approval, an administrator neither]
+        answer: 1
+        explain: Four eyes holds for every account, admin included.
+        source: ao-user/README.md#segregation-of-duties
+      - q: What is the default mode of the command-line rights check?
+        choices: ["off", "warn — never refuses, logs a refusal", "enforce"]
+        answer: 1
+        explain: AO_ACCESS_CLI defaults to warn.
+        source: ao-user/README.md#segregation-of-duties
+      - q: How does a service account log in?
+        choices: [with a password and TOTP, with its key file only, through the GUI]
+        answer: 1
+        explain: No password, no authenticator, no interactive login — the key file is the only way in.
+        source: ao-user/README.md

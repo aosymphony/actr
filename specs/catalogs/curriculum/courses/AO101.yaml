@@ -1,0 +1,169 @@
+code: AO101
+title: AO Introduction — the platform, its families and its estate
+level: introduction
+track: platform
+audience: [customer, partner, sales, staff]
+summary: >-
+  What AO is: an asset-lifecycle platform driven from one CLI (`aoex`) or one
+  GUI, shipped as a fleet of families. The course explains the families and
+  how they are classified (products, suites, substrates and their kinds), the
+  estate an installation is, the editions, and the two ways in: the command
+  line and the GUI.
+modules:
+- id: ao101-m1
+  title: What AO is
+  lessons:
+  - id: ao101-what-is-ao
+    title: AO in ten minutes
+    kind: video
+    minutes: 10
+    families: [ao]
+    objectives:
+    - Say in two sentences what AO does — discover, migrate, protect, transfer and control the processing of an estate
+    - Name the primary applications — protect, migrate, workflow, managed file transfer, discover — and that observability layers on top
+    - Explain that everything is invoked the same way — `aoex <verb>` or the self-service GUI
+    sources:
+    - ao-ao/README.md
+    - ao-ao/docs/md/overview.md
+  - id: ao101-families
+    title: Families, repos and the fleet
+    kind: reading
+    minutes: 15
+    families: [ao, aoex]
+    prerequisites: [ao101-what-is-ao]
+    objectives:
+    - Explain that AO ships as a family of independent repos, one Cargo workspace each, and that ao is the family root
+    - Find a family's README, its docs/md documents and its command reference
+    - Explain that `aoex` resolves a verb to an `aoex-<family>` binary and passes the arguments through
+    sources:
+    - ao-ao/README.md
+    - ao-aoex/README.md
+    - ao-ao/docs/md/overview.md#the-fleet-in-one-map
+  - id: ao101-taxonomy
+    title: Products, suites and substrates
+    kind: video
+    minutes: 12
+    families: [ao]
+    prerequisites: [ao101-families]
+    objectives:
+    - Tell a product (adopted for its own sake), a suite (an umbrella of member products, no records of its own) and a substrate (built into others) apart
+    - Name the six substrate kinds — library, service, operation, model, platform, tool — with one example each
+    - Read a family's classification line, for example "substrate · operation of pkmg"
+    sources:
+    - ao-ao/docs/md/substrates-and-products.md
+    - ao-ao/REPOS.toml
+- id: ao101-m2
+  title: The estate and the editions
+  lessons:
+  - id: ao101-estate
+    title: The estate — assets, state and status
+    kind: reading
+    minutes: 15
+    families: [ao]
+    prerequisites: [ao101-taxonomy]
+    objectives:
+    - Tell an asset from the estate it belongs to
+    - Explain the estate / state / status trichotomy and measured versus stated values
+    - Explain the estate diff and the convergence and migration workflows that act on it
+    sources:
+    - ao-ao/docs/md/estate-concept.md#1
+    - ao-ao/docs/md/estate-concept.md#2
+    - ao-ao/docs/md/estate-concept.md#5
+  - id: ao101-editions
+    title: Editions — Community, Professional, Enterprise
+    kind: video
+    minutes: 8
+    families: [ao, wfen, wlen]
+    prerequisites: [ao101-taxonomy]
+    objectives:
+    - Explain that an edition is a named bundle of entitlements over one codebase — no per-edition builds
+    - Name the three axes — scale, breadth, governance — and what each edition adds
+    - Explain why the tiny modes of wfen and wlen are community software and what the enterprise modes add
+    sources:
+    - ao-ao/docs/md/editions.md#1
+    - ao-wfen/README.md#two-modes-tiny--enterprise-since-2026-10-04
+    - ao-wlen/README.md
+- id: ao101-m3
+  title: The two ways in
+  lessons:
+  - id: ao101-cli-first-look
+    title: The command line — `aoex` and its families
+    kind: lab
+    minutes: 15
+    families: [aoex]
+    prerequisites: [ao101-families]
+    objectives:
+    - List the installed families with `aoex plugin list`
+    - Find which binary a verb resolves to with `aoex plugin path`
+    - Read a family's help as a subcommand (`aoex pkmg help`, `aoex pkmg pack --help`)
+    sources:
+    - ao-aoex/README.md#surfaces
+    lab:
+      setup:
+      - an installed AO estate and a shell with `aoex` on PATH
+      tasks:
+      - aoex plugin list
+      - aoex plugin path pkmg
+      - aoex pkmg pack --help
+      check:
+        command: aoex plugin path pkmg
+        proves: the executor finds the pkmg family's binary — the CLI path into the estate works
+  - id: ao101-gui-first-look
+    title: The GUI — one shell for every family
+    kind: video
+    minutes: 10
+    families: [fgui]
+    prerequisites: [ao101-families]
+    objectives:
+    - Explain that one daemon and one frontend give every family its GUI, branded per family
+    - Name the main surfaces — Commands, Runs, Configuration — and what the devops group adds
+    - Explain that a command started in the GUI is queued for the workflow engine, never run by the GUI itself
+    sources:
+    - ao-fgui/README.md
+    - ao-fgui/docs/md/master.md
+  - id: ao101-quiz
+    title: AO Introduction — check yourself
+    kind: quiz
+    minutes: 10
+    families: [ao, aoex, wfen, wlen]
+    prerequisites: [ao101-editions, ao101-cli-first-look]
+    objectives:
+    - Confirm the vocabulary of the course — family, product, suite, substrate, estate, edition
+    sources:
+    - ao-ao/docs/md/substrates-and-products.md
+    quiz:
+      questions:
+      - q: What is a suite in AO?
+        choices:
+        - A product adopted for its own sake
+        - An umbrella composing member products that keeps no records of its own
+        - A library compiled into other families
+        answer: 1
+        explain: A suite composes its members (eamp, ictp) and owns no register.
+        source: ao-ao/REPOS.toml
+      - q: Which substrate kind is pkmg (pack / unpack)?
+        choices: [library, operation, model, tool]
+        answer: 1
+        explain: pkmg, pkcm, ctnr, crwl, frze, extr, trfm, emit and snap are operations of the data plane.
+        source: ao-ao/docs/md/substrates-and-products.md
+      - q: What does `aoex pkmg pack` do before anything is packed?
+        choices:
+        - Nothing — aoex is the packer
+        - aoex resolves `pkmg` to the `aoex-pkmg` binary and passes the arguments through
+        - aoex asks the GUI to run it
+        answer: 1
+        explain: aoex is a kubectl-style dispatcher with no product dependencies.
+        source: ao-aoex/README.md
+      - q: Which edition axis covers RBAC, the control plane, WORM retention and approvals?
+        choices: [Scale, Breadth, Governance]
+        answer: 2
+        explain: Governance is the third axis of the edition model.
+        source: ao-ao/docs/md/editions.md#1
+      - q: The tiny modes of wfen and wlen are …
+        choices:
+        - a time-limited trial of the enterprise modes
+        - community software, free, and a permanent answer for sites that never outgrow them
+        - only available in the Enterprise edition
+        answer: 1
+        explain: The tiny engines are ruled pure community; the commercial line is integration with the scheduler a site already runs.
+        source: ao-ao/docs/md/editions.md#1

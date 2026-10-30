@@ -1,0 +1,114 @@
+code: AO323
+title: Migration projects — pairs, plans, phases and the four verbs
+level: advanced
+track: data
+audience: [customer, partner, staff]
+prerequisites: [AO226]
+summary: >-
+  Running a migration with migr: choosing a pair from the catalog,
+  instantiating it as a plan, running its phases (initial, delta, cutover),
+  and what happens underneath — discover, extract, transform, emit, with
+  pack / unpack (or backup / restore, archive / restore) moving the data —
+  and lifting another scheduler's workflows with trfm.
+modules:
+- id: ao323-m1
+  title: Pairs and plans
+  lessons:
+  - id: ao323-catalog
+    title: The migration catalog — pairs and their step workflows
+    kind: lab
+    minutes: 12
+    families: [migr]
+    objectives:
+    - List the migration pairs and the step workflows `run` selects
+    - Show one pair binding
+    sources:
+    - ao-migr/docs/md/commands.md#1
+    lab:
+      setup:
+      - an installed migr family
+      tasks:
+      - aoex migr catalog list
+      - aoex migr catalog get <pair-id>
+      check:
+        command: aoex migr catalog list
+        proves: the migration catalog of this installation is readable
+  - id: ao323-plan-run
+    title: A plan and its phases — initial, delta, cutover
+    kind: reading
+    minutes: 15
+    families: [migr, micv]
+    prerequisites: [ao323-catalog]
+    objectives:
+    - Instantiate a pair as a tenant-scoped plan and validate a plan file
+    - Run a phase with `aoex migr run --kind --source --target --phase`, a dry run first
+    - Explain the cutover and its helper family micv
+    sources:
+    - ao-migr/README.md
+    - ao-migr/docs/md/commands.md#2
+    - ao-micv/README.md
+- id: ao323-m2
+  title: Underneath a migration
+  lessons:
+  - id: ao323-four-verbs
+    title: discover → extract → transform → emit
+    kind: video
+    minutes: 12
+    families: [migr, disc, extr, trfm, emit]
+    objectives:
+    - Explain the four verb kinds composing as a pipe with emit as the IO subsystem
+    - Tell structure categories (six steps) from data categories (four)
+    sources:
+    - ao-migr/docs/md/four-verb-workflow.md#1
+    - ao-migr/docs/md/four-verb-workflow.md#2
+  - id: ao323-trfm
+    title: Lifting a scheduler's jobs with trfm
+    kind: lab
+    minutes: 15
+    families: [trfm]
+    objectives:
+    - List the (category, product) pairs the build links, with their lift and lower drivers
+    - Explain a transform — lift a native body into the category IR, lower it into another product
+    sources:
+    - ao-trfm/README.md
+    - ao-migr/docs/md/automic-migration.md
+    lab:
+      setup:
+      - an installed trfm family
+      tasks:
+      - aoex trfm list
+      check:
+        command: aoex trfm list
+        proves: the lift and lower drivers of this build are listed
+  - id: ao323-data-movement
+    title: Data movement by policy — pack/unpack, backup/restore, archive/restore
+    kind: reading
+    minutes: 10
+    families: [migr, prot, pkmg]
+    objectives:
+    - Explain how retention and the 3-2-1-1-0 policy choose how the data moves
+    sources:
+    - ao-migr/README.md
+    - ao-prot/README.md
+  - id: ao323-quiz
+    title: Migration — check yourself
+    kind: quiz
+    minutes: 6
+    families: [migr, trfm]
+    prerequisites: [ao323-four-verbs]
+    objectives:
+    - Confirm the migration model
+    sources:
+    - ao-migr/README.md
+    quiz:
+      questions:
+      - q: Which family renders an IR back into a vendor-native workflow body?
+        choices: [extr, trfm (lower), emit]
+        answer: 1
+        explain: trfm lifts a native body into the IR and lowers the IR into another product's body.
+        source: ao-trfm/README.md
+      - q: Which phases does `aoex migr run` take?
+        choices: ["initial | delta | cutover", "full | incremental", "plan | apply"]
+        answer: 0
+        explain: A migration runs its phases initial, delta and cutover.
+        source: ao-migr/README.md

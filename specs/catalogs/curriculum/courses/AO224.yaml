@@ -1,0 +1,170 @@
+code: AO224
+title: Protection administration — policies, retention, archive, governance
+level: administrator
+track: protection
+audience: [customer, partner, staff]
+prerequisites: [AO124, AO223]
+summary: >-
+  Running protection as a service: protection policies with their entries,
+  retention and housekeeping (plan, execute, prune), long-term archive with
+  legal holds, seals and tape, governance checks and evidence export, the
+  ransomware scan of a package, and the volume demos as acceptance tests.
+modules:
+- id: ao224-m1
+  title: Policies
+  lessons:
+  - id: ao224-policies
+    title: Protection policies — the protected assets as a named object
+    kind: reading
+    minutes: 15
+    families: [prot]
+    objectives:
+    - Explain a protection policy — defaults and entries, one per protected source
+    - Explain every command's default policy, named like the command, and the precedence
+    - Set a policy and get its stored versions
+    sources:
+    - ao-prot/docs/md/policies.md#the-structure
+    - ao-prot/docs/md/policies.md#precedence
+    - ao-prot/docs/md/policies.md#setting-and-getting-policies
+  - id: ao224-policy-lab
+    title: Store a backup policy and read it back
+    kind: lab
+    minutes: 15
+    families: [prot]
+    prerequisites: [ao224-policies]
+    objectives:
+    - Store a protection policy with one entry and read its stored yaml
+    sources:
+    - ao-prot/docs/md/policies.md#setting-and-getting-policies
+    lab:
+      setup:
+      - the tree of ao124-testdata in ${LAB}/src
+      tasks:
+      - aoex prot policy set --name lab-home --command backup --source ${LAB}/src --target ${LAB}/chain
+      - aoex prot policy get --name lab-home
+      check:
+        command: aoex prot policy get --name lab-home
+        proves: the policy is stored under its name with a version and can be used as `--policy lab-home`
+- id: ao224-m2
+  title: Retention and archive
+  lessons:
+  - id: ao224-housekeeping
+    title: Housekeeping — plan, execute, prune
+    kind: video
+    minutes: 12
+    families: [prot]
+    objectives:
+    - Build a reviewable housekeeping plan (read-only) by an age-based retention rule
+    - Execute it (logical-delete markers, idempotent), then prune after the grace period (irreversible, confirmed)
+    - Explain how a legal hold keeps packages and what they read from
+    sources:
+    - ao-prot/docs/md/commands.md#housekeeping
+    - ao-prot/docs/md/commands.md#archive
+  - id: ao224-housekeeping-lab
+    title: A housekeeping plan under a legal hold
+    kind: lab
+    minutes: 15
+    families: [prot]
+    prerequisites: [ao224-housekeeping, ao124-legal-hold]
+    objectives:
+    - Build a plan over a chain that carries a hold and find the held packages reported as under legal hold
+    sources:
+    - ao-prot/docs/md/commands.md#archive
+    lab:
+      setup:
+      - the held chain of ao124-legal-hold in ${LAB}/chain
+      tasks:
+      - aoex prot housekeeping plan --chain-root ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json
+      check:
+        command: aoex prot housekeeping plan --chain-root ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json
+        proves: a plan is built read-only; the held packages stay in it as kept
+  - id: ao224-archive
+    title: Long-term archive — seal, tape, audit
+    kind: reading
+    minutes: 12
+    families: [prot, pkmg]
+    objectives:
+    - Seal a chain with a timestamp authority and check the seals with `audit verify`
+    - Move packages older than a threshold to tape or a WORM vault (`archive tape`)
+    - Read the chain's audits — index, runs, history, verify, immutability
+    sources:
+    - ao-prot/docs/md/commands.md#archive
+    - ao-prot/docs/md/commands.md#audit
+- id: ao224-m3
+  title: Governance and acceptance
+  lessons:
+  - id: ao224-governance
+    title: Governance checks and the evidence pack
+    kind: lab
+    minutes: 12
+    families: [prot]
+    objectives:
+    - Find stale recovery points, empty chains and unprotected policy entries
+    - Export the evidence pack for an auditor
+    sources:
+    - ao-prot/docs/md/commands.md#5
+    lab:
+      setup:
+      - an estate with at least one protected chain
+      tasks:
+      - aoex prot governance check --max-age-hours 26
+      - aoex prot governance violations
+      check:
+        command: aoex prot governance check --max-age-hours 26
+        proves: the protected estate meets the recovery-point age the administrator requires
+  - id: ao224-scan
+    title: The change scan of a package — ransomware signals
+    kind: reading
+    minutes: 8
+    families: [prot]
+    objectives:
+    - Explain `prot scan` — change, rename and entropy signals between a package and the one before, and its verdict
+    sources:
+    - ao-prot/docs/md/commands.md#5
+  - id: ao224-demos
+    title: The volume demos as acceptance tests
+    kind: lab
+    minutes: 45
+    families: [prot, pkmg, wfen, util]
+    prerequisites: [ao224-housekeeping]
+    objectives:
+    - Run demo-prot-ba-sy-ba-re-vf (backup, synthesize, backup, restore, verify) and read its report
+    - Explain why each demo is self-contained — its own test data, chain and restore area — and generated from one template
+    sources:
+    - ao-prot/docs/md/demo-prot-ba-sy-ba-re-vf.md
+    - ao-prot/specs/example/wf/demo-prot-ba-sy-ba-re-vf-1.yaml
+    lab:
+      setup:
+      - an installed prot family and the free space the demo's size needs
+      tasks:
+      - Start demo-prot-ba-sy-ba-re-vf-1 from the prot GUI's example group
+      - aoex wfen history list --limit 5
+      check:
+        command: aoex wfen history list --limit 20
+        expect-output: demo-prot-ba-sy-ba-re-vf-1
+        proves: the acceptance demo ran through the engine and is in its history (its report holds the verdicts)
+  - id: ao224-quiz
+    title: Protection administration — check yourself
+    kind: quiz
+    minutes: 8
+    families: [prot]
+    prerequisites: [ao224-archive, ao224-governance]
+    objectives:
+    - Confirm retention, holds and governance
+    sources:
+    - ao-prot/docs/md/commands.md
+    quiz:
+      questions:
+      - q: Which housekeeping step is irreversible?
+        choices: [plan, execute, prune-execute]
+        answer: 2
+        explain: execute writes logical-delete markers; prune-execute removes package directories and needs --confirm.
+        source: ao-prot/docs/md/commands.md#housekeeping
+      - q: What does `governance check` report as `stale-recovery-point`?
+        choices:
+        - a chain whose newest package is older than the threshold
+        - a package with a broken signature
+        - a policy without a name
+        answer: 0
+        explain: Medium past the threshold, High past twice the threshold.
+        source: ao-prot/docs/md/commands.md#5

@@ -1,0 +1,184 @@
+code: AO123
+title: Running work — the workflow and workload engines for operators
+level: operator
+track: automation
+audience: [customer, partner, staff]
+prerequisites: [AO101, AO122]
+summary: >-
+  What an operator does with runs: find them in the history, read a run and
+  its child runs, answer a run that waits, hold and release, rerun from a
+  step, resume a failed run; the schedules and the queues; the workload
+  engine's jobs and nodes; and the alerts the engines raise.
+modules:
+- id: ao123-m1
+  title: Runs
+  lessons:
+  - id: ao123-history
+    title: The run history — list, get, logs, report
+    kind: lab
+    minutes: 15
+    families: [wfen]
+    objectives:
+    - List the recent runs, show one run with its completed steps, show its per-step messages
+    - Write a run and its child runs as a markdown report
+    sources:
+    - ao-wfen/docs/md/commands.md#4
+    - ao-wfen/docs/md/commands.md#10.6
+    lab:
+      setup:
+      - an estate where at least one command has run (AO121's demo lab, or any command)
+      tasks:
+      - aoex wfen history list --limit 10
+      - aoex wfen history get <run-id>
+      - aoex wfen history logs <run-id>
+      - aoex wfen history report <run-id> --out ${LAB}/report.md
+      check:
+        command: aoex wfen history list --limit 10
+        proves: the operator reads the engine's run history
+  - id: ao123-child-runs
+    title: Child runs — sub-workflows with their own record
+    kind: reading
+    minutes: 8
+    families: [wfen]
+    objectives:
+    - Explain that only a sub-workflow (a composable command) becomes a child run, and that an atomic command is a step of the run itself
+    - Follow parent_run_id and children between a run and its child runs
+    sources:
+    - ao-wfen/docs/md/processing.md#3.1
+    - ao-prot/docs/md/demo-prot-ba-re-vf.md
+  - id: ao123-operate
+    title: Hold, release, skip, rerun, resume
+    kind: video
+    minutes: 12
+    families: [wfen, fgui]
+    prerequisites: [ao123-history]
+    objectives:
+    - Hold a run (a queued request stays in its queue) and release it
+    - Skip a step not started yet, rerun from a step with changed values, resume a failed run at its failed step
+    - Do the same from the runs table's act pull-down
+    sources:
+    - ao-wfen/docs/md/commands.md#10.7
+    - ao-wfen/specs/run/cli/cli.yaml
+  - id: ao123-waits
+    title: Runs that wait — approvals, questions and messages
+    kind: reading
+    minutes: 10
+    families: [wfen]
+    prerequisites: [ao123-operate]
+    objectives:
+    - "Explain an approval step and the question a run asks (`on-failure: ask`)"
+    - Explain how a message (`aoex wfen message send`) releases a net that waits for it
+    sources:
+    - ao-wfen/docs/md/processing.md#3.3
+    - ao-wfen/docs/md/commands.md#10.12
+- id: ao123-m2
+  title: Schedules and queues
+  lessons:
+  - id: ao123-schedules
+    title: Schedules — a command with its own schedule
+    kind: lab
+    minutes: 12
+    families: [wfen, pkmg]
+    objectives:
+    - List the schedules and the commands each one runs
+    - Explain that a scheduled job is the command itself with its schedule and its scheduled parameters (pkmg synthesize nightly)
+    - Read the calendars and the SLAs of the scheduler
+    sources:
+    - ao-wfen/docs/md/commands.md#10.8
+    - ao-pkmg/docs/md/commands.md#the-command-surface-index
+    lab:
+      setup:
+      - an estate with the pkmg family installed
+      tasks:
+      - aoex wfen schedule list
+      - aoex wfen calendar list
+      - aoex wfen sla list
+      check:
+        command: aoex wfen schedule list
+        expect-output: synthesize
+        proves: the scheduler holds pkmg's own nightly synthesize schedule, as its card declares
+  - id: ao123-queues
+    title: Queues and the engines that serve them
+    kind: lab
+    minutes: 10
+    families: [wfen]
+    objectives:
+    - List the queues and what waits in each
+    - List the engines beating on the queues, their slots and what is in use
+    sources:
+    - ao-wfen/docs/md/commands.md#10.4
+    - ao-wfen/docs/md/commands.md#10.5
+    lab:
+      setup:
+      - an installed estate with the workflow daemon running
+      tasks:
+      - aoex wfen queue list
+      - aoex wfen daemons
+      check:
+        command: aoex wfen daemons
+        proves: the operator sees which workflow engines serve the queues
+- id: ao123-m3
+  title: The workload engine and the alerts
+  lessons:
+  - id: ao123-wlen
+    title: Jobs, nodes and worklists in wlen
+    kind: lab
+    minutes: 12
+    families: [wlen]
+    objectives:
+    - Show the workload engine's jobs and one job's status
+    - Hold and release a job
+    - Show a worklist's counts — items, done, failed, drained
+    sources:
+    - ao-wlen/README.md#usage
+    - ao-wlen/docs/md/commands.md
+    lab:
+      setup:
+      - an installed estate (wlen is always installed with ao)
+      tasks:
+      - aoex wlen jobs
+      - aoex wlen job status --job <job-id>
+      check:
+        command: aoex wlen jobs
+        proves: the operator reads the workload engine's job records
+  - id: ao123-alerts
+    title: Alerts and notifications from the engines
+    kind: reading
+    minutes: 8
+    families: [wfen, ao]
+    prerequisites: [ao122-notify]
+    objectives:
+    - Explain which events the engines raise and how the shared notifier of family ao delivers them
+    sources:
+    - ao-ao/docs/md/notifications.md
+    - ao-wfen/docs/md/gap-analysis.md
+  - id: ao123-quiz
+    title: Running work — check yourself
+    kind: quiz
+    minutes: 8
+    families: [wfen, wlen]
+    prerequisites: [ao123-operate, ao123-schedules]
+    objectives:
+    - Confirm the operator's verbs on runs
+    sources:
+    - ao-wfen/docs/md/commands.md
+    quiz:
+      questions:
+      - q: A run failed at step 7 of 12. Which verb continues it at step 7 without redoing 1–6?
+        choices: [aoex wfen resume, aoex wfen workflow run, aoex wfen queue submit]
+        answer: 0
+        explain: resume continues a failed run at its failed step.
+        source: ao-wfen/docs/md/commands.md#10.7
+      - q: Which steps become child runs?
+        choices:
+        - every step
+        - sub-workflows (composable commands); an atomic command is a step of the run itself
+        - only failed steps
+        answer: 1
+        explain: Only composable commands become child runs.
+        source: ao-wfen/docs/md/processing.md#3.1
+      - q: Where is the nightly synthesize of pkmg defined?
+        choices: [in a crontab, in its own card (scheduled), in the GUI only]
+        answer: 1
+        explain: The card carries its own schedule; `aoex wfen schedule list` shows it.
+        source: ao-pkmg/docs/md/commands.md#the-command-surface-index

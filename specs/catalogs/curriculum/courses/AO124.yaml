@@ -1,0 +1,232 @@
+code: AO124
+title: Backup and restore operations
+level: operator
+track: protection
+audience: [customer, partner, staff]
+prerequisites: [AO102, AO122]
+summary: >-
+  Hands-on protection, in a lab directory of your own: make a test tree,
+  back it up full, change it with recorded steps, back up the delta and
+  prove it found exactly those changes, restore and verify byte for byte,
+  then place and release a legal hold. Every lab is graded by a read-only
+  aoex command.
+modules:
+- id: ao124-m1
+  title: The first chain
+  lessons:
+  - id: ao124-testdata
+    title: A test tree that has every kind of file
+    kind: lab
+    minutes: 15
+    families: [util]
+    objectives:
+    - Generate a test tree whose layout the parameters define — size, file count, depth, file kinds, links
+    - Explain why a seed makes the tree reproducible
+    sources:
+    - ao-util/README.md
+    - ao-prot/docs/md/demo-prot-ba-re-vf.md#the-two-sizes
+    lab:
+      setup:
+      - mkdir -p ${LAB}
+      tasks:
+      - aoex util testdata --target ${LAB}/src --tree-size 200M --tree-files 5000 --tree-seed 1 --need-free-gb 1
+      - aoex util testdata report --target ${LAB}/src
+      check:
+        command: aoex util testdata report --target ${LAB}/src
+        proves: the tree exists and the test-data tool knows its base — the starting point of every later lab
+  - id: ao124-backup-full
+    title: Back up full — your first chain
+    kind: lab
+    minutes: 15
+    families: [prot, pkmg]
+    prerequisites: [ao124-testdata]
+    objectives:
+    - Back up a directory into a new chain with `aoex prot backup --mode full`
+    - Check the result is a chain with `aoex pkmg chain verify`
+    sources:
+    - ao-prot/docs/md/commands.md#backup
+    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+    lab:
+      setup:
+      - the tree of ao124-testdata in ${LAB}/src
+      tasks:
+      - aoex prot backup --source ${LAB}/src --target ${LAB}/chain --mode full
+      - aoex pkmg chain verify --source ${LAB}/chain
+      check:
+        command: aoex pkmg chain verify --source ${LAB}/chain
+        proves: the backup wrote a chain — exit 0 is the state `chain`
+  - id: ao124-backup-delta
+    title: Change the tree, back up the delta, prove it
+    kind: lab
+    minutes: 20
+    families: [prot, pkmg, util]
+    prerequisites: [ao124-backup-full]
+    objectives:
+    - Apply recorded change steps — modify, add, delete, rename, attrs
+    - Back up the delta onto the chain
+    - Prove the delta recorded exactly the changes the tree reports
+    sources:
+    - ao-prot/docs/md/demo-prot-ba-re-vf.md#what-the-demo-shows
+    lab:
+      setup:
+      - the chain of ao124-backup-full in ${LAB}/chain
+      tasks:
+      - aoex util testdata change --target ${LAB}/src --step modify
+      - aoex util testdata change --target ${LAB}/src --step add
+      - aoex util testdata change --target ${LAB}/src --step delete
+      - aoex prot backup --source ${LAB}/src --target ${LAB}/chain --mode delta
+      check:
+        command: aoex util testdata check --target ${LAB}/src --chain ${LAB}/chain
+        proves: the delta's recorded crawl diff equals the tree's own change report — nothing missed, nothing extra
+- id: ao124-m2
+  title: Getting it back
+  lessons:
+  - id: ao124-restore-verify
+    title: Restore the head and verify it twice
+    kind: lab
+    minutes: 20
+    families: [prot, pkmg]
+    prerequisites: [ao124-backup-delta]
+    objectives:
+    - Restore the chain's head into an empty directory
+    - Verify the restore against the chain (entry for entry) and against the source tree (byte for byte)
+    sources:
+    - ao-prot/docs/md/commands.md#restore
+    - ao-prot/docs/md/demo-prot-ba-re-vf.md#what-the-demo-shows
+    lab:
+      setup:
+      - the chain of ao124-backup-delta in ${LAB}/chain
+      tasks:
+      - aoex prot restore --source ${LAB}/chain --target ${LAB}/restore
+      - aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
+      check:
+        command: aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
+        proves: the restore is the head of the chain and equals the source tree in every path, type, size, mode, mtime, link and byte
+  - id: ao124-selective-restore
+    title: Restore only some paths
+    kind: reading
+    minutes: 8
+    families: [pkmg, prot]
+    prerequisites: [ao124-restore-verify]
+    objectives:
+    - Restore selected paths with `--source-paths` or `--source-paths-file`
+    - Restore an older package than the head with `--package-id`
+    sources:
+    - ao-pkmg/docs/md/commands.md#the-command-surface-index
+  - id: ao124-restorable
+    title: Is the chain restorable? — without restoring
+    kind: lab
+    minutes: 10
+    families: [pkcm]
+    prerequisites: [ao124-backup-delta]
+    objectives:
+    - Prove every package, container and file a restore of the head would touch is present
+    - Tell this existence proof from a full re-hash (`--full`)
+    sources:
+    - ao-pkcm/README.md
+    lab:
+      setup:
+      - the chain of ao124-backup-delta in ${LAB}/chain
+      tasks:
+      - aoex pkcm verify --source ${LAB}/chain --restorable true
+      check:
+        command: aoex pkcm verify --source ${LAB}/chain --restorable true
+        proves: everything a restore of the head needs is in the chain
+- id: ao124-m3
+  title: Holding and inspecting
+  lessons:
+  - id: ao124-legal-hold
+    title: Place and release a legal hold
+    kind: lab
+    minutes: 12
+    families: [prot]
+    prerequisites: [ao124-backup-full]
+    objectives:
+    - Place a legal hold on a chain with a case id and a reason
+    - List the holds; release one — it stays recorded with who released it
+    - Explain what a hold blocks — housekeeping, pruning, retention expiry and `chain init --fresh`
+    sources:
+    - ao-prot/docs/md/commands.md#archive
+    lab:
+      setup:
+      - the chain of ao124-backup-full in ${LAB}/chain
+      tasks:
+      - aoex prot archive hold --source ${LAB}/chain --case-id LAB-1 --reason training
+      - aoex prot archive hold --source ${LAB}/chain --list true
+      check:
+        command: aoex prot archive hold --source ${LAB}/chain --list true
+        expect-output: LAB-1
+        proves: the hold is recorded with the chain under its case id
+  - id: ao124-audit
+    title: The chain's audit — history and integrity
+    kind: lab
+    minutes: 10
+    families: [prot]
+    prerequisites: [ao124-backup-delta]
+    objectives:
+    - Show the chain's package history
+    - Verify the chain's integrity with the audit command
+    sources:
+    - ao-prot/docs/md/commands.md#audit
+    lab:
+      setup:
+      - the chain of ao124-backup-delta in ${LAB}/chain
+      tasks:
+      - aoex prot audit verify --source ${LAB}/chain
+      check:
+        command: aoex prot audit verify --source ${LAB}/chain
+        proves: the chain's integrity holds — audit verify exits non-zero on a failure
+  - id: ao124-restore-vm-k8s
+    title: Restoring a VM or a Kubernetes namespace
+    kind: lab
+    minutes: 30
+    families: [prot, emit]
+    status: planned
+    planned: >-
+      `aoex prot restore vm` and `restore k8s` are refused today — there is
+      no emit writer for vm or k8s (ao-prot/docs/md/commands.md, rst-rcv).
+    objectives:
+    - Restore a VM's recovery point into a hypervisor and a namespace into a cluster
+    sources:
+    - ao-prot/docs/md/commands.md#rst-rcv
+    lab:
+      setup:
+      - a hypervisor or a cluster to restore into
+      tasks:
+      - aoex prot restore vm --source ${LAB}/catalog --package-id 1 --target vsphere://vcenter/restored
+      check:
+        command: aoex prot recovery list lab
+        proves: (planned)
+  - id: ao124-quiz
+    title: Backup and restore — check yourself
+    kind: quiz
+    minutes: 8
+    families: [prot, pkmg]
+    prerequisites: [ao124-restore-verify, ao124-legal-hold]
+    objectives:
+    - Confirm the operator's protection verbs
+    sources:
+    - ao-prot/docs/md/commands.md
+    quiz:
+      questions:
+      - q: Which command proves a restore equals the source tree byte for byte?
+        choices:
+        - aoex pkmg chain verify
+        - aoex pkmg verify --reference <source>
+        - aoex prot history list
+        answer: 1
+        explain: verify checks the restore against the chain and, with --reference, against the source tree itself.
+        source: ao-prot/docs/md/demo-prot-ba-re-vf.md#what-the-demo-shows
+      - q: While a legal hold stands on a chain, `housekeeping execute` with a plan naming a held package …
+        choices: [deletes it anyway, refuses (E409), asks for confirmation]
+        answer: 1
+        explain: Housekeeping keeps held packages and refuses a plan that names one.
+        source: ao-prot/docs/md/commands.md#archive
+      - q: "`pkcm verify --restorable true` proves …"
+        choices:
+        - every byte re-hashes correctly
+        - every package, container and file a restore would touch is present
+        - the signatures are valid
+        answer: 1
+        explain: Restorable is an existence and coverage proof, not a content re-hash (`--full`).
+        source: ao-pkcm/README.md

@@ -1,0 +1,107 @@
+code: AO225
+title: Monitoring and observability administration
+level: administrator
+track: operations
+audience: [customer, partner, staff]
+prerequisites: [AO221]
+summary: >-
+  Keeping the estate healthy: moni's checks, triggers, health states and the
+  problem lifecycle bound to the asset graph, the platform board, the
+  standing watches; obsv's manifests (dashboards, alert rules, views), its
+  own time-series store and the adapters to Grafana and others.
+modules:
+- id: ao225-m1
+  title: Monitoring
+  lessons:
+  - id: ao225-moni-model
+    title: Checks, health states and problems
+    kind: video
+    minutes: 12
+    families: [moni]
+    objectives:
+    - Explain checks against thresholds on the current reading, the health state per asset, availability and SLA
+    - Walk the problem lifecycle — open, notify, acknowledge, escalate, resolve
+    sources:
+    - ao-moni/README.md#the-model
+    - ao-moni/docs/md/processing.md
+  - id: ao225-checks-lab
+    title: The checks of an estate file and the problems they would open
+    kind: lab
+    minutes: 15
+    families: [moni]
+    prerequisites: [ao225-moni-model]
+    objectives:
+    - List the checks and triggers of an estate file
+    - Evaluate the estate and list the problems that would be open
+    sources:
+    - ao-moni/docs/md/commands.md
+    lab:
+      setup:
+      - an estate file of moni (its configs name the shipped packs)
+      tasks:
+      - aoex moni check list --file <estate.yaml>
+      - aoex moni problem list --file <estate.yaml>
+      check:
+        command: aoex moni daemon status --all
+        proves: the monitoring family reads the host's daemons, the first input of the platform board
+  - id: ao225-standing
+    title: Standing watches and the platform board
+    kind: reading
+    minutes: 10
+    families: [moni, fgui]
+    objectives:
+    - Explain standing watches (start, stop, status, auto) and the platform watch that opens daemon-down problems
+    - Read the monitoring window of the GUI
+    sources:
+    - ao-moni/README.md#the-ao-daemons
+    - ao-fgui/docs/md/processing.md#8a
+- id: ao225-m2
+  title: Observability
+  lessons:
+  - id: ao225-obsv-manifests
+    title: Dashboards, alert rules and views as manifests
+    kind: reading
+    minutes: 12
+    families: [obsv]
+    objectives:
+    - Explain manifests — validated, PromQL syntax-checked, stored — and the adapters that push them out
+    - Explain obsv's own time-series store, its ingest listener and per-metric retention
+    sources:
+    - ao-obsv/README.md
+    - ao-obsv/docs/md/commands.md
+  - id: ao225-logs-tracing
+    title: Logs and traces
+    kind: reading
+    minutes: 8
+    families: [moni, obsv]
+    status: planned
+    planned: >-
+      Log collection and distributed tracing are gaps in the monitoring
+      matrix (ao-moni/docs/md/gap-analysis.md, rows C2 and C3: missing).
+    objectives:
+    - Collect and search logs, follow a trace
+    sources:
+    - ao-moni/docs/md/gap-analysis.md#C2
+    - ao-moni/docs/md/gap-analysis.md#C3
+  - id: ao225-quiz
+    title: Monitoring and observability — check yourself
+    kind: quiz
+    minutes: 6
+    families: [moni, obsv]
+    prerequisites: [ao225-moni-model, ao225-obsv-manifests]
+    objectives:
+    - Confirm the monitoring model
+    sources:
+    - ao-moni/README.md
+    quiz:
+      questions:
+      - q: Which family runs predefined checks against thresholds on the current reading?
+        choices: [obsv, moni, disc]
+        answer: 1
+        explain: moni is the live health-state machine; obsv reads history.
+        source: ao-moni/README.md
+      - q: Where does obsv keep telemetry?
+        choices: [only in Prometheus, in its own time-series store with per-metric retention, nowhere]
+        answer: 1
+        explain: obsv keeps telemetry in its own store and evaluates PromQL through its backend.
+        source: ao-obsv/README.md

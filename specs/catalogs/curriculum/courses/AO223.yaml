@@ -1,0 +1,185 @@
+code: AO223
+title: Packaging administration — chains, stores, copies, synthesis
+level: administrator
+track: protection
+audience: [customer, partner, staff]
+prerequisites: [AO124]
+summary: >-
+  The pack / unpack substrate as an administrator keeps it: where chains
+  live (file stores, object stores, tape), chain stores per family, full,
+  delta and synthetic packages and when to synthesize, copies by policy,
+  signing, sealing and encryption, freezing a source, distributed pack, and
+  the package's on-disk structure down to containers and hard links.
+modules:
+- id: ao223-m1
+  title: Chains and where they live
+  lessons:
+  - id: ao223-chain-stores
+    title: Chain stores and chains on file stores
+    kind: lab
+    minutes: 12
+    families: [pkmg]
+    objectives:
+    - Register a chain store for a family and list the family's stores
+    - Explain that a chain is any directory that contains a chain, recognised by its content
+    - Explain chains on file stores that are not mounted
+    sources:
+    - ao-pkmg/docs/md/chains-on-file-stores.md
+    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+    lab:
+      setup:
+      - mkdir -p ${LAB}/chains
+      tasks:
+      - aoex pkmg chain store add --store ${LAB}/chains --chain-family pkmg
+      - aoex pkmg chain store list --chain-family pkmg
+      check:
+        command: aoex pkmg chain store list --chain-family pkmg
+        expect-output: chains
+        proves: the store is registered for the family and the GUI's chain discovery will scan it
+  - id: ao223-object-tape
+    title: Chains on object stores and on tape
+    kind: reading
+    minutes: 12
+    families: [pkmg, pkcm]
+    objectives:
+    - Explain a chain on an S3 object store and its ranged reads
+    - Explain a chain on tape (LTFS) and what LTFS does not support (hard links)
+    sources:
+    - ao-pkmg/docs/md/object-store-chains.md
+    - ao-pkmg/docs/md/chain-on-tape.md
+- id: ao223-m2
+  title: Packages
+  lessons:
+  - id: ao223-modes
+    title: Full, delta and synthetic — and when to synthesize
+    kind: video
+    minutes: 12
+    families: [pkmg, pkcm]
+    objectives:
+    - Explain `--mode full|delta` and why a delta extends a chain and never creates one
+    - Explain the synthetic full, its criteria (overwrite percent, deltas since the anchor) and `--synthesize-when check|due|force`
+    sources:
+    - ao-pkmg/docs/md/commands.md#the-command-surface-index
+    - ao-pkmg/specs/run/wf/base/synthesize.yaml
+  - id: ao223-synthesize-lab
+    title: Synthesize a full and verify it
+    kind: lab
+    minutes: 15
+    families: [pkmg, pkcm]
+    prerequisites: [ao223-modes, ao124-backup-delta]
+    objectives:
+    - Manufacture a synthetic full from the chain without reading the source
+    - Verify the chain after it
+    sources:
+    - ao-pkmg/docs/md/demo-pkmg-pa-sy-pa-un-vf.md
+    lab:
+      setup:
+      - the chain of ao124-backup-delta in ${LAB}/chain
+      tasks:
+      - aoex pkmg synthesize --source ${LAB}/chain --synthesize-when force
+      check:
+        command: aoex pkcm verify --source ${LAB}/chain --restorable true
+        proves: the chain, with its new synthetic full as the head, is complete for a restore
+  - id: ao223-package-structure
+    title: Inside a package — package-meta, containers, files-cud, files-location
+    kind: reading
+    minutes: 15
+    families: [pkmg, ctnr]
+    objectives:
+    - Explain the one package-meta file, written last, and the containers-meta
+    - Explain files-cud (what the package changed) and files-location (where each file of the view lives)
+    - Explain hard links — a group stored once, restored as links, checked by verify
+    sources:
+    - ao-pkmg/docs/md/data-model.md#3
+    - ao-pkmg/docs/md/data-model.md#5
+    - ao-pkmg/docs/md/data-model.md#hard-links-2026-10-30-crwl-gap-5
+    - ao-pkmg/docs/md/data-model.md#6
+  - id: ao223-containers
+    title: Containers — archivers and partial reads
+    kind: reading
+    minutes: 10
+    families: [ctnr]
+    prerequisites: [ao223-package-structure]
+    objectives:
+    - Name the container archivers (tar-zstd default; tar, tar-lz4, tar-gz, zip variants)
+    - Explain seekable zstd frames — one small file read out of a large container — and the frame size an operator sets
+    sources:
+    - ao-ctnr/README.md
+    - ao-ctnr/docs/md/gap-analysis.md#1
+- id: ao223-m3
+  title: Integrity, copies and scale
+  lessons:
+  - id: ao223-sign-seal
+    title: Sign, seal, encrypt — verifiable without a network
+    kind: video
+    minutes: 12
+    families: [pkmg, pkcm]
+    objectives:
+    - Explain signing a package with a key bound to a certificate chain
+    - Explain sealing — stapled CRLs and an RFC 3161 timestamp — for long-term validation without a network
+    - Verify integrity and signatures in one pass over a chain
+    sources:
+    - ao-pkmg/README.md#signing--trust-chain
+    - ao-pkmg/docs/md/merkle-integrity.md
+  - id: ao223-copies
+    title: Copies by policy — the 3-2-1-1-0 fan-out
+    kind: reading
+    minutes: 10
+    families: [pkmg, pkcm, emit]
+    objectives:
+    - Explain copy policies and copy targets of a pack, and the emission record
+    - List, add, rebuild and remove copies of a chain
+    sources:
+    - ao-pkmg/docs/md/copy-policies.md
+    - ao-pkcm/README.md
+  - id: ao223-freeze
+    title: Freezing a source — StableView
+    kind: reading
+    minutes: 8
+    families: [frze, snap]
+    objectives:
+    - Explain the freeze kinds — none, readonly, lvm, zfs, btrfs and array snapshots — and that the view is read-only under every mechanism
+    sources:
+    - ao-frze/README.md
+    - ao-snap/README.md
+  - id: ao223-distributed
+    title: Distributed pack — workers, nodes and the worklist
+    kind: reading
+    minutes: 12
+    families: [pkmg, ctnr, wlen]
+    objectives:
+    - Explain the container worklist, leases and the completion barrier
+    - Explain where parallelism lives — workers per node, nodes, the shared target
+    sources:
+    - ao-pkmg/docs/md/parallelization.md
+    - ao-ctnr/README.md
+  - id: ao223-quiz
+    title: Packaging administration — check yourself
+    kind: quiz
+    minutes: 8
+    families: [pkmg, ctnr]
+    prerequisites: [ao223-package-structure, ao223-sign-seal]
+    objectives:
+    - Confirm the package structure and integrity model
+    sources:
+    - ao-pkmg/docs/md/data-model.md
+    quiz:
+      questions:
+      - q: Which file of a package is written last?
+        choices: [the first container, package-meta, files-location]
+        answer: 1
+        explain: The one package-meta file is written last; a package without it is not finished.
+        source: ao-pkmg/docs/md/data-model.md#3
+      - q: Why can a sealed package be validated in ten years without a network?
+        choices:
+        - The CRLs and a trusted timestamp are stapled to it
+        - It is stored twice
+        - AO keeps an online service for it
+        answer: 0
+        explain: Sealing staples the revocation data and an RFC 3161 timestamp.
+        source: ao-pkmg/README.md#signing--trust-chain
+      - q: Which archiver gives partial reads of a compressed container?
+        choices: [tar-gz, tar-zstd (seekable frames), tar-lz4]
+        answer: 1
+        explain: tar-zstd is written as seekable zstd frames with a member index; tar-lz4 and tar-gz still decode whole.
+        source: ao-ctnr/docs/md/gap-analysis.md#1

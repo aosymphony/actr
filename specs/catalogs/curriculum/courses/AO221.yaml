@@ -1,0 +1,149 @@
+code: AO221
+title: Installing and maintaining an AO estate
+level: administrator
+track: platform
+audience: [customer, partner, staff]
+prerequisites: [AO121, AO122]
+summary: >-
+  The administrator's estate: one application home ($AO_HOME) and one data
+  root ($AO_DATA), installing a family with everything it requires,
+  verifying and updating it, the daemons of the host, the configuration
+  precedence, and where configuration, state and secrets live — never in an
+  account's home.
+modules:
+- id: ao221-m1
+  title: Layout and installation
+  lessons:
+  - id: ao221-layout
+    title: Application home and application data
+    kind: reading
+    minutes: 12
+    families: [ao]
+    objectives:
+    - Explain why one home ($AO_HOME) holds every family and one data root ($AO_DATA) holds their data
+    - Explain that config, state and secrets live under $AO_HOME/config and $AO_DATA/state, never in an account's home
+    - Explain why the data root must be a local filesystem
+    sources:
+    - ao-ao/docs/md/deployment-layout.md
+  - id: ao221-bootstrap
+    title: A bare node — the platform, then the GUI, then the products
+    kind: video
+    minutes: 12
+    families: [ao, fgui]
+    prerequisites: [ao221-layout]
+    objectives:
+    - Bootstrap a bare node with the one-line install of family ao
+    - Explain the toolchain an install needs and whose account it belongs to
+    - Install the GUI and then the product families
+    sources:
+    - ao-ao/docs/md/bare-node-bootstrap.md
+  - id: ao221-install-verify
+    title: Install, verify, update a family
+    kind: lab
+    minutes: 20
+    families: [ao, aoex]
+    prerequisites: [ao221-bootstrap]
+    objectives:
+    - Install a family with `aoex install <family>` — it brings every family it requires, engines included
+    - Verify an installed family with `aoex verify <family>`
+    - Read a family's install closure — require, require-wf, require-wl, require-indirect
+    sources:
+    - ao-ao/specs/deploy/family-deps.yaml
+    - ao-ao/docs/md/deployment-layout.md
+    lab:
+      setup:
+      - an estate where the stnd family is installed (or any small family)
+      tasks:
+      - aoex verify stnd
+      check:
+        command: aoex verify stnd
+        proves: the family's installation matches what its install card declares
+- id: ao221-m2
+  title: Daemons and configuration
+  lessons:
+  - id: ao221-daemons
+    title: Every AO daemon of the host — list, status, restart
+    kind: lab
+    minutes: 12
+    families: [moni]
+    objectives:
+    - List every AO daemon the host has — systemd units, user units, GUI instances, quadlets, unmanaged processes
+    - Show one daemon's state, pid, ports and memory; restart one
+    sources:
+    - ao-moni/README.md#the-ao-daemons
+    lab:
+      setup:
+      - an installed estate with the moni family
+      tasks:
+      - aoex moni daemon list
+      - aoex moni daemon status --family wfen
+      check:
+        command: aoex moni daemon list --format json
+        proves: the administrator sees every daemon of the host, discovered, not listed by hand
+  - id: ao221-configuration
+    title: Configuration — global, family and account
+    kind: lab
+    minutes: 15
+    families: [cfgs, ao]
+    objectives:
+    - Explain the precedence — global below product or suite below substrate, and a FORCED global value over all
+    - List a family's settings with their values in force and where each comes from
+    - Read one setting and explain who may change it
+    sources:
+    - ao-ao/docs/md/configuration.md#2
+    - ao-ao/docs/md/configuration.md#3
+    - ao-cfgs/README.md
+    lab:
+      setup:
+      - an installed estate with the cfgs family
+      tasks:
+      - aoex cfgs list --family prot
+      check:
+        command: aoex cfgs list --family prot
+        proves: the administrator reads prot's settings in force with their sources
+  - id: ao221-providers
+    title: Providers and connections
+    kind: lab
+    minutes: 12
+    families: [prvd]
+    objectives:
+    - Read the provider × extension-point matrix
+    - Show one provider joined from its parts across the families
+    - List the connections and explain secret references (_file, _env, _ref — never inline)
+    sources:
+    - ao-prvd/README.md
+    - ao-ao/docs/md/provider-concept.md
+    lab:
+      setup:
+      - an installed estate with the prvd family
+      tasks:
+      - aoex prvd list
+      - aoex prvd connections list
+      check:
+        command: aoex prvd list
+        proves: the fleet catalogue of providers is readable on this estate
+  - id: ao221-quiz
+    title: The estate — check yourself
+    kind: quiz
+    minutes: 8
+    families: [ao, cfgs, moni]
+    prerequisites: [ao221-install-verify, ao221-configuration]
+    objectives:
+    - Confirm layout, install and configuration rules
+    sources:
+    - ao-ao/docs/md/deployment-layout.md
+    quiz:
+      questions:
+      - q: Where does a family's configuration live?
+        choices: ["~/.config/ao of the operator", "$AO_HOME/config/<area>", "/tmp"]
+        answer: 1
+        explain: Config, state and secrets are never in an account's home.
+        source: ao-ao/docs/md/deployment-layout.md#config-state-and-secrets--never-an-accounts-home
+      - q: "`aoex install prot` installs …"
+        choices:
+        - only prot
+        - prot and every family it requires, the engines included
+        - every family of the fleet
+        answer: 1
+        explain: The install closure (require-all) comes with it.
+        source: ao-ao/specs/deploy/family-deps.yaml

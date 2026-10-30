@@ -1,0 +1,135 @@
+code: AO226
+title: Discovery and crawling administration
+level: administrator
+track: data
+audience: [customer, partner, staff]
+prerequisites: [AO103, AO221]
+summary: >-
+  Knowing the estate before protecting or moving it: disc's layers and
+  engines, a parallel filesystem walk, the asset store and its exports
+  (estate manifest, asset graph, CMDB plan), the reachability check before
+  placement, the walkers of crwl that pack and discovery share, and the
+  senser that adds claims beside the facts.
+modules:
+- id: ao226-m1
+  title: Discovery
+  lessons:
+  - id: ao226-layers-engines
+    title: Layers and engines
+    kind: lab
+    minutes: 10
+    families: [disc]
+    objectives:
+    - List the discovery layers and the engines wired into the installed binary
+    - Explain the one discovery verb `discover` and how the kind selects the step
+    sources:
+    - ao-disc/README.md#surfaces
+    lab:
+      setup:
+      - an installed disc family
+      tasks:
+      - aoex disc layer list
+      - aoex disc engine list
+      check:
+        command: aoex disc engine list
+        proves: the discovery engines of this installation are known
+  - id: ao226-fs-walk
+    title: A parallel filesystem walk into the asset store
+    kind: lab
+    minutes: 15
+    families: [disc]
+    prerequisites: [ao226-layers-engines, ao124-testdata]
+    objectives:
+    - Walk a directory tree in parallel and emit its assets
+    - List the discovered assets and export the estate manifest
+    sources:
+    - ao-disc/docs/md/commands.md
+    lab:
+      setup:
+      - the tree of ao124-testdata in ${LAB}/src
+      tasks:
+      - aoex disc discover fs walk run ${LAB}/src --output-file ${LAB}/walk.json
+      - aoex disc asset list
+      - aoex disc export estate --output-file ${LAB}/estate.yaml
+      check:
+        command: aoex disc asset list
+        proves: the walk's assets are in disc's asset store
+  - id: ao226-exports
+    title: Exports — estate manifest, asset graph, CMDB plan
+    kind: reading
+    minutes: 10
+    families: [disc, asip]
+    objectives:
+    - Explain the three exports and that the CMDB export is a plan — nothing is pushed
+    - Explain how discovery output enters the one asset store of asip
+    sources:
+    - ao-disc/README.md#surfaces
+    - ao-asip/README.md
+  - id: ao226-reachable
+    title: Is the endpoint reachable from here? — the placement precondition
+    kind: reading
+    minutes: 8
+    families: [disc, wlen]
+    objectives:
+    - Explain the reachability check a workload placement makes before it sends work to a node
+    sources:
+    - ao-disc/docs/md/commands.md
+- id: ao226-m2
+  title: Walkers and senses
+  lessons:
+  - id: ao226-walkers
+    title: The walkers — kernel mount or protocol
+    kind: reading
+    minutes: 10
+    families: [crwl, pkmg]
+    objectives:
+    - Explain the two walker kinds — over a kernel mount, or speaking the protocol itself
+    - Explain that a walk reports one row per path with its full metadata as the facet map, the same shape for pack, index and compare
+    - Explain that files-metadata.parquet is the crawl a package carries
+    sources:
+    - ao-crwl/README.md
+    - ao-crwl/docs/md/architecture.md
+  - id: ao226-sense
+    title: Discover, sense, task — claims beside facts
+    kind: reading
+    minutes: 8
+    families: [sens, disc]
+    objectives:
+    - Explain the senser — claims about what a fact means for a task, kept beside the facts, confirmed or rejected
+    sources:
+    - ao-sens/README.md
+  - id: ao226-agents
+    title: Agent-based discovery
+    kind: reading
+    minutes: 6
+    families: [disc]
+    status: planned
+    planned: >-
+      Discovery is agentless; agent-based discovery is missing in the
+      discovery matrix (ao-disc/docs/md/gap-analysis.md, row D2).
+    objectives:
+    - Discover hosts through an installed agent
+    sources:
+    - ao-disc/docs/md/gap-analysis.md#D2
+  - id: ao226-quiz
+    title: Discovery — check yourself
+    kind: quiz
+    minutes: 6
+    families: [disc, crwl]
+    prerequisites: [ao226-walkers]
+    objectives:
+    - Confirm discovery and walker concepts
+    sources:
+    - ao-disc/README.md
+    quiz:
+      questions:
+      - q: What does `aoex disc export` do with a CMDB?
+        choices: [pushes every CI, writes a CI plan — nothing is pushed, deletes stale CIs]
+        answer: 1
+        explain: The CMDB export is a plan.
+        source: ao-disc/README.md#surfaces
+      - q: Does AO discovery need an agent on the hosts?
+        choices: [yes, no — it is agentless (agent-based discovery is a documented gap)]
+        answer: 1
+        explain: D1 agentless is full; D2 agent-based is missing.
+        source: ao-disc/docs/md/gap-analysis.md#D1
