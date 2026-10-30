@@ -37,8 +37,8 @@ blocks:
 blocks:
 - type: layers
   rows:
-  - {label: "prot", items: [backup, restore, archive, recover], note: "the policy, the meaning of the assets", at: 1}
-  - {label: "pkmg", items: [pack, unpack], note: "the packing", at: 2}
+  - {label: "prot", items: [backup, restore, archive, recover], at: 1}
+  - {label: "pkmg", items: [pack, unpack], at: 2}
 - type: table
   head: [verb, is]
   rows:
@@ -46,6 +46,7 @@ blocks:
   - {cells: [restore, "unpack"], at: 4}
   - {cells: [archive, "pack + a retention policy"], at: 5}
   - {cells: [recover, "restore + a verification drill"], at: 6}
+- {type: note, text: "prot adds the policy and the meaning of the assets — the packing is the substrate's", at: 7}
 ```
 
 ## 3. slide: Two independent policies
@@ -74,7 +75,7 @@ blocks:
 - type: columns
   columns:
   - {head: "a filesystem · a storage volume", lines: ["walked", "packed directly"], at: 1}
-  - {head: "a database · a VM · a Kubernetes cluster", lines: ["the asset's own tool: RMAN, pg_dump, the VM API …", "a consistent stream", "the substrate packs the stream"], at: 2}
+  - {head: "a database · a VM · a Kubernetes cluster", lines: ["the asset's own tool: RMAN, pg_dump, the VM API", "a consistent stream", "the substrate packs the stream"], at: 2}
 - {type: statement, text: "Either way: the same kind of chain.", at: 3}
 ```
 

@@ -11,7 +11,7 @@ ao-pkmg/docs/md/commands.md, ao-pkcm/README.md and ao-ctnr/README.md.
 
 ## 1. slide: The record a backup writes
 
-**Shows:** The title "Chains and packages" and a row of boxes labelled 1, 2, 3, 4 joined by arrows, under the word "chain".
+**Shows:** The title "Chains and packages", the line "the record a backup writes" and a row of boxes labelled 1, 2, 3, 4 joined by arrows.
 
 **Narration:** Every backup, archive and migration in AO writes the same kind of record: a chain of packages. In this lesson you will see what a chain is, what a package holds, and why you can check a chain without the software that wrote it.
 
@@ -118,31 +118,36 @@ blocks:
 
 ```visual
 blocks:
-- type: svg
-  at: 1
-  svg: |
-    <svg viewBox="0 0 1680 560" xmlns="http://www.w3.org/2000/svg">
-      <g stroke="#2f4a63" stroke-width="3" fill="none">
-        <line x1="330" y1="110" x2="190" y2="250"/><line x1="330" y1="110" x2="470" y2="250"/>
-        <line x1="190" y1="300" x2="110" y2="420"/><line x1="190" y1="300" x2="270" y2="420"/>
-        <line x1="470" y1="300" x2="390" y2="420"/><line x1="470" y1="300" x2="550" y2="420"/>
-      </g>
-      <g font-size="30" text-anchor="middle">
-        <rect x="230" y="60" width="200" height="60" rx="12" fill="#2f4a63"/><text x="330" y="101" fill="#fff" font-weight="700">root</text>
-        <rect x="120" y="250" width="140" height="56" rx="12" fill="#dfe5ea"/><text x="190" y="288" fill="#2f4a63">hash</text>
-        <rect x="400" y="250" width="140" height="56" rx="12" fill="#dfe5ea"/><text x="470" y="288" fill="#2f4a63">hash</text>
-        <rect x="50" y="420" width="120" height="56" rx="10" fill="#fff" stroke="#d3d0c8" stroke-width="2"/><text x="110" y="457" fill="#5d6570" font-size="24">content</text>
-        <rect x="210" y="420" width="120" height="56" rx="10" fill="#fff" stroke="#d3d0c8" stroke-width="2"/><text x="270" y="457" fill="#5d6570" font-size="24">content</text>
-        <rect x="330" y="420" width="120" height="56" rx="10" fill="#fff" stroke="#d3d0c8" stroke-width="2"/><text x="390" y="457" fill="#5d6570" font-size="24">content</text>
-        <rect x="490" y="420" width="120" height="56" rx="10" fill="#fff" stroke="#d3d0c8" stroke-width="2"/><text x="550" y="457" fill="#5d6570" font-size="24">content</text>
-        <text x="330" y="535" fill="#1d2733" font-size="32" font-weight="700">addressed by hash · a Merkle tree</text>
-      </g>
-    </svg>
-- type: cards
-  columns: 2
-  cards:
-  - {head: "signed", body: "a signature binds the package to a certificate chain", at: 2}
-  - {head: "sealed", body: "revocation lists and a trusted timestamp stapled to it", at: 2}
+- type: row
+  align: center
+  blocks:
+  - type: svg
+    at: 1
+    flex: 1
+    svg: |
+        <svg viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#2f4a63" stroke-width="3" fill="none">
+            <line x1="330" y1="110" x2="190" y2="250"/><line x1="330" y1="110" x2="470" y2="250"/>
+            <line x1="190" y1="300" x2="90" y2="420"/><line x1="190" y1="300" x2="250" y2="420"/>
+            <line x1="470" y1="300" x2="410" y2="420"/><line x1="470" y1="300" x2="570" y2="420"/>
+          </g>
+          <g font-size="30" text-anchor="middle">
+            <rect x="230" y="60" width="200" height="60" rx="12" fill="#2f4a63"/><text x="330" y="101" fill="#fff" font-weight="700">root</text>
+            <rect x="120" y="250" width="140" height="56" rx="12" fill="#dfe5ea"/><text x="190" y="288" fill="#2f4a63">hash</text>
+            <rect x="400" y="250" width="140" height="56" rx="12" fill="#dfe5ea"/><text x="470" y="288" fill="#2f4a63">hash</text>
+            <rect x="30" y="420" width="120" height="56" rx="10" fill="#fff" stroke="#d3d0c8" stroke-width="2"/><text x="90" y="457" fill="#5d6570" font-size="24">content</text>
+            <rect x="190" y="420" width="120" height="56" rx="10" fill="#fff" stroke="#d3d0c8" stroke-width="2"/><text x="250" y="457" fill="#5d6570" font-size="24">content</text>
+            <rect x="350" y="420" width="120" height="56" rx="10" fill="#fff" stroke="#d3d0c8" stroke-width="2"/><text x="410" y="457" fill="#5d6570" font-size="24">content</text>
+            <rect x="510" y="420" width="120" height="56" rx="10" fill="#fff" stroke="#d3d0c8" stroke-width="2"/><text x="570" y="457" fill="#5d6570" font-size="24">content</text>
+            <text x="330" y="535" fill="#1d2733" font-size="32" font-weight="700">addressed by hash · a Merkle tree</text>
+          </g>
+        </svg>
+  - type: cards
+    columns: 1
+    flex: 1.3
+    cards:
+    - {head: "signed", body: "a signature binds the package to a certificate chain", at: 2}
+    - {head: "sealed", body: "revocation lists and a trusted timestamp stapled to it", at: 2}
 - {type: note, text: "verified offline — no network, no external service", at: 3}
 ```
 
