@@ -35,7 +35,7 @@ modules:
     - Find a family's GUI from the canonical port map
     - Explain that a family GUI is branded per family and shows that family's cards
     sources:
-    - ao-fgui/README.md#ports--one-canonical-map-user-ruled
+    - ao-fgui/README.md#ports--one-canonical-map
     - ao-ao/docs/md/reaching-the-gui.md
 - id: ao121-m2
   title: Commands and runs
