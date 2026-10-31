@@ -92,7 +92,7 @@ modules:
     sources:
     - ao-pkmg/docs/md/data-model.md#3
     - ao-pkmg/docs/md/data-model.md#5
-    - ao-pkmg/docs/md/data-model.md#hard-links-2026-10-30-crwl-gap-5
+    - ao-pkmg/docs/md/data-model.md#hard-links-crwl-gap-5
     - ao-pkmg/docs/md/data-model.md#6
   - id: ao223-containers
     title: Containers — archivers and partial reads
