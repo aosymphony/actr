@@ -1,0 +1,7 @@
+# Workspace for the actr family — AO Academy, customer training: a member product of
+# the academy suite acds. The customer courses of the AO Academy from introduction to advanced (AO101 … AO324): modules and lessons (video, lab, quiz, reading), labs graded by an aoex command, the video scene plans and their build.
+# The data is the product (specs/catalogs, compiled into actr-lib); the format,
+# its check and the renderings are the suite's (acds-lib).
+[workspace]
+resolver = "2"
+members = ["lib", "cli"]

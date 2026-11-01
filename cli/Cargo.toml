@@ -1,0 +1,20 @@
+[package]
+name = "aoex-actr"
+version = "1.0.0"
+edition = "2021"
+description = "aoex actr — AO Academy customer training on the command line: the customer courses (AO101 … AO324), their labs, quizzes and video plans"
+license = "Proprietary"
+publish = false
+
+[[bin]]
+name = "aoex-actr"
+path = "src/main.rs"
+
+[dependencies]
+# THE FLEET POLICY: policy set | get, --policy P | none, the default policy
+command-spec = { git = "https://github.com/bs2910/ao-clap.git", tag = "v1.0.73", features = ["clap-bridge"] }
+# THE SUITE'S RENDERINGS of the shared verbs (curriculum, lab, video, check …)
+acds-lib = { git = "https://github.com/bs2910/ao-acad.git", branch = "main", features = ["clap"] }
+actr-lib = { path = "../lib" }
+clap = { version = "4", features = ["derive", "env", "string"] }
+clap_mangen = "0.2"

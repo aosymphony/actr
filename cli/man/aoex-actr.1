@@ -1,0 +1,45 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-actr 1  "aoex-actr 1.0.0" 
+.SH NAME
+aoex\-actr \- AO Platform — the actr family CLI: AO Academy customer training — the customer courses (AO101 … AO324), their labs, quizzes and video plans
+.SH SYNOPSIS
+\fBaoex actr\fR [\fB\-\-catalogue\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fB\-V\fR|\fB\-\-version\fR] <\fIsubcommands\fR>
+.SH DESCRIPTION
+The family executor: every `aoex actr <verb> …` resolves to this binary.
+.PP
+The customer courses of AO Academy as data — levels (introduction, operator, administrator, advanced), courses AO101 … AO324, modules and lessons (video, lab, quiz, reading), each lesson with its objectives, the families it covers and the documents it is built from. A lab is graded by an aoex command; `aoex actr check` proves every source and command exists in the fleet.
+.SH OPTIONS
+.TP
+\fB\-\-catalogue\fR \fI<CATALOGUE>\fR
+Read the catalogue from this directory (laid out like the repo\*(Aqs specs/catalogs, video scripts in ../video) instead of the one compiled in
+.RS
+May also be specified with the \fBAO_ACTR_CATALOGUE\fR environment variable. 
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print version
+.SH SUBCOMMANDS
+.TP
+aoex\-actr\-curriculum(1)
+The curriculum: courses, modules and lessons
+.TP
+aoex\-actr\-check(1)
+THE GATE: check the catalogue (ids, levels, tracks, audiences, prerequisites — another member\*(Aqs through the fleet) and every reference into the fleet (families, sources and their anchors, lab commands)
+.TP
+aoex\-actr\-lab(1)
+The labs: what to prepare and do, and the check that grades them
+.TP
+aoex\-actr\-video(1)
+The videos: the scene plan of a lesson\*(Aqs script; the build
+.TP
+aoex\-actr\-policy(1)
+Set a parameter policy (one command\*(Aqs parameters with their values), or get the stored ones
+.TP
+aoex\-actr\-help(1)
+Print this message or the help of the given subcommand(s)
+.SH VERSION
+v1.0.0

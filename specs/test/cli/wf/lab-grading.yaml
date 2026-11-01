@@ -1,0 +1,58 @@
+# AO workflow — scenario: lab-grading
+#
+# A LAB IS GRADED BY ITS CHECK COMMAND: `aoex actr lab check` runs the lab's
+# check with LAB set to the lab directory and the given aoex first on PATH,
+# and passes on the expected exit status (and output). The scenario hands it
+# a stand-in aoex in its work directory — once answering 0, once 13 — so no
+# installed family is touched; a planned lab and a lesson that is no lab are
+# refused by name.
+name: lab-grading
+description: |-
+  Scenario: lab check passes and fails on the check command's result, with a
+  stand-in aoex; planned labs and non-labs are refused. Subject and
+  assertions are all steps.
+runner: shell
+variables:
+  WORK: ''        # the stand-in aoex and the answers. Required.
+sandbox:
+  dirs: ['$WORK']
+tier: single
+# WHO RUNS IT, AND WHAT IT NEEDS (the Devops → Test view: its group and
+# its prerequisites; `config:<area>/<file>` is copied into the run's
+# sandbox AO_HOME from the estate's config — nothing else of it is seen)
+audience: quick
+tasks:
+- name: a-passing-check
+  command: >-
+    mkdir -p "${WORK}"/ok "${WORK}"/lab
+    && printf '#!/bin/sh\necho "$@" > "$LAB/args"\nexit 0\n' > "${WORK}"/ok/aoex && chmod +x "${WORK}"/ok/aoex
+    && aoex actr lab check ao124-backup-full --aoex "${WORK}"/ok/aoex --lab-dir "${WORK}"/lab --output json > "${WORK}"/pass.json
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["passed"] and v["exit"] == 0, v' "${WORK}"/pass.json
+    && grep -q "chain verify --source ${WORK}/lab/chain" "${WORK}"/lab/args
+  timeout_secs: 600
+- name: a-failing-check
+  command: >-
+    mkdir -p "${WORK}"/bad
+    && printf '#!/bin/sh\necho "not a chain" >&2\nexit 13\n' > "${WORK}"/bad/aoex && chmod +x "${WORK}"/bad/aoex
+    && ! aoex actr lab check ao124-backup-full --aoex "${WORK}"/bad/aoex --lab-dir "${WORK}"/lab > "${WORK}"/fail.txt
+    && grep -q '^FAIL' "${WORK}"/fail.txt && grep -q 'not a chain' "${WORK}"/fail.txt
+  timeout_secs: 600
+- name: an-expected-output-is-required
+  command: >-
+    ! aoex actr lab check ao124-legal-hold --aoex "${WORK}"/ok/aoex --lab-dir "${WORK}"/lab > "${WORK}"/hold.txt
+    && grep -q 'NOT found' "${WORK}"/hold.txt
+  timeout_secs: 600
+- name: planned-and-non-labs-are-refused
+  command: >-
+    ! aoex actr lab check ao124-restore-vm-k8s 2> "${WORK}"/planned.txt
+    && grep -q 'planned, not offered' "${WORK}"/planned.txt
+    && ! aoex actr lab check ao102-prot-intro 2> "${WORK}"/video.txt
+    && grep -q 'not a lab' "${WORK}"/video.txt
+  timeout_secs: 600
+edges:
+- from: a-passing-check
+  to: a-failing-check
+- from: a-failing-check
+  to: an-expected-output-is-required
+- from: an-expected-output-is-required
+  to: planned-and-non-labs-are-refused
