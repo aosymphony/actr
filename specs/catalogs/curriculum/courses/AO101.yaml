@@ -164,7 +164,7 @@ modules:
         - An umbrella composing member products that keeps no records of its own
         - A library compiled into other families
         answer: 1
-        explain: A suite composes its members (eamp, ictp) and owns no register.
+        explain: A suite composes its members (eams, icts) and owns no register.
         source: ao-ao/REPOS.toml
       - q: Which substrate kind is pkmg (pack / unpack)?
         choices: [library, operation, model, tool]

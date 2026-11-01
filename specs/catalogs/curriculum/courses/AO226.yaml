@@ -58,13 +58,13 @@ modules:
     title: Exports — estate manifest, asset graph, CMDB plan
     kind: reading
     minutes: 10
-    families: [disc, asip]
+    families: [disc, iasm]
     objectives:
     - Explain the three exports and that the CMDB export is a plan — nothing is pushed
-    - Explain how discovery output enters the one asset store of asip
+    - Explain how discovery output enters the one asset store of iasm
     sources:
     - ao-disc/README.md#surfaces
-    - ao-asip/README.md
+    - ao-iasm/README.md
   - id: ao226-reachable
     title: Is the endpoint reachable from here? — the placement precondition
     kind: reading
