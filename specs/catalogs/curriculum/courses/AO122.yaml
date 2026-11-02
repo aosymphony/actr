@@ -95,22 +95,22 @@ modules:
     title: Notifications — channels, routes and a test message
     kind: lab
     minutes: 10
-    families: [ao]
+    families: [ntfr]
     objectives:
     - List the configured notification channels
     - Send a test notification to the channels
     - Explain routes — which events go to which channel — and secrets kept by reference
     sources:
-    - ao-ao/docs/md/notifications.md
+    - ao-ntfr/docs/md/notifications.md
     lab:
       setup:
       - an installed AO estate with at least one notification channel configured
       tasks:
-      - aoex ao notify channels
-      - aoex ao notify test
+      - aoex ntfr channels
+      - aoex ntfr test
       check:
-        command: aoex ao notify channels
-        proves: the notifier of family ao reads its channel configuration
+        command: aoex ntfr channels
+        proves: the notifier (family ntfr) reads its channel configuration
   - id: ao122-quiz
     title: The command line — check yourself
     kind: quiz

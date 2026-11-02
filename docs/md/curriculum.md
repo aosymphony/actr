@@ -229,10 +229,10 @@ The command line as an operator uses it: `aoex <family> <command>`, help as a su
 | lesson | kind | min | families | |
 |---|---|---|---|---|
 | Text and JSON output, numbered messages (`ao122-output-messages`) | reading | 8 | msgh, stnd |  |
-| Notifications — channels, routes and a test message (`ao122-notify`) | lab | 10 | ao |  |
+| Notifications — channels, routes and a test message (`ao122-notify`) | lab | 10 | ntfr |  |
 | The command line — check yourself (`ao122-quiz`) | quiz | 8 | ao |  |
 
-- Lab `ao122-notify` is graded by `aoex ao notify channels` — the notifier of family ao reads its channel configuration.
+- Lab `ao122-notify` is graded by `aoex ntfr channels` — the notifier (family ntfr) reads its channel configuration.
 
 ### AO123
 

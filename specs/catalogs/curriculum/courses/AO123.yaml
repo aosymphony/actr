@@ -148,9 +148,9 @@ modules:
     families: [wfen, ao]
     prerequisites: [ao122-notify]
     objectives:
-    - Explain which events the engines raise and how the shared notifier of family ao delivers them
+    - Explain which events the engines raise and how the shared notifier (family ntfr) delivers them
     sources:
-    - ao-ao/docs/md/notifications.md
+    - ao-ntfr/docs/md/notifications.md
     - ao-wfen/docs/md/gap-analysis.md
   - id: ao123-quiz
     title: Running work — check yourself
