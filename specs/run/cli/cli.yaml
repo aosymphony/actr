@@ -33,12 +33,10 @@ parameters:
     global: true
 commands:
   check:
-    about: |-
-      THE GATE: check the catalogue (ids, levels, tracks, audiences,
-      prerequisites — another member's through the fleet) and every
-      reference into the fleet (families, sources and their anchors,
-      lab commands)
+    about: Check the catalogue and every reference it makes into the fleet
     about_long: |-
+      Check the catalogue and every reference it makes into the fleet.
+
       THE GATE: check the catalogue (ids, levels, tracks, audiences,
       prerequisites — another member's through the fleet) and every
       reference into the fleet (families, sources and their anchors,
@@ -69,10 +67,10 @@ commands:
     compiled: true
     commands:
       list:
-        about: |-
-          The courses by level, one line each: code, track, lessons,
-          minutes, title, audience; `--lessons` lists the lessons instead
+        about: List the courses by level, or their lessons
         about_long: |-
+          List the courses by level, or their lessons.
+
           The courses by level, one line each: code, track, lessons,
           minutes, title, audience; `--lessons` lists the lessons instead.
 
@@ -136,11 +134,10 @@ commands:
     compiled: true
     commands:
       check:
-        about: |-
-          GRADE a lab: run its check command and compare the exit status
-          (and the output, when the lab expects a text) — pass exits 0,
-          fail 1
+        about: Grade a lab by running its check command
         about_long: |-
+          Grade a lab by running its check command.
+
           GRADE a lab: run its check command and compare the exit status
           (and the output, when the lab expects a text) — pass exits 0,
           fail 1.
@@ -210,10 +207,13 @@ commands:
     compiled: true
     commands:
       get:
-        about: |-
+        about: Show the stored policies, or one of them by name
+        about_long: |-
+          Show the stored policies, or one of them by name.
+
           Show the stored policies — every one (name, command, version,
           the parameters it sets), or one with --name (`name`, or
-          `name@version` for a kept version). None stored is an error
+          `name@version` for a kept version). None stored is an error.
         parameters:
           command:
             help: |-
@@ -239,11 +239,14 @@ commands:
             type: string
             value: NAME
       set:
-        about: |-
+        about: Set a parameter policy as its next version
+        about_long: |-
+          Set a parameter policy as its next version.
+
           Set a parameter policy — its next version: the command
           (--command) and every parameter of it given a value; a parameter
           left out or given empty is not stored. `--help` lists every
-          parameter a policy of each command may hold
+          parameter a policy of each command may hold.
         parameters:
           command:
             help: |-
@@ -285,11 +288,7 @@ commands:
             required: true
         by_command:
           check:
-            about: |-
-              THE GATE: check the catalogue (ids, levels, tracks, audiences,
-              prerequisites — another member's through the fleet) and every
-              reference into the fleet (families, sources and their anchors,
-              lab commands)
+            about: Check the catalogue and every reference it makes into the fleet
             parameters:
             - fleet-root
             - output
@@ -305,12 +304,10 @@ commands:
     compiled: true
     commands:
       build:
-        about: |-
-          Build a video lesson: narration, pictures and assembly into
-          $AO_DATA/actr/video/<lesson>/ — <lesson>.mp4 (1920x1080, H.264
-          + AAC, a chapter per scene), <lesson>.srt (the narration with
-          its real timings) and <lesson>.png (the poster)
+        about: 'Build a video lesson: the video, its subtitles and its poster'
         about_long: |-
+          Build a video lesson: the video, its subtitles and its poster.
+
           Build a video lesson: narration, pictures and assembly into
           $AO_DATA/actr/video/<lesson>/ — <lesson>.mp4 (1920x1080, H.264
           + AAC, a chapter per scene), <lesson>.srt (the narration with
@@ -356,10 +353,13 @@ commands:
             One video lesson
           type: string
       plan:
-        about: |-
+        about: Show the scene plan of a video lesson's script
+        about_long: |-
+          Show the scene plan of a video lesson's script.
+
           The scene plan of a video lesson's script (specs/video/<id>.md):
           every scene with its kind (slide, diagram, gui, term), what it
-          shows, its narration and the estimated length
+          shows, its narration and the estimated length.
         parameters:
           output:
             help: |-

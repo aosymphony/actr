@@ -42,6 +42,8 @@ enum Top {
         #[command(subcommand)]
         command: CurriculumCmd,
     },
+    /// Check the catalogue and every reference it makes into the fleet.
+    ///
     /// THE GATE: check the catalogue (ids, levels, tracks, audiences,
     /// prerequisites — another member's through the fleet) and every
     /// reference into the fleet (families, sources and their anchors, lab
@@ -85,6 +87,8 @@ enum Top {
 
 #[derive(Subcommand)]
 enum CurriculumCmd {
+    /// List the courses by level, or their lessons.
+    ///
     /// The courses by level, one line each: code, track, lessons, minutes,
     /// title, audience; `--lessons` lists the lessons instead.
     ///
@@ -131,6 +135,8 @@ enum LabCmd {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
+    /// Grade a lab by running its check command.
+    ///
     /// GRADE a lab: run its check command and compare the exit status (and
     /// the output, when the lab expects a text) — pass exits 0, fail 1.
     ///
@@ -160,6 +166,8 @@ enum LabCmd {
 
 #[derive(Subcommand)]
 enum VideoCmd {
+    /// Show the scene plan of a video lesson's script.
+    ///
     /// The scene plan of a video lesson's script (specs/video/<id>.md):
     /// every scene with its kind (slide, diagram, gui, term), what it shows,
     /// its narration and the estimated length.
@@ -171,6 +179,8 @@ enum VideoCmd {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
+    /// Build a video lesson: the video, its subtitles and its poster.
+    ///
     /// Build a video lesson: narration, pictures and assembly into
     /// $AO_DATA/actr/video/<lesson>/ — <lesson>.mp4 (1920x1080, H.264 + AAC,
     /// a chapter per scene), <lesson>.srt (the narration with its real

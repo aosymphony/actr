@@ -6,7 +6,7 @@ name: video plan
 kind: atomic
 group: execute
 description: |-
-  The scene plan of a video lesson's script (specs/video/<id>.md): every scene with its kind (slide, diagram, gui, term), what it shows, its narration and the estimated length
+  Show the scene plan of a video lesson's script
 runner: shell
 parameters:
   LESSON: {required: true}

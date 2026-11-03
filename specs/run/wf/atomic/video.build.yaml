@@ -6,7 +6,7 @@ name: video build
 kind: atomic
 group: execute
 description: |-
-  Build a video lesson: narration, pictures and assembly into $AO_DATA/actr/video/<lesson>/ — <lesson>.mp4 (1920x1080, H.264 + AAC, a chapter per scene), <lesson>.srt (the narration with its real timings) and <lesson>.png (the poster)
+  Build a video lesson: the video, its subtitles and its poster
 runner: shell
 results:
 - kind: video
