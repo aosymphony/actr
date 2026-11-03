@@ -28,28 +28,24 @@ tasks:
     assert len(v) >= 17, len(v);
     assert {"AO101","AO124","AO324"} <= codes and not any(c.startswith("AOS") or c.startswith("AOP") for c in codes), codes;
     assert all(c["member"] == "actr" for c in v)' "${WORK}"/courses.json
-  timeout_secs: 600
 - name: list-the-sales-lessons
   command: >-
     aoex actr curriculum list --lessons --audience sales --output json > "${WORK}"/sales.json
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1]));
     assert v and all("sales" in l["audience"] for l in v), v;
     assert any(l["course"] == "AO101" for l in v)' "${WORK}"/sales.json
-  timeout_secs: 600
 - name: show-a-course-and-a-lab
   command: >-
     aoex actr curriculum show AO124 > "${WORK}"/ao124.txt
     && grep -q 'ao124-restore-verify' "${WORK}"/ao124.txt
     && aoex actr lab show ao124-restore-verify > "${WORK}"/lab.txt
     && grep -q 'pkmg verify --source' "${WORK}"/lab.txt
-  timeout_secs: 600
 - name: plan-the-pilot-videos
   command: >-
     aoex actr video plan ao102-prot-intro --output json > "${WORK}"/v1.json
     && aoex actr video plan ao102-chains-and-packages --output json > "${WORK}"/v2.json
     && python3 -c 'import json,sys; v=[json.load(open(a)) for a in sys.argv[1:]];
     assert all(len(x["scenes"]) >= 6 and x["seconds"] > 180 for x in v), [len(x["scenes"]) for x in v]' "${WORK}"/v1.json "${WORK}"/v2.json
-  timeout_secs: 600
 - name: the-video-build-refuses
   command: >-
     mkdir -p "${WORK}"/home/config/acds
@@ -57,7 +53,6 @@ tasks:
     && ! AO_HOME="${WORK}"/home aoex actr video build ao102-prot-intro 2> "${WORK}"/build.txt
     && grep -q 'video build refused: missing piper' "${WORK}"/build.txt
     && grep -q 'nothing is downloaded' "${WORK}"/build.txt
-  timeout_secs: 600
 edges:
 - from: list-the-courses
   to: list-the-sales-lessons

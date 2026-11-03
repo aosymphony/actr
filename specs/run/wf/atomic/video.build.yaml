@@ -29,4 +29,3 @@ tasks:
 - name: build
   command: >-
     aoex actr video build --all-pilot "${ALL_PILOT}" --output "${OUTPUT}" --scenes "${SCENES}" "${LESSON}"
-  timeout_secs: 28800

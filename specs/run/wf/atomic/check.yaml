@@ -17,4 +17,3 @@ tasks:
 - name: check
   command: >-
     aoex actr check --fleet-root "${FLEET_ROOT}" --output "${OUTPUT}"
-  timeout_secs: 28800

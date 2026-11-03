@@ -19,4 +19,3 @@ tasks:
 - name: plan
   command: >-
     aoex actr video plan --output "${OUTPUT}" "${LESSON}"
-  timeout_secs: 28800

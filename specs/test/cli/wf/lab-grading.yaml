@@ -29,26 +29,22 @@ tasks:
     && aoex actr lab check ao124-backup-full --aoex "${WORK}"/ok/aoex --lab-dir "${WORK}"/lab --output json > "${WORK}"/pass.json
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["passed"] and v["exit"] == 0, v' "${WORK}"/pass.json
     && grep -q "chain verify --source ${WORK}/lab/chain" "${WORK}"/lab/args
-  timeout_secs: 600
 - name: a-failing-check
   command: >-
     mkdir -p "${WORK}"/bad
     && printf '#!/bin/sh\necho "not a chain" >&2\nexit 13\n' > "${WORK}"/bad/aoex && chmod +x "${WORK}"/bad/aoex
     && ! aoex actr lab check ao124-backup-full --aoex "${WORK}"/bad/aoex --lab-dir "${WORK}"/lab > "${WORK}"/fail.txt
     && grep -q '^FAIL' "${WORK}"/fail.txt && grep -q 'not a chain' "${WORK}"/fail.txt
-  timeout_secs: 600
 - name: an-expected-output-is-required
   command: >-
     ! aoex actr lab check ao124-legal-hold --aoex "${WORK}"/ok/aoex --lab-dir "${WORK}"/lab > "${WORK}"/hold.txt
     && grep -q 'NOT found' "${WORK}"/hold.txt
-  timeout_secs: 600
 - name: planned-and-non-labs-are-refused
   command: >-
     ! aoex actr lab check ao124-restore-vm-k8s 2> "${WORK}"/planned.txt
     && grep -q 'planned, not offered' "${WORK}"/planned.txt
     && ! aoex actr lab check ao102-prot-intro 2> "${WORK}"/video.txt
     && grep -q 'not a lab' "${WORK}"/video.txt
-  timeout_secs: 600
 edges:
 - from: a-passing-check
   to: a-failing-check

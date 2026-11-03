@@ -20,4 +20,3 @@ tasks:
 - name: list
   command: >-
     aoex actr curriculum list --audience "${AUDIENCE}" --lessons "${LESSONS}" --level "${LEVEL}" --output "${OUTPUT}" --track "${TRACK}"
-  timeout_secs: 28800
