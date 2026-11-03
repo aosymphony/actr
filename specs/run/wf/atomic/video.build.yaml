@@ -8,6 +8,16 @@ group: execute
 description: |-
   Build a video lesson: narration, pictures and assembly into $AO_DATA/actr/video/<lesson>/ — <lesson>.mp4 (1920x1080, H.264 + AAC, a chapter per scene), <lesson>.srt (the narration with its real timings) and <lesson>.png (the poster)
 runner: shell
+results:
+- kind: video
+  path: '${AO_DATA}/actr/video/*/*.mp4'
+  title: 'video lesson'
+- kind: document
+  path: '${AO_DATA}/actr/video/*/*.srt'
+  title: 'narration (subtitles)'
+- kind: image
+  path: '${AO_DATA}/actr/video/*/*.png'
+  title: 'poster'
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work

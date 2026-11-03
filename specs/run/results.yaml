@@ -1,0 +1,15 @@
+# THE RESULTS OF THE COMPILED COMMANDS (2026-11-03) — what a run leaves for a
+# person, folded into the atomic cards by ao-ao/scripts/build/gen-atomic-cards.py
+# (`results:`): kind, path pattern (variables expanded; a file counts when the
+# run wrote it), title. Opened in the family's Results window and with
+# `aoex actr results list | show | open`.
+video build:
+- kind: video
+  path: '${AO_DATA}/actr/video/*/*.mp4'
+  title: video lesson
+- kind: document
+  path: '${AO_DATA}/actr/video/*/*.srt'
+  title: narration (subtitles)
+- kind: image
+  path: '${AO_DATA}/actr/video/*/*.png'
+  title: poster
