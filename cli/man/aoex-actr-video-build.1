@@ -2,10 +2,12 @@
 .el .ds Aq '
 .TH aoex-actr-video-build 1  "aoex-actr-video-build " 
 .SH NAME
-aoex\-actr\-video\-build \- Build a video lesson: narration, pictures and assembly into $AO_DATA/actr/video/<lesson>/ — <lesson>.mp4 (1920x1080, H.264 + AAC, a chapter per scene), <lesson>.srt (the narration with its real timings) and <lesson>.png (the poster)
+aoex\-actr\-video\-build \- Build a video lesson: the video, its subtitles and its poster
 .SH SYNOPSIS
 \fBaoex\-actr\-video\-build\fR [\fB\-\-all\-pilot\fR] [\fB\-\-scenes\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] [\fILESSON\fR] 
 .SH DESCRIPTION
+Build a video lesson: the video, its subtitles and its poster.
+.PP
 Build a video lesson: narration, pictures and assembly into $AO_DATA/actr/video/<lesson>/ — <lesson>.mp4 (1920x1080, H.264 + AAC, a chapter per scene), <lesson>.srt (the narration with its real timings) and <lesson>.png (the poster).
 .PP
 The suite\*(Aqs video pipeline (acds): each scene\*(Aqs narration goes through piper (the pronunciation map first); a slide or diagram is drawn from the scene\*(Aqs visual, a term scene types its READ\-ONLY aoex commands and shows their real output, a gui scene takes shots of the family GUI on this host (no login, nothing submitted) — all by Playwright\*(Aqs chromium, timed to the sentences; ffmpeg encodes and joins the scenes. Scratch: $AO_DATA/scratch/actr/video/<lesson>. The tools: $AO_HOME/config/acds/video.toml (`aoex acds video tools` shows them), else /mnt/claude/tools.
