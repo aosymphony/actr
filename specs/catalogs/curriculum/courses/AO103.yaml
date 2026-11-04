@@ -7,7 +7,7 @@ prerequisites: [AO101]
 summary: >-
   The applications beyond protection, one lesson each at introduction level:
   discovery, migration, the workflow and workload engines, monitoring and
-  observability, managed file transfer, document management, the IT suite
+  observability, managed file transfer, document management, the ICT suite
   (icts) and the enterprise asset management suite (eams), and the shared
   services every family uses — accounts, configuration, providers, standards
   and documentation. Each lesson says what is built and what is declared but
@@ -92,7 +92,7 @@ modules:
   title: The suites
   lessons:
   - id: ao103-icts
-    title: The IT suite — asset, service and lifecycle management
+    title: The ICT suite — asset, service and lifecycle management
     kind: reading
     minutes: 10
     families: [icts, iasm, isvm, ilcm]
@@ -111,7 +111,7 @@ modules:
     families: [eams, pasm, plnt, mntc, work, wlph]
     objectives:
     - Explain the thirteen products of the discipline and which five ship (pasm, plnt, mntc, work, wlph)
-    - Read the discipline matrix — asset, service, workload for the physical and the IT estate
+    - Read the discipline matrix — asset, service, workload for the physical and the ICT estate
     sources:
     - ao-eams/README.md
 - id: ao103-m4
