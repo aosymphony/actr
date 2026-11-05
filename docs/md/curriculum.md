@@ -135,7 +135,7 @@ How AO protects data and brings it back. Protect (prot) composes the pack / unpa
 
 **The product families — a tour** — Introduction · The product families · for Customers, Partners, Sales, AO staff · 1 h 34 min · take first: AO101
 
-The applications beyond protection, one lesson each at introduction level: discovery, migration, the workflow and workload engines, monitoring and observability, managed file transfer, document management, the ICT suite (icts) and the enterprise asset management suite (eams), and the shared services every family uses — accounts, configuration, providers, standards and documentation. Each lesson says what is built and what is declared but not yet built.
+The applications beyond protection, one lesson each at introduction level: discovery, migration, the workflow and workload engines, monitoring and observability, managed file transfer, document management, the ICT suite (ictp) and the enterprise asset management suite (eamp), and the shared services every family uses — accounts, configuration, providers, standards and documentation. Each lesson says what is built and what is declared but not yet built.
 
 **Know, move and run**
 
@@ -157,15 +157,15 @@ The applications beyond protection, one lesson each at introduction level: disco
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| The ICT suite — asset, service and lifecycle management (`ao103-icts`) | reading | 10 | icts, iasm, isvm, ilcm |  |
-| The enterprise asset management suite (eams) (`ao103-eams`) | reading | 10 | eams, pasm, plnt, mntc, work, wlph |  |
+| The ICT suite — asset, service and lifecycle management (`ao103-ictp`) | reading | 10 | ictp, iasm, isvm, ilcm |  |
+| The enterprise asset management suite (eamp) (`ao103-eamp`) | reading | 10 | eamp, pasm, plnt, mntc, work, wlph |  |
 
 **The shared services**
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
 | Accounts, configuration, providers, standards, documentation (`ao103-shared-services`) | video | 12 | user, cfgs, prvd, stnd, docs |  |
-| The product families — check yourself (`ao103-quiz`) | quiz | 10 | disc, migr, wfen, wlen, moni, obsv, eams |  |
+| The product families — check yourself (`ao103-quiz`) | quiz | 10 | disc, migr, wfen, wlen, moni, obsv, eamp |  |
 
 ## Operator
 

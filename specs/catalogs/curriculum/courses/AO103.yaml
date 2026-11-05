@@ -8,7 +8,7 @@ summary: >-
   The applications beyond protection, one lesson each at introduction level:
   discovery, migration, the workflow and workload engines, monitoring and
   observability, managed file transfer, document management, the ICT suite
-  (icts) and the enterprise asset management suite (eams), and the shared
+  (ictp) and the enterprise asset management suite (eamp), and the shared
   services every family uses — accounts, configuration, providers, standards
   and documentation. Each lesson says what is built and what is declared but
   not yet built.
@@ -91,29 +91,29 @@ modules:
 - id: ao103-m3
   title: The suites
   lessons:
-  - id: ao103-icts
+  - id: ao103-ictp
     title: The ICT suite — asset, service and lifecycle management
     kind: reading
     minutes: 10
-    families: [icts, iasm, isvm, ilcm]
+    families: [ictp, iasm, isvm, ilcm]
     objectives:
     - Name the suite's parts — iasm (asset management), isvm (service management), ilcm (content and patch lifecycle)
     - Explain ilcm's flow — repositories, content views, environments, promotion, patch plan and apply
-    - Say what is library code only today (the icts integration layer persists nothing yet)
+    - Say what is library code only today (the ictp integration layer persists nothing yet)
     sources:
-    - ao-icts/README.md
+    - ao-ictp/README.md
     - ao-iasm/README.md
     - ao-ilcm/README.md
-  - id: ao103-eams
-    title: The enterprise asset management suite (eams)
+  - id: ao103-eamp
+    title: The enterprise asset management suite (eamp)
     kind: reading
     minutes: 10
-    families: [eams, pasm, plnt, mntc, work, wlph]
+    families: [eamp, pasm, plnt, mntc, work, wlph]
     objectives:
     - Explain the thirteen products of the discipline and which five ship (pasm, plnt, mntc, work, wlph)
     - Read the discipline matrix — asset, service, workload for the physical and the ICT estate
     sources:
-    - ao-eams/README.md
+    - ao-eamp/README.md
 - id: ao103-m4
   title: The shared services
   lessons:
@@ -137,7 +137,7 @@ modules:
     title: The product families — check yourself
     kind: quiz
     minutes: 10
-    families: [disc, migr, wfen, wlen, moni, obsv, eams]
+    families: [disc, migr, wfen, wlen, moni, obsv, eamp]
     prerequisites: [ao103-shared-services]
     objectives:
     - Place each family by what it does
@@ -166,8 +166,8 @@ modules:
         answer: 1
         explain: Discovery is read-only; the walkers live in crwl.
         source: ao-disc/README.md
-      - q: How many of the thirteen eams products ship today?
+      - q: How many of the thirteen eamp products ship today?
         choices: ["thirteen", "five", "none"]
         answer: 1
         explain: pasm, plnt, mntc, work and wlph ship; the other eight are declared before they are built.
-        source: ao-eams/README.md
+        source: ao-eamp/README.md
