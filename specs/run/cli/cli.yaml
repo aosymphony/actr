@@ -109,6 +109,41 @@ commands:
               Only this track
             type: string
             value: TRACK
+      outline:
+        about: |-
+          Write a course as a document: its modules and lessons with their
+          objectives, families and sources, every lab's setup, tasks and
+          check, every quiz's questions — never an answer
+        about_long: |-
+          Write a course as a document: its modules and lessons with their
+          objectives, families and sources, every lab's setup, tasks and
+          check, every quiz's questions — never an answer.
+
+          The training material of one course as Markdown, for the trainer
+          who teaches it and the learner who works through it. `--out`
+          writes it to a file (default: printed).
+        parameters:
+          out:
+            help: |-
+              The file to write the document to (its directory is
+              made); empty = printed
+            type: path
+            value: OUTPUT_FILE
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: course
+          help: |-
+            The course's code (AO101)
+          type: string
+          required: true
       show:
         about: |-
           One course (its outline), module or lesson in full: objectives,
@@ -288,7 +323,8 @@ commands:
             required: true
         by_command:
           check:
-            about: Check the catalogue and every reference it makes into the fleet
+            about: |-
+              Check the catalogue and every reference it makes into the fleet
             parameters:
             - fleet-root
             - output

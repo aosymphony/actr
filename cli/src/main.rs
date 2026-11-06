@@ -7,11 +7,12 @@
 //! compiled into actr-lib; `--catalogue DIR` reads another copy (a checkout's
 //! specs/catalogs while it is being edited). Every verb reads only, except
 //! the graders (`lab check`), which run one
-//! read-only aoex command of the family they teach, and `video build`, which writes the video into $AO_DATA/actr/video.
+//! read-only aoex command of the family they teach, and `video build`, which writes the video into $AO_DATA/actr/video, and the documents (`curriculum outline`), which write the file their `--out` names.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use acds_lib::document;
 use acds_lib::render::{self, Output};
 use acds_lib::Catalogue;
 use clap::{Parser, Subcommand};
@@ -118,6 +119,25 @@ enum CurriculumCmd {
         /// A course code, a module id or a lesson id.
         #[arg(value_name = "ID")]
         id: String,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// Write a course as a document: its modules and lessons with their
+    /// objectives, families and sources, every lab's setup, tasks and
+    /// check, every quiz's questions — never an answer.
+    ///
+    /// The training material of one course as Markdown, for the trainer who
+    /// teaches it and the learner who works through it. `--out` writes it
+    /// to a file (default: printed).
+    Outline {
+        /// The course's code (AO101).
+        #[arg(value_name = "COURSE")]
+        course: String,
+        /// The file to write the document to (its directory is made);
+        /// empty = printed.
+        #[arg(long = "out", value_name = "OUTPUT_FILE")]
+        out: Option<PathBuf>,
         /// text for a person, json for a program.
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
@@ -246,6 +266,9 @@ fn run(cli: Cli) -> Result<bool, String> {
             render::list(&cat, level, track, audience, lessons, output)
         }
         Top::Curriculum { command: CurriculumCmd::Show { id, output } } => render::show(&cat, &id, output),
+        Top::Curriculum { command: CurriculumCmd::Outline { course, out, output } } => {
+            document::curriculum_outline(&cat, &course, out.as_deref(), output)
+        }
         Top::Check { fleet_root, output } => render::do_check(&cat, &render::fleet_of(fleet_root.as_deref()), output),
         Top::Lab { command: LabCmd::Show { id, output } } => render::lab_show(&cat, &id, output),
         Top::Lab { command: LabCmd::Check { id, lab_dir, aoex, dry_run, output } } => {
@@ -307,6 +330,15 @@ mod tests {
     fn the_cli_tree_is_consistent() {
         use clap::CommandFactory;
         Cli::command().debug_assert();
+    }
+
+    #[test]
+    fn every_course_outline_names_its_lessons() {
+        let cat = actr_lib::catalogue();
+        for c in &cat.courses {
+            let d = document::course_outline(&cat, c);
+            assert!(c.modules.iter().flat_map(|m| &m.lessons).all(|l| d.contains(&format!("### {} — ", l.id))), "{}", c.code);
+        }
     }
 
     #[test]
