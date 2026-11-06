@@ -1,0 +1,87 @@
+# AO example workflow — the example IS this file: every step and
+# variable of the example is in it.
+# Run it with: aoex wfen run -f specs/example/wf/actr-customer-training.yaml
+#   (or the GUI: examples → actr-customer-training ▶).
+#
+# THE CUSTOMER TRAINING MATERIAL: what actr hands a customer's trainer and
+# learners — the introduction course and an operator course as course
+# outlines, the lab sheet of one lab, and the scene plan of a video lesson.
+# Every step is a command of actr with all its parameters; what it writes
+# lands in $AO_DATA/actr/example/customer-training and is this run's
+# results (Results → Outputs).
+
+name: actr-customer-training
+# COMPLEX: every parameter of the file has its value
+kind: complex
+group: execute
+description: |-
+  ACTR — the customer training material as documents: the course DEMO_INTRO_COURSE and the course COURSE as course outlines (modules, lessons, objectives, labs with their checks, quizzes without answers), the lab sheet of LAB, and the scene plan of the video lesson LESSON.
+
+  PARAMETERS  the two courses whose outlines are written, the lab whose sheet is written, the video lesson whose scene plan is written, the output format of what each step prints, and where the documents land (DEMO_DOCS).
+
+  STEPS
+   1 the-introduction
+   2 the-operator-course
+   3 a-lab-sheet
+   4 a-video-plan
+
+  EXPECTED  every run ok; four documents in DEMO_DOCS, written by this run: <intro course>-outline.md, <course>-outline.md, lab-<lab>.txt, video-plan-<lesson>.txt.
+
+  NEEDS  actr; a few kilobytes under $AO_DATA. Nothing is graded and no video is built (`aoex actr lab check`, `aoex actr video build` do that).
+runner: shell
+variables:
+  DEMO_INTRO_COURSE: 'AO101'        # the introduction course written as a course outline
+  COURSE: 'AO124'                   # the operator course written as a course outline
+  LAB: 'ao124-backup-full'          # the lab whose sheet is written: setup, tasks, the check that grades it
+  LESSON: 'ao101-principle'         # the video lesson whose scene plan is written
+  OUTPUT: 'text'                    # what each step prints — text | json
+  DEMO_DOCS: '${AO_DATA}/actr/example/customer-training'  # where the documents land
+results:
+- kind: curriculum
+  path: '${DEMO_DOCS}/${DEMO_INTRO_COURSE}-outline.md'
+  title: customer training — the introduction course
+  step: the-introduction
+- kind: curriculum
+  path: '${DEMO_DOCS}/${COURSE}-outline.md'
+  title: customer training — the operator course
+  step: the-operator-course
+- kind: lab
+  path: '${DEMO_DOCS}/lab-${LAB}.txt'
+  title: lab sheet
+  step: a-lab-sheet
+- kind: document
+  path: '${DEMO_DOCS}/video-plan-${LESSON}.txt'
+  title: video lesson — the scene plan
+  step: a-video-plan
+- class: status
+  kind: run
+  title: how the example ended
+- class: event
+  select: [W, E]
+tasks:
+- name: the-introduction
+  # the course a customer starts with, as the trainer teaches it
+  command: >-
+    aoex actr curriculum outline "${DEMO_INTRO_COURSE}"
+    --out "${DEMO_DOCS}/${DEMO_INTRO_COURSE}-outline.md" --output "${OUTPUT}"
+- name: the-operator-course
+  # an operator course with its labs and their checks
+  command: >-
+    aoex actr curriculum outline "${COURSE}"
+    --out "${DEMO_DOCS}/${COURSE}-outline.md" --output "${OUTPUT}"
+- name: a-lab-sheet
+  # one lab as the learner gets it; text, the sheet as a person reads it
+  command: >-
+    aoex actr lab show "${LAB}" --output text > "${DEMO_DOCS}/lab-${LAB}.txt"
+- name: a-video-plan
+  # the scene plan a video lesson is built from: each scene, what it
+  # shows, its narration, its length; text, as a person reads it
+  command: >-
+    aoex actr video plan "${LESSON}" --output text > "${DEMO_DOCS}/video-plan-${LESSON}.txt"
+edges:
+- from: the-introduction
+  to: the-operator-course
+- from: the-operator-course
+  to: a-lab-sheet
+- from: a-lab-sheet
+  to: a-video-plan

@@ -13,3 +13,7 @@ video build:
 - kind: image
   path: '${AO_DATA}/actr/video/*/*.png'
   title: poster
+curriculum outline:
+- kind: curriculum
+  path: '${OUTPUT_FILE}'
+  title: course outline
