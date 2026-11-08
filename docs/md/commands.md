@@ -1,5 +1,6 @@
 ---
 kind: reference
+topic: commands
 ---
 
 # AO Academy, customer training — commands

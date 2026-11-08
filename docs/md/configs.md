@@ -1,5 +1,6 @@
 ---
 kind: reference
+topic: configs
 ---
 
 # AO Academy, customer training — configuration
