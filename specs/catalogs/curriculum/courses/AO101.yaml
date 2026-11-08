@@ -133,7 +133,7 @@ modules:
     prerequisites: [ao101-families]
     objectives:
     - Explain that one daemon and one frontend give every family its GUI, branded per family
-    - Name the main surfaces — Commands, Runs, Configuration — and what the devops group adds
+    - Name the main surfaces — Commands, Runs, Configuration — and what the sdlc group adds
     - Explain that a command started in the GUI is queued for the workflow engine, never run by the GUI itself
     sources:
     - ao-fgui/README.md

@@ -199,7 +199,7 @@ The family GUI as an operator uses it: logging in, starting a command from its f
 | Chains, packages and parquet in the GUI (`ao121-chains-window`) | video | 10 | fgui, pkmg |  |
 | The Configuration window (`ao121-configuration`) | video | 10 | fgui, cfgs |  |
 | Documents and the AI window (`ao121-documents-ai`) | reading | 8 | fgui |  |
-| The Providers view of every family (`ao121-providers-view`) | video | 8 | fgui, prvd | planned — The estate view providers × families and a Providers entry in every family GUI are queued, not built; today the Providers view is in the devops group, over a checkout, for developers and admins (ao-fgui/README.md, devops group). |
+| The Providers view of every family (`ao121-providers-view`) | video | 8 | fgui, prvd | planned — The estate view providers × families and a Providers entry in every family GUI are queued, not built; today the Providers view is in the sdlc group, over a checkout, for developers and admins (ao-fgui/README.md, sdlc group). |
 | Operating from the GUI — check yourself (`ao121-quiz`) | quiz | 8 | fgui, wfen |  |
 
 ### AO122

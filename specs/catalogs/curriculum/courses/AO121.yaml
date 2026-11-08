@@ -138,8 +138,8 @@ modules:
     planned: >-
       The estate view providers × families and a Providers entry in every
       family GUI are queued, not built; today the Providers view is in the
-      devops group, over a checkout, for developers and admins
-      (ao-fgui/README.md, devops group).
+      sdlc group, over a checkout, for developers and admins
+      (ao-fgui/README.md, sdlc group).
     objectives:
     - Find which providers serve a family and their state
     sources:
