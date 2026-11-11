@@ -14,7 +14,8 @@ area: common
 - **The family's own documents** over a retelling of them
 - **A level reached** over hours attended
 
-*What we value less is not thrown away; it serves. But appearances multiply without end, and only two things are infinite: the universe and human stupidity. The work is finite. Where the endless meets the finite, the finite decides.*
+*Tools come and go, copies pile up; two things never end, Einstein said, the universe and our foolishness.*  
+*The work is one meal, cooked slow and served once. When the endless crowds the table, the meal decides.*
 
 **Substance decides; appearance serves.**
 
