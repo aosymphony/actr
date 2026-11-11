@@ -14,7 +14,7 @@ area: common
 - **The family's own documents** over a retelling of them
 - **A level reached** over hours attended
 
-*Tools come and go, copies pile up; two things never end, Einstein said, the universe and our foolishness.*  
+*Tools come and go; we welcome them, and let them go.*  
 *The work is one meal, cooked slow and served once. When the endless crowds the table, the meal decides.*
 
 **Substance decides; appearance serves.**
