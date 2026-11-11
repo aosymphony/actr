@@ -14,11 +14,6 @@ area: common
 - **The family's own documents** over a retelling of them
 - **A level reached** over hours attended
 
-*Tools come as guests, and leave as friends.*  
-*The work stays: our promise.*
-
-**Substance decides; appearance serves.**
-
 ## Propositions
 
 - **1** A course exists to make an operator able to do a job with AO.
