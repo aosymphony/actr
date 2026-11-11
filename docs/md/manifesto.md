@@ -14,8 +14,8 @@ area: common
 - **The family's own documents** over a retelling of them
 - **A level reached** over hours attended
 
-*Tools are guests: welcome, and free to leave.*  
-*The work is the house.*
+*Tools come as guests and leave as friends.*  
+*The work remains: a promise kept.*
 
 **Substance decides; appearance serves.**
 
