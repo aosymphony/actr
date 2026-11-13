@@ -45,7 +45,7 @@ modules:
     - Follow parent_run_id and children between a run and its child runs
     sources:
     - ao-wfen/docs/md/processing.md#3.1
-    - ao-prot/docs/md/demo-prot-ba-re-vf.md
+    - ao-prot/docs/md/demo-ba-re-vf.md
   - id: ao123-operate
     title: Hold, release, skip, rerun, resume
     kind: video

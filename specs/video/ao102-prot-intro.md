@@ -10,7 +10,7 @@ heading per scene: `slide` (a slide built from the scene), `gui` (a
 recording of the prot family GUI), `term` (a recording of a terminal).
 The narration is what the voice says, word for word; the facts are those
 of ao-prot/README.md, ao-prot/docs/md/commands.md and
-ao-prot/docs/md/demo-prot-ba-re-vf.md.
+ao-prot/docs/md/demo-ba-re-vf.md.
 
 ## 1. slide: What Protect does
 
@@ -109,14 +109,14 @@ commands:
 - run: aoex prot backup --help
   keep: '^\s+--(source|target|mode) '
   at: 2
-- run: aoex pkmg chain verify --source $AO_DATA/prot/example/chains/demo-prot-ba-re-vf-1/chain
+- run: aoex pkmg chain verify --source $AO_DATA/prot/example/chains/demo-ba-re-vf-1/chain
   at: 3
 note: "--help narrowed to --source, --target and --mode; verify on the demo's chain"
 ```
 
 ## 7. gui: Proof, not trust
 
-**Shows:** The demo demo-prot-ba-re-vf-1 in the runs table: its child runs — backup-full, the five changes, backup-delta, the-delta-matches, restore, verify-restore — each ok.
+**Shows:** The demo demo-ba-re-vf-1 in the runs table: its child runs — backup-full, the five changes, backup-delta, the-delta-matches, restore, verify-restore — each ok.
 
 **Narration:** Protect is built to be proven. The volume demo backs up a test tree, applies five recorded changes, backs up the delta, and proves the delta found exactly those changes. Then it restores and verifies the result twice: against the chain, entry for entry, and against the source tree, byte for byte. Each step is a child run you can open.
 
@@ -124,8 +124,8 @@ note: "--help narrowed to --source, --target and --mode; verify on the demo's ch
 family: prot
 shots:
 - at: 1
-  steps: [{click: 'text="Commands"'}, {click: 'text="Runs"'}, {click: 'tr:has-text("demo-prot-ba-re-vf-1") >> text=▸'}]
-  caption: "demo-prot-ba-re-vf-1 — every step a child run"
+  steps: [{click: 'text="Commands"'}, {click: 'text="Runs"'}, {click: 'tr:has-text("demo-ba-re-vf-1") >> text=▸'}]
+  caption: "demo-ba-re-vf-1 — every step a child run"
 - at: 3
   steps: [{scroll: 'tr:has-text("the-report")'}]
   highlight: 'tr:has-text("the-delta-matches")'

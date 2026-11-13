@@ -27,7 +27,7 @@ modules:
     sources:
     - ao-prot/README.md
     - ao-prot/docs/md/commands.md#3
-    - ao-prot/docs/md/demo-prot-ba-re-vf.md
+    - ao-prot/docs/md/demo-ba-re-vf.md
   - id: ao102-what-prot-protects
     title: What prot protects — filesystems, databases, VMs, Kubernetes, storage
     kind: reading
@@ -87,8 +87,8 @@ modules:
     - Explain that every family step runs as a child run of the demo's run, listed under it in the runs window
     - Explain why the 1 GB size is enough — variety of files, not volume, decides what a backup must get right
     sources:
-    - ao-prot/docs/md/demo-prot-ba-re-vf.md
-    - ao-prot/specs/example/wf/demo-prot-ba-re-vf-1.yaml
+    - ao-prot/docs/md/demo-ba-re-vf.md
+    - ao-prot/specs/example/wf/demo-ba-re-vf-1.yaml
   - id: ao102-quiz
     title: Protection and packaging — check yourself
     kind: quiz
@@ -113,7 +113,7 @@ modules:
         - Through a vendor backup product
         answer: 1
         explain: Backup is pack and restore is unpack.
-        source: ao-prot/docs/md/demo-prot-ba-re-vf.md
+        source: ao-prot/docs/md/demo-ba-re-vf.md
       - q: How are the packages of a chain numbered?
         choices:
         - "pkg-000001, pkg-000002 …"

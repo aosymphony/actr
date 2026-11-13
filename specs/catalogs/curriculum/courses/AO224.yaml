@@ -128,20 +128,20 @@ modules:
     families: [prot, pkmg, wfen, util]
     prerequisites: [ao224-housekeeping]
     objectives:
-    - Run demo-prot-ba-sy-ba-re-vf (backup, synthesize, backup, restore, verify) and read its report
+    - Run demo-ba-sy-ba-re-vf (backup, synthesize, backup, restore, verify) and read its report
     - Explain why each demo is self-contained — its own test data, chain and restore area — and generated from one template
     sources:
-    - ao-prot/docs/md/demo-prot-ba-sy-ba-re-vf.md
-    - ao-prot/specs/example/wf/demo-prot-ba-sy-ba-re-vf-1.yaml
+    - ao-prot/docs/md/demo-ba-sy-ba-re-vf.md
+    - ao-prot/specs/example/wf/demo-ba-sy-ba-re-vf-1.yaml
     lab:
       setup:
       - an installed prot family and the free space the demo's size needs
       tasks:
-      - Start demo-prot-ba-sy-ba-re-vf-1 from the prot GUI's example group
+      - Start demo-ba-sy-ba-re-vf-1 from the prot GUI's example group
       - aoex wfen history list --limit 5
       check:
         command: aoex wfen history list --limit 20
-        expect-output: demo-prot-ba-sy-ba-re-vf-1
+        expect-output: demo-ba-sy-ba-re-vf-1
         proves: the acceptance demo ran through the engine and is in its history (its report holds the verdicts)
   - id: ao224-quiz
     title: Protection administration — check yourself

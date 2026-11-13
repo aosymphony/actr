@@ -76,20 +76,20 @@ modules:
     families: [fgui, prot, wfen]
     prerequisites: [ao121-runs-table, ao102-demo-walkthrough]
     objectives:
-    - Start demo-prot-ba-re-vf-1 from the prot GUI's example group and follow its child runs
+    - Start demo-ba-re-vf-1 from the prot GUI's example group and follow its child runs
     - Find the run's report and the history of the run on the command line
     sources:
-    - ao-prot/docs/md/demo-prot-ba-re-vf.md
+    - ao-prot/docs/md/demo-ba-re-vf.md
     lab:
       setup:
       - an installed prot family with its GUI, and the 2 GB of free space the 1 GB demo needs
       tasks:
-      - In the prot GUI open the example group and start demo-prot-ba-re-vf-1
+      - In the prot GUI open the example group and start demo-ba-re-vf-1
       - Follow the run in the runs table; open the child runs backup-full, backup-delta, restore and verify-restore
       - aoex wfen history list --limit 5
       check:
         command: aoex wfen history list --limit 20
-        expect-output: demo-prot-ba-re-vf-1
+        expect-output: demo-ba-re-vf-1
         proves: the demo ran through the workflow engine and its run is in the engine's history
 - id: ao121-m3
   title: Reading what AO holds
@@ -172,7 +172,7 @@ modules:
         - Nowhere; sub-workflows are hidden
         answer: 0
         explain: A sub-workflow is a child run with its own id, journal and record, linked to its parent.
-        source: ao-prot/docs/md/demo-prot-ba-re-vf.md
+        source: ao-prot/docs/md/demo-ba-re-vf.md
       - q: A value marked FORCED in the global configuration …
         choices:
         - can be overridden by any family
