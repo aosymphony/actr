@@ -16,7 +16,7 @@ topic: providers
 
 ## The video toolchain
 
-`video build` uses the suite's tools, named in `$AO_HOME/config/acds/video.toml` ([`../../../ao-acds/docs/md/configs.md`](../../../ao-acds/docs/md/configs.md)); `aoex acds video tools` shows where each one is and what is missing:
+`video build` uses the suite's tools, named in `$AO_HOME/config/acds/video.toml` ([`../../../acds/docs/md/configs.md`](../../../acds/docs/md/configs.md)); `aoex acds video tools` shows where each one is and what is missing:
 
 | Tool | For |
 |---|---|

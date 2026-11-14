@@ -153,7 +153,7 @@ blocks:
   - {head: "standards as data", body: "written down and checked", at: 7}
   - {head: "honesty", body: "every claim cites its evidence", at: 8}
   - {head: "learnable", body: "every family has the same shape", at: 9}
-- {type: note, text: "ao-ao/docs/md/principles.md", at: 1}
+- {type: note, text: "ao/docs/md/principles.md", at: 1}
 ```
 
 ## 9. slide: What to remember

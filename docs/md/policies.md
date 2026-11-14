@@ -5,7 +5,7 @@ topic: policies
 
 # ACTR policies
 
-*The stored, named parameters of AO Academy customer training. ACTR's policies are the fleet's parameter policies (ao-clap `policy-lib`), the same model, store and precedence as in [every family](../../../ao-ao/docs/md/policies.md#parameter-policies-in-every-family); the family has no entry policies and no governance file of its own.*
+*The stored, named parameters of AO Academy customer training. ACTR's policies are the fleet's parameter policies (ao-clap `policy-lib`), the same model, store and precedence as in [every family](../../../ao/docs/md/policies.md#parameter-policies-in-every-family); the family has no entry policies and no governance file of its own.*
 
 ## Parameter policies
 
