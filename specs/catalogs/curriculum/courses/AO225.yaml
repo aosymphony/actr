@@ -62,13 +62,13 @@ modules:
     title: Dashboards, alert rules and views as manifests
     kind: reading
     minutes: 12
-    families: [obsv]
+    families: [lens]
     objectives:
     - Explain manifests — validated, PromQL syntax-checked, stored — and the adapters that push them out
-    - Explain obsv's own time-series store, its ingest listener and per-metric retention
+    - Explain lens's own time-series store, its ingest listener and per-metric retention
     sources:
     - ao-obsv/README.md
-    - ao-obsv/docs/md/commands.md
+    - ao-lens/docs/md/commands.md
   - id: ao225-logs-tracing
     title: Logs and traces
     kind: reading
