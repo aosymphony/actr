@@ -15,7 +15,10 @@ variables:
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
   OUTPUT: 'text'  # text for a person, json for a program — text | json
   LESSON: ''  # The video lesson's id
+  TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
+  MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
 - name: plan
   command: >-
-    aoex actr video plan --output "${OUTPUT}" "${LESSON}"
+    aoex actr video plan "${LESSON}" --output "${OUTPUT}"
+  constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}

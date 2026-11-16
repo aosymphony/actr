@@ -25,7 +25,10 @@ variables:
   OUTPUT: 'text'  # text for a person, json for a program — text | json
   SCENES: ''  # Only these scenes (a comma list of numbers) — a quick look at a scene while it is written; the MP4 then holds only them
   LESSON: ''  # One video lesson
+  TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
+  MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
 - name: build
   command: >-
-    aoex actr video build --all-pilot "${ALL_PILOT}" --output "${OUTPUT}" --scenes "${SCENES}" "${LESSON}"
+    aoex actr video build "${LESSON}" --all-pilot "${ALL_PILOT}" --output "${OUTPUT}" --scenes "${SCENES}"
+  constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}
