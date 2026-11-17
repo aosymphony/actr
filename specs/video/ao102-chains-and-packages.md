@@ -85,13 +85,13 @@ blocks:
 
 ## 5. term: Look at a chain
 
-**Shows:** A terminal: `aoex pkmg chain verify --source $AO_DATA/prot/example/chains/demo-ba-re-vf-1/chain`, printing the chain's root, its source, its package count and the state `chain`.
+**Shows:** A terminal: `aoex pkmg check chain --source $AO_DATA/prot/example/chains/demo-ba-re-vf-1/chain`, printing the chain's root, its source, its package count and the state `chain`.
 
-**Narration:** To look at a chain, ask aoex pkmg chain verify. It is read only. It tells you where the chain is, which source it protects, how many packages it holds, and its state. Exit zero means it is a chain.
+**Narration:** To look at a chain, ask aoex pkmg check chain. It is read only. It tells you where the chain is, which source it protects, how many packages it holds, and its state. Exit zero means it is a chain.
 
 ```visual
 commands:
-- run: aoex pkmg chain verify --source $AO_DATA/prot/example/chains/demo-ba-re-vf-1/chain
+- run: aoex pkmg check chain --source $AO_DATA/prot/example/chains/demo-ba-re-vf-1/chain
   at: 1
 note: "read-only: writes nothing"
 ```

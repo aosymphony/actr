@@ -69,10 +69,10 @@ modules:
     prerequisites: [ao102-chains-and-packages]
     objectives:
     - Explain `pkcm check` — is the target a chain of this source, is the mode possible, are the needed packages there — read-only, before a run
-    - Explain `pkmg chain verify` — is this a chain, and its state — and `pkcm verify` — integrity, signatures, restorability of the packages
+    - Explain `pkmg check chain` — is this a chain, and its state — and `pkcm verify` — integrity, signatures, restorability of the packages
     sources:
     - ao-pkcm/README.md
-    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
 - id: ao102-m3
   title: Seeing it work
   lessons:
@@ -131,7 +131,7 @@ modules:
         explain: pkmg synthesize manufactures a full from the chain alone.
         source: ao-pkmg/docs/md/commands.md#the-command-surface-index
       - q: Which command answers "is this directory a chain, and in which state" and writes nothing?
-        choices: [aoex pkmg chain init, aoex pkmg chain verify, aoex pkcm finalize]
+        choices: [aoex pkmg init chain, aoex pkmg check chain, aoex pkcm finalize]
         answer: 1
         explain: chain verify is read-only and exits by the chain's state; chain init creates a chain only when there is none.
-        source: ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+        source: ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain

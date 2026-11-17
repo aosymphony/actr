@@ -252,7 +252,7 @@ Hands-on protection, in a lab directory of your own: make a test tree, back it u
 | Change the tree, back up the delta, prove it (`ao124-backup-delta`) | lab | 20 | prot, pkmg, util |  |
 
 - Lab `ao124-testdata` is graded by `aoex util testdata report --target ${LAB}/src` — the tree exists and the test-data tool knows its base — the starting point of every later lab.
-- Lab `ao124-backup-full` is graded by `aoex pkmg chain verify --source ${LAB}/chain` — the backup wrote a chain — exit 0 is the state `chain`.
+- Lab `ao124-backup-full` is graded by `aoex pkmg check chain --source ${LAB}/chain` — the backup wrote a chain — exit 0 is the state `chain`.
 - Lab `ao124-backup-delta` is graded by `aoex util testdata check --target ${LAB}/src --chain ${LAB}/chain` — the delta's recorded crawl diff equals the tree's own change report — nothing missed, nothing extra.
 
 **Getting it back**
@@ -350,7 +350,7 @@ The pack / unpack substrate as an administrator keeps it: where chains live (fil
 | Chain stores and chains on file stores (`ao223-chain-stores`) | lab | 12 | pkmg |  |
 | Chains on object stores and on tape (`ao223-object-tape`) | reading | 12 | pkmg, pkcm |  |
 
-- Lab `ao223-chain-stores` is graded by `aoex pkmg chain store list --chain-family pkmg` — the store is registered for the family and the GUI's chain discovery will scan it.
+- Lab `ao223-chain-stores` is graded by `aoex pkmg list chain-stores --chain-family pkmg` — the store is registered for the family and the GUI's chain discovery will scan it.
 
 **Packages**
 

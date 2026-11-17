@@ -100,16 +100,16 @@ shots:
 
 ## 6. term: The same on the command line
 
-**Shows:** A terminal: `aoex prot backup --help` narrowed to `--source`, `--target` and `--mode`, then `aoex pkmg chain verify` on the demo's chain, printing the chain's state.
+**Shows:** A terminal: `aoex prot backup --help` narrowed to `--source`, `--target` and `--mode`, then `aoex pkmg check chain` on the demo's chain, printing the chain's state.
 
-**Narration:** On the command line it is the same command. aoex prot backup, with a source, a target and a mode, full or delta. And to check what was written, aoex pkmg chain verify: it reads the chain without changing anything, and tells you its state.
+**Narration:** On the command line it is the same command. aoex prot backup, with a source, a target and a mode, full or delta. And to check what was written, aoex pkmg check chain: it reads the chain without changing anything, and tells you its state.
 
 ```visual
 commands:
 - run: aoex prot backup --help
   keep: '^\s+--(source|target|mode) '
   at: 2
-- run: aoex pkmg chain verify --source $AO_DATA/prot/example/chains/demo-ba-re-vf-1/chain
+- run: aoex pkmg check chain --source $AO_DATA/prot/example/chains/demo-ba-re-vf-1/chain
   at: 3
 note: "--help narrowed to --source, --target and --mode; verify on the demo's chain"
 ```
