@@ -42,18 +42,18 @@ modules:
     prerequisites: [ao124-testdata]
     objectives:
     - Back up a directory into a new chain with `aoex prot backup --mode full`
-    - Check the result is a chain with `aoex pkmg chain verify`
+    - Check the result is a chain with `aoex pkmg check chain`
     sources:
     - ao-prot/docs/md/commands.md#backup
-    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
     lab:
       setup:
       - the tree of ao124-testdata in ${LAB}/src
       tasks:
       - aoex prot backup --source ${LAB}/src --target ${LAB}/chain --mode full
-      - aoex pkmg chain verify --source ${LAB}/chain
+      - aoex pkmg check chain --source ${LAB}/chain
       check:
-        command: aoex pkmg chain verify --source ${LAB}/chain
+        command: aoex pkmg check chain --source ${LAB}/chain
         proves: the backup wrote a chain — exit 0 is the state `chain`
   - id: ao124-backup-delta
     title: Change the tree, back up the delta, prove it
@@ -144,7 +144,7 @@ modules:
     objectives:
     - Place a legal hold on a chain with a case id and a reason
     - List the holds; release one — it stays recorded with who released it
-    - Explain what a hold blocks — housekeeping, pruning, retention expiry and `chain init --fresh`
+    - Explain what a hold blocks — housekeeping, pruning, retention expiry and `init chain --fresh`
     sources:
     - ao-prot/docs/md/commands.md#archive
     lab:
@@ -211,7 +211,7 @@ modules:
       questions:
       - q: Which command proves a restore equals the source tree byte for byte?
         choices:
-        - aoex pkmg chain verify
+        - aoex pkmg check chain
         - aoex pkmg verify --reference <source>
         - aoex prot history list
         answer: 1

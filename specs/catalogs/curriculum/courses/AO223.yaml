@@ -25,15 +25,15 @@ modules:
     - Explain chains on file stores that are not mounted
     sources:
     - ao-pkmg/docs/md/chains-on-file-stores.md
-    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
     lab:
       setup:
       - mkdir -p ${LAB}/chains
       tasks:
-      - aoex pkmg chain store add --store ${LAB}/chains --chain-family pkmg
-      - aoex pkmg chain store list --chain-family pkmg
+      - aoex pkmg add chain-store --store ${LAB}/chains --chain-family pkmg
+      - aoex pkmg list chain-stores --chain-family pkmg
       check:
-        command: aoex pkmg chain store list --chain-family pkmg
+        command: aoex pkmg list chain-stores --chain-family pkmg
         expect-output: chains
         proves: the store is registered for the family and the GUI's chain discovery will scan it
   - id: ao223-object-tape

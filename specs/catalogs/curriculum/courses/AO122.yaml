@@ -90,7 +90,7 @@ modules:
     sources:
     - ao-msgh/README.md
     - ao-stnd/specs/msgs/messages.yaml
-    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--chain-verify--init
+    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
   - id: ao122-notify
     title: Notifications — channels, routes and a test message
     kind: lab
