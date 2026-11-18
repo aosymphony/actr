@@ -28,7 +28,7 @@ tasks:
     && printf '#!/bin/sh\necho "$@" > "$LAB/args"\nexit 0\n' > "${WORK}"/ok/aoex && chmod +x "${WORK}"/ok/aoex
     && aoex actr lab check ao124-backup-full --aoex "${WORK}"/ok/aoex --lab-dir "${WORK}"/lab --output json > "${WORK}"/pass.json
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["passed"] and v["exit"] == 0, v' "${WORK}"/pass.json
-    && grep -q "chain verify --source ${WORK}/lab/chain" "${WORK}"/lab/args
+    && grep -q "check chain --source ${WORK}/lab/chain" "${WORK}"/lab/args
 - name: a-failing-check
   command: >-
     mkdir -p "${WORK}"/bad

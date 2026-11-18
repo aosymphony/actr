@@ -133,5 +133,5 @@ modules:
       - q: Which command answers "is this directory a chain, and in which state" and writes nothing?
         choices: [aoex pkmg init chain, aoex pkmg check chain, aoex pkcm finalize]
         answer: 1
-        explain: chain verify is read-only and exits by the chain's state; chain init creates a chain only when there is none.
+        explain: check chain is read-only and exits by the chain's state; init chain creates a chain only when there is none.
         source: ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
