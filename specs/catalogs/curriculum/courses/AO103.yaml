@@ -8,7 +8,7 @@ summary: >-
   The applications beyond protection, one lesson each at introduction level:
   discovery, migration, the workflow and workload engines, monitoring and
   observability, managed file transfer, document management, the ICT suite
-  (ictp) and the enterprise asset management suite (eamp), and the shared
+  (ictm) and the enterprise asset management suite (eamp), and the shared
   services every family uses — accounts, configuration, providers, standards
   and documentation. Each lesson says what is built and what is declared but
   not yet built.
@@ -91,19 +91,19 @@ modules:
 - id: ao103-m3
   title: The suites
   lessons:
-  - id: ao103-ictp
+  - id: ao103-ictm
     title: The ICT suite — asset, service and lifecycle management
     kind: reading
     minutes: 10
-    families: [ictp, iasm, isvm, ilcm]
+    families: [ictm, icas, icsv, iclc]
     objectives:
-    - Name the suite's parts — iasm (asset management), isvm (service management), ilcm (content and patch lifecycle)
-    - Explain ilcm's flow — repositories, content views, environments, promotion, patch plan and apply
-    - Say what is library code only today (the ictp integration layer persists nothing yet)
+    - Name the suite's parts — icas (asset management), icsv (service management), iclc (content and patch lifecycle)
+    - Explain iclc's flow — repositories, content views, environments, promotion, patch plan and apply
+    - Say what is library code only today (the ictm integration layer persists nothing yet)
     sources:
-    - ao-ictp/README.md
-    - ao-iasm/README.md
-    - ao-ilcm/README.md
+    - ao-ictm/README.md
+    - ao-icas/README.md
+    - ao-iclc/README.md
   - id: ao103-eamp
     title: The enterprise asset management suite (eamp)
     kind: reading
