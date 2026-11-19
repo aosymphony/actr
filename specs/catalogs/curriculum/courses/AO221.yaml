@@ -97,9 +97,9 @@ modules:
       setup:
       - an installed estate with the cfgs family
       tasks:
-      - aoex cfgs list --family prot
+      - aoex cfgs list kvs --family prot
       check:
-        command: aoex cfgs list --family prot
+        command: aoex cfgs list kvs --family prot
         proves: the administrator reads prot's settings in force with their sources
   - id: ao221-providers
     title: Providers and connections

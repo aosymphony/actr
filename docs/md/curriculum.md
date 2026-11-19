@@ -306,7 +306,7 @@ The administrator's estate: one application home ($AO_HOME) and one data root ($
 | The estate — check yourself (`ao221-quiz`) | quiz | 8 | ao, cfgs, moni |  |
 
 - Lab `ao221-daemons` is graded by `aoex moni daemon list --format json` — the administrator sees every daemon of the host, discovered, not listed by hand.
-- Lab `ao221-configuration` is graded by `aoex cfgs list --family prot` — the administrator reads prot's settings in force with their sources.
+- Lab `ao221-configuration` is graded by `aoex cfgs list kvs --family prot` — the administrator reads prot's settings in force with their sources.
 - Lab `ao221-providers` is graded by `aoex prvd list` — the fleet catalogue of providers is readable on this estate.
 
 ### AO222
