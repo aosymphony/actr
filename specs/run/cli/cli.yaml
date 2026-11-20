@@ -172,6 +172,7 @@ commands:
   get:
     about: Show the stored parameter policies (`get policy`)
     compiled: true
+    router: true
     commands:
       policy:
         about: Show the stored policies, or one of them by name
@@ -182,6 +183,7 @@ commands:
           the parameters it sets), or one with --name (`name`, or
           `name@version` for a kept version). None stored is an error.
         compiled: true
+        router: true
         parameters:
           command:
             help: |-
@@ -295,6 +297,7 @@ commands:
   set:
     about: Set a parameter policy (`set policy`)
     compiled: true
+    router: true
     commands:
       policy:
         about: Set a parameter policy as its next version
@@ -306,6 +309,7 @@ commands:
           left out or given empty is not stored. `--help` lists every
           parameter a policy of each command may hold.
         compiled: true
+        router: true
         parameters:
           command:
             help: |-
