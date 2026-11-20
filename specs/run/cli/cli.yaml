@@ -358,7 +358,7 @@ commands:
           sentences; ffmpeg encodes and joins the scenes. Scratch:
           $AO_DATA/scratch/actr/video/<lesson>. The tools:
           $AO_HOME/config/acds/video.toml (`aoex acds video tools` shows
-          them), else /mnt/claude/tools.
+          them), else $AO_DEV_ROOT/tools.
         parameters:
           all-pilot:
             help: |-
