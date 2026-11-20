@@ -1,6 +1,6 @@
 # AO workflow — scenario: curriculum-and-videos
 #
-# THE SHIPPED CURRICULUM READS: `aoex actr list curriculums` lists the
+# THE SHIPPED CURRICULUM READS: `aoex actr list curricula` lists the
 # customer courses (AO101 … AO324; the sales track is acse's), `show` gives a course's outline and
 # a lesson in full, the two pilot video scripts give their scene plans, and
 # `build video` refuses where the suite's tool configuration
@@ -23,14 +23,14 @@ audience: quick
 tasks:
 - name: list-the-courses
   command: >-
-    aoex actr list curriculums --output json > "${WORK}"/courses.json
+    aoex actr list curricula --output json > "${WORK}"/courses.json
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); codes={c["code"] for c in v};
     assert len(v) >= 17, len(v);
     assert {"AO101","AO124","AO324"} <= codes and not any(c.startswith("AOS") or c.startswith("AOP") for c in codes), codes;
     assert all(c["member"] == "actr" for c in v)' "${WORK}"/courses.json
 - name: list-the-sales-lessons
   command: >-
-    aoex actr list curriculums --lessons --audience sales --output json > "${WORK}"/sales.json
+    aoex actr list curricula --lessons --audience sales --output json > "${WORK}"/sales.json
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1]));
     assert v and all("sales" in l["audience"] for l in v), v;
     assert any(l["course"] == "AO101" for l in v)' "${WORK}"/sales.json

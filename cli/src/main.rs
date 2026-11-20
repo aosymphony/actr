@@ -38,7 +38,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Top {
-    /// List: curriculums (the courses or their lessons).
+    /// List: curricula (the courses or their lessons).
     List {
         #[command(subcommand)]
         command: ListCmd,
@@ -110,7 +110,7 @@ enum ListCmd {
     /// Filters combine: `--level operator --track protection`;
     /// `--audience partner` keeps what is for partners (a lesson's own
     /// audience, else its course's).
-    Curriculums {
+    Curricula {
         /// Only this level.
         #[arg(long, value_name = "LEVEL")]
         level: Option<String>,
@@ -286,7 +286,7 @@ fn run(cli: Cli) -> Result<bool, String> {
         None => actr_lib::catalogue(),
     };
     match cli.command {
-        Top::List { command: ListCmd::Curriculums { level, track, audience, lessons, output } } => {
+        Top::List { command: ListCmd::Curricula { level, track, audience, lessons, output } } => {
             render::list(&cat, level, track, audience, lessons, output)
         }
         Top::Show { command: ShowCmd::Curriculum { id, output } } => render::show(&cat, &id, output),

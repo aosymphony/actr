@@ -209,10 +209,10 @@ commands:
             type: string
             value: NAME
   list:
-    about: 'List: curriculums (the courses or their lessons)'
+    about: 'List: curricula (the courses or their lessons)'
     compiled: true
     commands:
-      curriculums:
+      curricula:
         about: List the courses by level, or their lessons
         about_long: |-
           List the courses by level, or their lessons.
@@ -370,7 +370,7 @@ commands:
             - aoex
             - lab-dir
             - output
-          list curriculums:
+          list curricula:
             about: List the courses by level, or their lessons
             parameters:
             - audience
