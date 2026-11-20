@@ -136,10 +136,10 @@ modules:
       setup:
       - an installed estate (wlen is always installed with ao)
       tasks:
-      - aoex wlen jobs
+      - aoex wlen cluster history
       - aoex wlen job status --job <job-id>
       check:
-        command: aoex wlen jobs
+        command: aoex wlen cluster history
         proves: the operator reads the workload engine's job records
   - id: ao123-alerts
     title: Alerts and notifications from the engines
