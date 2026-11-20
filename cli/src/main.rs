@@ -214,7 +214,7 @@ enum VideoCmd {
     /// Playwright's chromium, timed to the sentences; ffmpeg encodes and
     /// joins the scenes. Scratch: $AO_DATA/scratch/actr/video/<lesson>. The
     /// tools: $AO_HOME/config/acds/video.toml (`aoex acds video tools`
-    /// shows them), else /mnt/claude/tools.
+    /// shows them), else $AO_DEV_ROOT/tools.
     Build {
         /// One video lesson.
         #[arg(value_name = "LESSON", required_unless_present = "all_pilot", conflicts_with = "all_pilot")]
