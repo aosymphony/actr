@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# lab show.sh — standalone shell form of ../../../specs/run/wf/atomic/lab.show.yaml.
-# A lab: its setup, tasks and the check that grades it
+# show curriculum.sh — standalone shell form of ../../../specs/run/wf/atomic/show.curriculum.yaml.
+# One course (its outline), module or lesson in full: objectives,
+# families, prerequisites, sources, the lab or the quiz
 # 1 step(s).
 # Required (export as environment variables): ID
 # Optional (--flag, or environment variable): --workflow, --workload,
@@ -31,7 +32,7 @@ done
 
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" >&2; }
 
-log "Step 1/1: show"
-${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex actr lab show "${ID}" --output "${OUTPUT}"
+log "Step 1/1: curriculum"
+${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex actr show curriculum "${ID}" --output "${OUTPUT}"
 
-log "lab show complete."
+log "show curriculum complete."

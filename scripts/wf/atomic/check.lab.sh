@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# curriculum outline.sh — standalone shell form of ../../../specs/run/wf/atomic/curriculum.outline.yaml.
-# Write a course as a document: its modules and lessons with their
-# objectives, families and sources, every lab's setup, tasks and
-# check, every quiz's questions — never an answer
+# check lab.sh — standalone shell form of ../../../specs/run/wf/atomic/check.lab.yaml.
+# Grade a lab by running its check command
 # 1 step(s).
-# Required (export as environment variables): COURSE
+# Required (export as environment variables): ID
 # Optional (--flag, or environment variable): --workflow, --workload,
-# --output-file, --output, --time-limit, --memory-limit
+# --aoex, --dry-run, --lab-dir, --output, --time-limit, --memory-limit
 # Generated from the wfen workflow by ao/gen-wf-scripts.py — edit the yaml.
 
 set -euo pipefail
 
-: "${COURSE:?required — set the COURSE environment variable}"
+: "${ID:?required — set the ID environment variable}"
 
 WORKFLOW="${WORKFLOW:-wfen}"
 WORKLOAD="${WORKLOAD:-wlen}"
-OUTPUT_FILE="${OUTPUT_FILE:-}"
+AOEX="${AOEX:-}"
+DRY_RUN="${DRY_RUN:-false}"
+LAB_DIR="${LAB_DIR:-}"
 OUTPUT="${OUTPUT:-text}"
 TIME_LIMIT="${TIME_LIMIT:-}"
 MEMORY_LIMIT="${MEMORY_LIMIT:-}"
@@ -24,7 +24,9 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --workflow) WORKFLOW="$2"; shift 2 ;;
     --workload) WORKLOAD="$2"; shift 2 ;;
-    --output-file) OUTPUT_FILE="$2"; shift 2 ;;
+    --aoex) AOEX="$2"; shift 2 ;;
+    --dry-run) DRY_RUN="$2"; shift 2 ;;
+    --lab-dir) LAB_DIR="$2"; shift 2 ;;
     --output) OUTPUT="$2"; shift 2 ;;
     --time-limit) TIME_LIMIT="$2"; shift 2 ;;
     --memory-limit) MEMORY_LIMIT="$2"; shift 2 ;;
@@ -35,7 +37,7 @@ done
 
 log() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" >&2; }
 
-log "Step 1/1: outline"
-${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex actr curriculum outline "${COURSE}" --out "${OUTPUT_FILE}" --output "${OUTPUT}"
+log "Step 1/1: lab"
+${TIME_LIMIT:+timeout ${TIME_LIMIT}} aoex actr check lab "${ID}" --aoex "${AOEX}" --dry-run "${DRY_RUN}" --lab-dir "${LAB_DIR}" --output "${OUTPUT}"
 
-log "curriculum outline complete."
+log "check lab complete."

@@ -2,26 +2,33 @@
 # — do not edit; regenerate. An ATOMIC command's card (user-ruled 2026-10-01):
 # one step, the compiled command itself, so it runs under a workflow engine
 # (and a workload engine's resource control) like every other command.
-name: lab check
+name: build video
 kind: atomic
 group: execute
 description: |-
-  Grade a lab by running its check command
+  Build a video lesson: the video, its subtitles and its poster
 runner: shell
-parameters:
-  ID: {required: true}
+results:
+- kind: video
+  path: '${AO_DATA}/actr/video/*/*.mp4'
+  title: 'video lesson'
+- kind: document
+  path: '${AO_DATA}/actr/video/*/*.srt'
+  title: 'narration (subtitles)'
+- kind: image
+  path: '${AO_DATA}/actr/video/*/*.png'
+  title: 'poster'
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
-  AOEX: ''  # The aoex to grade with (its directory goes first on PATH); empty = the aoex on PATH
-  DRY_RUN: 'false'  # Print the command, run nothing — true | false
-  LAB_DIR: ''  # The learner's lab directory (`${LAB}` in the lab's commands)
+  ALL_PILOT: 'false'  # Every video lesson that has a script (the pilot set) — true | false
   OUTPUT: 'text'  # text for a person, json for a program — text | json
-  ID: ''  # The lab lesson's id
+  SCENES: ''  # Only these scenes (a comma list of numbers) — a quick look at a scene while it is written; the MP4 then holds only them
+  LESSON: ''  # One video lesson
   TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
   MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
-- name: check
+- name: video
   command: >-
-    aoex actr lab check "${ID}" --aoex "${AOEX}" --dry-run "${DRY_RUN}" --lab-dir "${LAB_DIR}" --output "${OUTPUT}"
+    aoex actr build video "${LESSON}" --all-pilot "${ALL_PILOT}" --output "${OUTPUT}" --scenes "${SCENES}"
   constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}

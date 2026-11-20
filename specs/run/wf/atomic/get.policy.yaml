@@ -2,33 +2,22 @@
 # — do not edit; regenerate. An ATOMIC command's card (user-ruled 2026-10-01):
 # one step, the compiled command itself, so it runs under a workflow engine
 # (and a workload engine's resource control) like every other command.
-name: video build
+name: get policy
 kind: atomic
 group: execute
 description: |-
-  Build a video lesson: the video, its subtitles and its poster
+  Show the stored policies, or one of them by name
 runner: shell
-results:
-- kind: video
-  path: '${AO_DATA}/actr/video/*/*.mp4'
-  title: 'video lesson'
-- kind: document
-  path: '${AO_DATA}/actr/video/*/*.srt'
-  title: 'narration (subtitles)'
-- kind: image
-  path: '${AO_DATA}/actr/video/*/*.png'
-  title: 'poster'
 variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
-  ALL_PILOT: 'false'  # Every video lesson that has a script (the pilot set) — true | false
-  OUTPUT: 'text'  # text for a person, json for a program — text | json
-  SCENES: ''  # Only these scenes (a comma list of numbers) — a quick look at a scene while it is written; the MP4 then holds only them
-  LESSON: ''  # One video lesson
+  COMMAND: ''  # One command's policies (a policy is keyed by command and name): with --name the one policy, alone every policy of the command
+  JSON: 'false'  # Machine-readable: one JSON object (`{family, policies: […]}`) — true | false
+  NAME: ''  # One policy: `name`, or `name@version` for a kept version (none = every stored policy; without --command every command's of that name — `--name default` shows every command's default policy, each named like its command)
   TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
   MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
-- name: build
+- name: policy
   command: >-
-    aoex actr video build "${LESSON}" --all-pilot "${ALL_PILOT}" --output "${OUTPUT}" --scenes "${SCENES}"
+    aoex actr get policy --command "${COMMAND}" --json "${JSON}" --name "${NAME}"
   constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}
