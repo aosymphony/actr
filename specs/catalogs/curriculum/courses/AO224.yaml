@@ -40,10 +40,10 @@ modules:
       setup:
       - the tree of ao124-testdata in ${LAB}/src
       tasks:
-      - aoex prot policy set --name lab-home --command backup --source ${LAB}/src --target ${LAB}/chain
-      - aoex prot policy get --name lab-home
+      - aoex prot set policy --name lab-home --command backup --source ${LAB}/src --target ${LAB}/chain
+      - aoex prot get policy --name lab-home
       check:
-        command: aoex prot policy get --name lab-home
+        command: aoex prot get policy --name lab-home
         proves: the policy is stored under its name with a version and can be used as `--policy lab-home`
 - id: ao224-m2
   title: Retention and archive

@@ -99,7 +99,7 @@ note: "--help output narrowed to --source, --target and --mode, each line cut at
 
 ## 6. slide: Making it concrete, and keeping it
 
-**Shows:** Three rows — the call; a parameter policy (`policy set --command <activity> --name P …`, used as `--policy P`); a stored command (`--save-command`, run by its name) — and the note "a schedule only says when".
+**Shows:** Three rows — the call; a parameter policy (`set policy --command <activity> --name P …`, used as `--policy P`); a stored command (`--save-command`, run by its name) — and the note "a schedule only says when".
 
 **Narration:** There are three ways to make an activity concrete, and each of them is parameters. The call itself gives the values. A parameter policy keeps one activity's parameters with their values under a name. You use it with the policy flag, and a flag on the call wins over it. A stored command keeps the call itself, and runs by its name. A schedule only says when. It never carries parameters.
 
@@ -109,7 +109,7 @@ blocks:
   head: ["", what it holds, how it is made]
   rows:
   - {cells: [the call, "the activity and its parameter values", "aoex <family> <activity> --… …"], at: 2}
-  - {cells: [a parameter policy, "one activity's parameters with their values, under a name", "policy set --command <activity> --name P …  ·  used as --policy P"], at: 3}
+  - {cells: [a parameter policy, "one activity's parameters with their values, under a name", "set policy --command <activity> --name P …  ·  used as --policy P"], at: 3}
   - {cells: [a stored command, "the call itself, with its values or a policy", "the call with --save-command NAME  ·  run as aoex <family> NAME"], at: 5}
 - {type: note, text: "a schedule only says when — it never carries parameters", at: 6}
 ```

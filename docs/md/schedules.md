@@ -16,7 +16,7 @@ aoex actr check --save-command actr-check-nightly --schedule 'daily 03:00'
 
 - `--save-command NAME` stores the call with its values as a **stored command**, run by its name: `aoex actr actr-check-nightly`.
 - Stored commands, `--schedule`, what a scheduled call must name, calendars and triggers: [scheduling a command of any family](../../../ao/docs/md/schedules.md#scheduling-a-command-of-any-family).
-- `aoex actr video build --all-pilot` is the long one — every video lesson with a script; schedule it off hours.
+- `aoex actr build video --all-pilot` is the long one — every video lesson with a script; schedule it off hours.
 
 ## In the GUI
 

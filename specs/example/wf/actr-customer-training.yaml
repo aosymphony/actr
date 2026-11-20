@@ -27,7 +27,7 @@ description: |-
 
   EXPECTED  every run ok; four documents in DEMO_DOCS, written by this run: <intro course>-outline.md, <course>-outline.md, lab-<lab>.txt, video-plan-<lesson>.txt.
 
-  NEEDS  actr; a few kilobytes under $AO_DATA. Nothing is graded and no video is built (`aoex actr lab check`, `aoex actr video build` do that).
+  NEEDS  actr; a few kilobytes under $AO_DATA. Nothing is graded and no video is built (`aoex actr check lab`, `aoex actr build video` do that).
 runner: shell
 variables:
   DEMO_INTRO_COURSE: 'AO101'        # the introduction course written as a course outline
@@ -62,17 +62,17 @@ tasks:
 - name: the-introduction
   # the course a customer starts with, as the trainer teaches it
   command: >-
-    aoex actr curriculum outline "${DEMO_INTRO_COURSE}"
+    aoex actr outline curriculum "${DEMO_INTRO_COURSE}"
     --out "${DEMO_DOCS}/${DEMO_INTRO_COURSE}-outline.md" --output "${OUTPUT}"
 - name: the-operator-course
   # an operator course with its labs and their checks
   command: >-
-    aoex actr curriculum outline "${COURSE}"
+    aoex actr outline curriculum "${COURSE}"
     --out "${DEMO_DOCS}/${COURSE}-outline.md" --output "${OUTPUT}"
 - name: a-lab-sheet
   # one lab as the learner gets it; text, the sheet as a person reads it
   command: >-
-    aoex actr lab show "${LAB}" --output text > "${DEMO_DOCS}/lab-${LAB}.txt"
+    aoex actr show lab "${LAB}" --output text > "${DEMO_DOCS}/lab-${LAB}.txt"
 - name: a-video-plan
   # the scene plan a video lesson is built from: each scene, what it
   # shows, its narration, its length; text, as a person reads it

@@ -2,8 +2,8 @@
 # person, folded into the atomic cards by ao-ao/scripts/build/gen-atomic-cards.py
 # (`results:`): kind, path pattern (variables expanded; a file counts when the
 # run wrote it), title. Opened in the family's Results window and with
-# `aoex actr results list | show | open`.
-video build:
+# `aoex actr list | show | open results`.
+build video:
 - kind: video
   path: '${AO_DATA}/actr/video/*/*.mp4'
   title: video lesson
@@ -13,7 +13,7 @@ video build:
 - kind: image
   path: '${AO_DATA}/actr/video/*/*.png'
   title: poster
-curriculum outline:
+outline curriculum:
 - kind: curriculum
   path: '${OUTPUT_FILE}'
   title: course outline

@@ -12,11 +12,11 @@ topic: providers
 | What | For |
 |---|---|
 | the fleet's documents and commands | `check` proves every source and command the catalogue names — the checkouts under `--fleet-root`, else the installation under `$AO_HOME` |
-| `aoex` | `lab check` runs a lab's check command with it (`--aoex`, `AO_ACTR_AOEX`) |
+| `aoex` | `check lab` runs a lab's check command with it (`--aoex`, `AO_ACTR_AOEX`) |
 
 ## The video toolchain
 
-`video build` uses the suite's tools, named in `$AO_HOME/config/acds/video.toml` ([`../../../acds/docs/md/configs.md`](../../../acds/docs/md/configs.md)); `aoex acds video tools` shows where each one is and what is missing:
+`build video` uses the suite's tools, named in `$AO_HOME/config/acds/video.toml` ([`../../../acds/docs/md/configs.md`](../../../acds/docs/md/configs.md)); `aoex acds video tools` shows where each one is and what is missing:
 
 | Tool | For |
 |---|---|

@@ -55,7 +55,7 @@ modules:
     sources:
     - ao-ao/docs/md/parameters-vocabulary.md
   - id: ao122-policies
-    title: Parameter policies — `policy set`, `policy get`, `--policy`
+    title: Parameter policies — `set policy`, `get policy`, `--policy`
     kind: lab
     minutes: 15
     families: [ao, stnd]
@@ -71,10 +71,10 @@ modules:
       setup:
       - an installed AO estate
       tasks:
-      - aoex ao policy get
-      - aoex stnd policy get
+      - aoex ao get policy
+      - aoex stnd get policy
       check:
-        command: aoex ao policy get
+        command: aoex ao get policy
         proves: the operator can read the estate's stored parameter policies
 - id: ao122-m3
   title: Reading results

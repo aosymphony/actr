@@ -5,14 +5,14 @@ topic: results
 
 # ACTR results
 
-*What a run of AO Academy customer training leaves behind for a person, in the three classes of results: outputs, statuses and events. The GUI shows them in Results; `aoex actr results list | show | open` reads them.*
+*What a run of AO Academy customer training leaves behind for a person, in the three classes of results: outputs, statuses and events. The GUI shows them in Results; `aoex actr list | show | open results` reads them.*
 
 ## Outputs
 
 | Command | Result | Where |
 |---|---|---|
-| `video build <lesson>` | **the video lesson** (MP4), **its narration** (SRT) and **its poster** (PNG) | `$AO_DATA/actr/video/<lesson>/` |
-| `curriculum outline <course> --out FILE` | **the course outline** (Markdown) | `--out` |
+| `build video <lesson>` | **the video lesson** (MP4), **its narration** (SRT) and **its poster** (PNG) | `$AO_DATA/actr/video/<lesson>/` |
+| `outline curriculum <course> --out FILE` | **the course outline** (Markdown) | `--out` |
 
 - They are declared in `specs/run/results.yaml` and folded into the cards' `results:`.
 - A document command given no `--out` prints it: no result is recorded.
@@ -21,7 +21,7 @@ topic: results
 ## Statuses
 
 - **check** — the gate: errors exit 1, warnings are listed.
-- **lab check** — a lab graded: pass exits 0, fail 1.
+- **check lab** — a lab graded: pass exits 0, fail 1.
 
 ## Events
 

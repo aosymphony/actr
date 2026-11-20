@@ -14,7 +14,7 @@ topic: scripts
 ## No generator of its own
 
 - This family's [`curriculum.md`](curriculum.md) is written by the suite's generator: `acds/scripts/gen-curriculum.py --member ao-actr` ([`../../../acds/docs/md/scripts.md`](../../../acds/docs/md/scripts.md)).
-- `video build` runs the suite's video workflow, `acds/scripts/video/` (same document).
+- `build video` runs the suite's video workflow, `acds/scripts/video/` (same document).
 
 ## The cards
 

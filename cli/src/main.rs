@@ -6,8 +6,8 @@
 //! The catalogue (specs/catalogs) and the video scripts (specs/video) are
 //! compiled into actr-lib; `--catalogue DIR` reads another copy (a checkout's
 //! specs/catalogs while it is being edited). Every verb reads only, except
-//! the graders (`lab check`), which run one
-//! read-only aoex command of the family they teach, and `video build`, which writes the video into $AO_DATA/actr/video, and the documents (`curriculum outline`), which write the file their `--out` names.
+//! the graders (`check lab`), which run one
+//! read-only aoex command of the family they teach, and `build video`, which writes the video into $AO_DATA/actr/video, and the documents (`outline curriculum`), which write the file their `--out` names.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -38,12 +38,28 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Top {
-    /// The curriculum: courses, modules and lessons.
-    Curriculum {
+    /// List: curriculums (the courses or their lessons).
+    List {
         #[command(subcommand)]
-        command: CurriculumCmd,
+        command: ListCmd,
     },
-    /// Check the catalogue and every reference it makes into the fleet.
+    /// Show: curriculum (a course, module or lesson), lab.
+    Show {
+        #[command(subcommand)]
+        command: ShowCmd,
+    },
+    /// Write a document: curriculum (a course's outline).
+    Outline {
+        #[command(subcommand)]
+        command: OutlineCmd,
+    },
+    /// Build: video (a video lesson).
+    Build {
+        #[command(subcommand)]
+        command: BuildCmd,
+    },
+    /// Check the catalogue and every reference it makes into the fleet;
+    /// `check lab` grades a lab.
     ///
     /// THE GATE: check the catalogue (ids, levels, tracks, audiences,
     /// prerequisites — another member's through the fleet) and every
@@ -53,7 +69,10 @@ enum Top {
     /// The fleet is a directory of checkouts with `--fleet-root`
     /// (`<dir>/ao-prot/docs/md/…`), else the installation
     /// (`$AO_HOME/prot/docs/md/…`). Errors exit 1; warnings are listed.
+    #[command(args_conflicts_with_subcommands = true)]
     Check {
+        #[command(subcommand)]
+        command: Option<CheckCmd>,
         /// A directory of fleet checkouts (`<dir>/*`); empty = the
         /// installed families under $AO_HOME.
         #[arg(long, value_name = "FLEET_ROOT")]
@@ -62,12 +81,7 @@ enum Top {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
-    /// The labs: what to prepare and do, and the check that grades them.
-    Lab {
-        #[command(subcommand)]
-        command: LabCmd,
-    },
-    /// The videos: the scene plan of a lesson's script; the build.
+    /// The videos: the scene plan of a lesson's script.
     Video {
         #[command(subcommand)]
         command: VideoCmd,
@@ -87,7 +101,7 @@ enum Top {
 }
 
 #[derive(Subcommand)]
-enum CurriculumCmd {
+enum ListCmd {
     /// List the courses by level, or their lessons.
     ///
     /// The courses by level, one line each: code, track, lessons, minutes,
@@ -96,7 +110,7 @@ enum CurriculumCmd {
     /// Filters combine: `--level operator --track protection`;
     /// `--audience partner` keeps what is for partners (a lesson's own
     /// audience, else its course's).
-    List {
+    Curriculums {
         /// Only this level.
         #[arg(long, value_name = "LEVEL")]
         level: Option<String>,
@@ -113,9 +127,13 @@ enum CurriculumCmd {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
+}
+
+#[derive(Subcommand)]
+enum ShowCmd {
     /// One course (its outline), module or lesson in full: objectives,
     /// families, prerequisites, sources, the lab or the quiz.
-    Show {
+    Curriculum {
         /// A course code, a module id or a lesson id.
         #[arg(value_name = "ID")]
         id: String,
@@ -123,6 +141,19 @@ enum CurriculumCmd {
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
     },
+    /// A lab: its setup, tasks and the check that grades it.
+    Lab {
+        /// The lab lesson's id.
+        #[arg(value_name = "ID")]
+        id: String,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+}
+
+#[derive(Subcommand)]
+enum OutlineCmd {
     /// Write a course as a document: its modules and lessons with their
     /// objectives, families and sources, every lab's setup, tasks and
     /// check, every quiz's questions — never an answer.
@@ -130,7 +161,7 @@ enum CurriculumCmd {
     /// The training material of one course as Markdown, for the trainer who
     /// teaches it and the learner who works through it. `--out` writes it
     /// to a file (default: printed).
-    Outline {
+    Curriculum {
         /// The course's code (AO101).
         #[arg(value_name = "COURSE")]
         course: String,
@@ -145,16 +176,7 @@ enum CurriculumCmd {
 }
 
 #[derive(Subcommand)]
-enum LabCmd {
-    /// A lab: its setup, tasks and the check that grades it.
-    Show {
-        /// The lab lesson's id.
-        #[arg(value_name = "ID")]
-        id: String,
-        /// text for a person, json for a program.
-        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
-        output: Output,
-    },
+enum CheckCmd {
     /// Grade a lab by running its check command.
     ///
     /// GRADE a lab: run its check command and compare the exit status (and
@@ -163,7 +185,7 @@ enum LabCmd {
     /// The command runs through `sh -c` with LAB set to the lab directory
     /// (`--lab-dir`, default $AO_DATA/actr/labs/<id>); `--aoex` puts that
     /// aoex first on PATH. `--dry-run` prints the command and runs nothing.
-    Check {
+    Lab {
         /// The lab lesson's id.
         #[arg(value_name = "ID")]
         id: String,
@@ -183,22 +205,8 @@ enum LabCmd {
     },
 }
 
-
 #[derive(Subcommand)]
-enum VideoCmd {
-    /// Show the scene plan of a video lesson's script.
-    ///
-    /// The scene plan of a video lesson's script (specs/video/<id>.md):
-    /// every scene with its kind (slide, diagram, gui, term), what it shows,
-    /// its narration and the estimated length.
-    Plan {
-        /// The video lesson's id.
-        #[arg(value_name = "LESSON")]
-        lesson: String,
-        /// text for a person, json for a program.
-        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
-        output: Output,
-    },
+enum BuildCmd {
     /// Build a video lesson: the video, its subtitles and its poster.
     ///
     /// Build a video lesson: narration, pictures and assembly into
@@ -215,7 +223,7 @@ enum VideoCmd {
     /// joins the scenes. Scratch: $AO_DATA/scratch/actr/video/<lesson>. The
     /// tools: $AO_HOME/config/acds/video.toml (`aoex acds video tools`
     /// shows them), else $AO_DEV_ROOT/tools.
-    Build {
+    Video {
         /// One video lesson.
         #[arg(value_name = "LESSON", required_unless_present = "all_pilot", conflicts_with = "all_pilot")]
         lesson: Option<String>,
@@ -232,10 +240,26 @@ enum VideoCmd {
     },
 }
 
+#[derive(Subcommand)]
+enum VideoCmd {
+    /// Show the scene plan of a video lesson's script.
+    ///
+    /// The scene plan of a video lesson's script (specs/video/<id>.md):
+    /// every scene with its kind (slide, diagram, gui, term), what it shows,
+    /// its narration and the estimated length.
+    Plan {
+        /// The video lesson's id.
+        #[arg(value_name = "LESSON")]
+        lesson: String,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+}
 
 fn main() -> ExitCode {
-    // THE SHARED PARSER (every family binary): the fleet policy (policy set |
-    // get, --policy P | none, the default policy), an empty value = not given
+    // THE SHARED PARSER (every family binary): the fleet policy (set policy |
+    // get policy, --policy P | none, the default policy), an empty value = not given
     let cli = command_spec::clap_bridge::parse_nested_help::<Cli>();
     match run(cli) {
         Ok(true) => ExitCode::SUCCESS,
@@ -262,20 +286,20 @@ fn run(cli: Cli) -> Result<bool, String> {
         None => actr_lib::catalogue(),
     };
     match cli.command {
-        Top::Curriculum { command: CurriculumCmd::List { level, track, audience, lessons, output } } => {
+        Top::List { command: ListCmd::Curriculums { level, track, audience, lessons, output } } => {
             render::list(&cat, level, track, audience, lessons, output)
         }
-        Top::Curriculum { command: CurriculumCmd::Show { id, output } } => render::show(&cat, &id, output),
-        Top::Curriculum { command: CurriculumCmd::Outline { course, out, output } } => {
+        Top::Show { command: ShowCmd::Curriculum { id, output } } => render::show(&cat, &id, output),
+        Top::Outline { command: OutlineCmd::Curriculum { course, out, output } } => {
             document::curriculum_outline(&cat, &course, out.as_deref(), output)
         }
-        Top::Check { fleet_root, output } => render::do_check(&cat, &render::fleet_of(fleet_root.as_deref()), output),
-        Top::Lab { command: LabCmd::Show { id, output } } => render::lab_show(&cat, &id, output),
-        Top::Lab { command: LabCmd::Check { id, lab_dir, aoex, dry_run, output } } => {
+        Top::Check { command: None, fleet_root, output } => render::do_check(&cat, &render::fleet_of(fleet_root.as_deref()), output),
+        Top::Show { command: ShowCmd::Lab { id, output } } => render::lab_show(&cat, &id, output),
+        Top::Check { command: Some(CheckCmd::Lab { id, lab_dir, aoex, dry_run, output }), .. } => {
             render::lab_check(&cat, &id, lab_dir, aoex.as_deref(), dry_run, output)
         }
         Top::Video { command: VideoCmd::Plan { lesson, output } } => render::video_plan(&cat, &lesson, output),
-        Top::Video { command: VideoCmd::Build { lesson, all_pilot: _, scenes, output } } => {
+        Top::Build { command: BuildCmd::Video { lesson, all_pilot: _, scenes, output } } => {
             render::video_build(&cat, lesson.as_deref(), scenes.as_deref(), output)
         }
         Top::GenMan { .. } | Top::GenSpecsCli { .. } => unreachable!(),
