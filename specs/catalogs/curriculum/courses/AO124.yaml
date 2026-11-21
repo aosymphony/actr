@@ -50,7 +50,7 @@ modules:
       setup:
       - the tree of ao124-testdata in ${LAB}/src
       tasks:
-      - aoex prot backup --source ${LAB}/src --target ${LAB}/chain --mode full
+      - aoex prot backup --source ${LAB}/src --source-type fs --target ${LAB}/chain --target-type fs --target-copy-policy none --mode full
       - aoex pkmg check chain --source ${LAB}/chain
       check:
         command: aoex pkmg check chain --source ${LAB}/chain
@@ -74,7 +74,7 @@ modules:
       - aoex util testdata change --target ${LAB}/src --data-step modify
       - aoex util testdata change --target ${LAB}/src --data-step add
       - aoex util testdata change --target ${LAB}/src --data-step delete
-      - aoex prot backup --source ${LAB}/src --target ${LAB}/chain --mode delta
+      - aoex prot backup --source ${LAB}/src --source-type fs --target ${LAB}/chain --target-type fs --target-copy-policy none --mode delta
       check:
         command: aoex util testdata check --target ${LAB}/src --chain ${LAB}/chain
         proves: the delta's recorded crawl diff equals the tree's own change report — nothing missed, nothing extra

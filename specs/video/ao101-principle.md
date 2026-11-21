@@ -37,9 +37,9 @@ blocks:
 - {type: code, big: true, lines: ["aoex <family> <activity> --<parameter> <value> …"], at: 1}
 - type: code
   lines:
-  - {text: "aoex prot backup  --source /data/home --target /backup/home/chain", at: 3}
+  - {text: "aoex prot backup  --source /data/home --source-type fs --target /backup/home/chain --target-type fs --target-copy-policy none", at: 3}
   - {text: "aoex prot restore --source /backup/home/chain --target /restore/home", at: 3}
-  - {text: "aoex pkmg pack    --source /data/home --target /backup/home/chain --mode delta", at: 4}
+  - {text: "aoex pkmg pack    --source /data/home --source-type fs --target /backup/home/chain --target-type fs --target-copy-policy none --mode delta", at: 4}
   - {text: "aoex migr run     --kind db --source oracle://… --target postgresql://…", at: 5}
   - {text: "aoex disc discover --kind fs --source /data", at: 5}
   - {text: "aoex install prot", at: 6}
