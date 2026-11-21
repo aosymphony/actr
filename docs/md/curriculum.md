@@ -430,7 +430,7 @@ Keeping the estate healthy: moni's checks, triggers, health states and the probl
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Dashboards, alert rules and views as manifests (`ao225-obsv-manifests`) | reading | 12 | lens |  |
+| Dashboards, alert rules and views as manifests (`ao225-obsv-manifests`) | reading | 12 | obsv |  |
 | Logs and traces (`ao225-logs-tracing`) | reading | 8 | moni, obsv | planned — Log collection and distributed tracing are gaps in the monitoring matrix (ao-moni/docs/md/gap-analysis.md, rows C2 and C3: missing). |
 | Monitoring and observability — check yourself (`ao225-quiz`) | quiz | 6 | moni, obsv |  |
 
