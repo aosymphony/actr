@@ -224,7 +224,8 @@ enum BuildCmd {
     /// tools: $AO_HOME/config/acds/video.toml (`aoex acds video tools`
     /// shows them), else $AO_DEV_ROOT/tools.
     Video {
-        /// One video lesson.
+        /// One video lesson; absent = --all-pilot's set (one of the two is
+        /// given).
         #[arg(value_name = "LESSON", required_unless_present = "all_pilot", conflicts_with = "all_pilot")]
         lesson: Option<String>,
         /// Every video lesson that has a script (the pilot set).
