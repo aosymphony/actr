@@ -83,7 +83,8 @@ commands:
         positionals:
         - name: lesson
           help: |-
-            One video lesson
+            One video lesson; absent = --all-pilot's set (one of the
+            two is given)
           type: string
           required_when:
           - all-pilot:
