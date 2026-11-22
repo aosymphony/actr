@@ -85,6 +85,9 @@ commands:
           help: |-
             One video lesson
           type: string
+          required_when:
+          - all-pilot:
+            - 'false'
   check:
     about: |-
       Check the catalogue and every reference it makes into the fleet;

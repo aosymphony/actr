@@ -8,6 +8,8 @@ group: execute
 description: |-
   Build a video lesson: the video, its subtitles and its poster
 runner: shell
+parameters:
+  LESSON: {required: false, required_when: {ALL_PILOT: ['false']}}
 results:
 - kind: video
   path: '${AO_DATA}/actr/video/*/*.mp4'
