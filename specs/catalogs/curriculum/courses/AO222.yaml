@@ -108,7 +108,7 @@ modules:
       setup:
       - two enrolled accounts, one holding `approve`
       tasks:
-      - aoex user approval request --for "aoex prot housekeeping prune-execute" --reason training
+      - aoex user approval request --for "aoex prot housekeeping prune execute" --reason training
       - (second account) aoex user approval grant <id>
       - aoex user approval list
       check:
