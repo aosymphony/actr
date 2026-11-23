@@ -156,9 +156,9 @@ modules:
     quiz:
       questions:
       - q: Which housekeeping step is irreversible?
-        choices: [plan, execute, prune-execute]
+        choices: [plan, execute, prune execute]
         answer: 2
-        explain: execute writes logical-delete markers; prune-execute removes package directories and needs --confirm.
+        explain: execute writes logical-delete markers; prune execute removes package directories and needs --confirm.
         source: ao-prot/docs/md/commands.md#housekeeping
       - q: What does `governance check` report as `stale-recovery-point`?
         choices:
