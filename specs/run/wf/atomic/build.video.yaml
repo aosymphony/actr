@@ -24,13 +24,13 @@ variables:
   WORKFLOW: 'wfen'  # wfen | queue — the workflow engine that runs this card
   WORKLOAD: 'wlen'  # wlen | slurm — the workload engine that places its work
   ALL_PILOT: 'false'  # Every video lesson that has a script (the pilot set) — true | false
-  OUTPUT: 'text'  # text for a person, json for a program — text | json
   SCENES: ''  # Only these scenes (a comma list of numbers) — a quick look at a scene while it is written; the MP4 then holds only them
+  OUTPUT: 'text'  # text for a person, json for a program — text | json
   LESSON: ''  # One video lesson; absent = --all-pilot's set (one of the two is given)
   TIME_LIMIT: ''  # the step's time limit (90s, 30m, 2h); empty = none — wlen ends the step at it
   MEMORY_LIMIT: ''  # the step's memory limit (512MiB, 8GiB); empty = none
 tasks:
 - name: video
   command: >-
-    aoex actr build video "${LESSON}" --all-pilot "${ALL_PILOT}" --output "${OUTPUT}" --scenes "${SCENES}"
+    aoex actr build video "${LESSON}" --all-pilot "${ALL_PILOT}" --scenes "${SCENES}" --output "${OUTPUT}"
   constraints: {time: '${TIME_LIMIT}', memory: '${MEMORY_LIMIT}'}
