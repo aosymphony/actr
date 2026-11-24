@@ -27,7 +27,7 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 
 ## 2. The commands and their tests
 
-9 commands; 7 have every test kind their class requires.
+10 commands; 7 have every test kind their class requires.
 One row per command and test: the kind, the test, what it proves.
 A scenario with cases names them; `exit` in the check column means only the exit code is checked, `asserted` that the outcome is.
 `<family>:<scenario>` is a scenario of another family that calls the command.
@@ -37,6 +37,8 @@ A scenario with cases names them; `exit` in the check column means only the exit
 |---|---|---|---|---|
 | `build video` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
 | `build video` | unit | `aoex-actr` `build_video_takes_one_lesson_or_the_pilot_set_never_both` | test | build video takes one lesson or the pilot set never both |
+| `check` | unit | `actr-lib` `the_embedded_catalogue_parses_and_checks_clean_alone` | test | the embedded catalogue parses and checks clean alone |
+| `check` | unit | `actr-lib` `the_embedded_catalogue_checks_clean_against_the_fleet` | test | the embedded catalogue checks clean against the fleet |
 | `check lab` | cli | `lab-grading` | asserted | check lab passes and fails on the check command's result, with a stand-in aoex |
 | `check lab` | unit | `aoex-actr` `check_lab_dry_run_runs_nothing_and_a_planned_lab_is_refused` | test | check lab dry run runs nothing and a planned lab is refused |
 | `get policy` | — | — | — | excluded by the test plan |
@@ -54,7 +56,11 @@ A scenario with cases names them; `exit` in the check column means only the exit
 
 ## 3. Not tested yet
 
-Every command has every required kind.
+A required kind without a test, and the rule that requires it.
+
+| command | missing | required because |
+|---|---|---|
+| `check` | cli | every command |
 
 ## 4. Called, the result not checked
 
@@ -64,6 +70,6 @@ None.
 
 | command | reason |
 |---|---|
-| `get policy` | the router's own commands (ao-clap, the same code in every family) — tested once, in the clap and aoex suites |
-| `set policy` | the router's own commands (ao-clap, the same code in every family) — tested once, in the clap and aoex suites |
+| `get policy` | the router's own commands (ao-clap, the same code in every family) — tested once, by aoex's scenario policy-router |
+| `set policy` | the router's own commands (ao-clap, the same code in every family) — tested once, by aoex's scenario policy-router |
 
