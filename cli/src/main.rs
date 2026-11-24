@@ -368,6 +368,89 @@ mod tests {
         }
     }
 
+    /// One call of the compiled command against the compiled-in catalogue.
+    fn go(args: &[&str]) -> Result<bool, String> {
+        let argv = ["aoex-actr"].iter().chain(args).copied();
+        run(Cli::try_parse_from(argv).map_err(|e| e.to_string())?)
+    }
+
+    fn scratch(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("actr-unit-{}-{name}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    // tests: list curricula
+    #[test]
+    fn list_curricula_filters_by_known_levels_and_refuses_an_unknown_one() {
+        assert_eq!(go(&["list", "curricula", "--output", "json"]), Ok(true));
+        assert_eq!(go(&["list", "curricula", "--lessons", "--audience", "sales", "--output", "json"]), Ok(true));
+        assert_eq!(go(&["list", "curricula", "--level", "operator"]), Ok(true));
+        let e = go(&["list", "curricula", "--level", "no-such-level"]).expect_err("an unknown level is refused");
+        assert!(e.contains("no-such-level"), "{e}");
+        assert!(go(&["list", "curricula", "--output", "xml"]).is_err());
+    }
+
+    // tests: show curriculum
+    #[test]
+    fn show_curriculum_takes_a_course_or_a_lesson_and_refuses_an_unknown_id() {
+        assert_eq!(go(&["show", "curriculum", "AO124"]), Ok(true));
+        assert_eq!(go(&["show", "curriculum", "ao124-restore-verify", "--output", "json"]), Ok(true));
+        assert_ne!(go(&["show", "curriculum", "AO999"]), Ok(true));
+        assert!(go(&["show", "curriculum"]).is_err(), "the id is a must");
+    }
+
+    // tests: show lab
+    #[test]
+    fn show_lab_shows_a_lab_and_refuses_a_lesson_that_is_none() {
+        assert_eq!(go(&["show", "lab", "ao124-restore-verify"]), Ok(true));
+        let e = go(&["show", "lab", "ao102-prot-intro"]).expect_err("a video lesson is no lab");
+        assert!(e.contains("not a lab"), "{e}");
+    }
+
+    // tests: outline curriculum
+    #[test]
+    fn outline_curriculum_writes_the_course_document_and_never_an_answer() {
+        let d = scratch("outline");
+        let f = d.join("sub/ao124.md");
+        assert_eq!(go(&["outline", "curriculum", "AO124", "--out", f.to_str().unwrap()]), Ok(true));
+        let doc = std::fs::read_to_string(&f).expect("the document is written, its directory made");
+        assert!(doc.contains("AO124") && doc.contains("### ao124-restore-verify — "), "{doc}");
+        assert_ne!(go(&["outline", "curriculum", "AO999"]), Ok(true));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // tests: check lab
+    #[test]
+    fn check_lab_dry_run_runs_nothing_and_a_planned_lab_is_refused() {
+        let d = scratch("lab");
+        let marker = d.join("args");
+        assert_eq!(go(&["check", "lab", "ao124-backup-full", "--lab-dir", d.to_str().unwrap(), "--dry-run"]), Ok(true));
+        assert!(!marker.exists() && std::fs::read_dir(&d).unwrap().next().is_none(), "a dry run writes nothing");
+        let e = go(&["check", "lab", "ao124-restore-vm-k8s", "--dry-run"]).expect_err("a planned lab is not offered");
+        assert!(e.contains("planned"), "{e}");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // tests: video plan
+    #[test]
+    fn video_plan_reads_the_scenes_of_a_script_and_refuses_a_lesson_without_one() {
+        assert_eq!(go(&["video", "plan", "ao102-prot-intro", "--output", "json"]), Ok(true));
+        assert_ne!(go(&["video", "plan", "ao124-restore-verify"]), Ok(true), "a lab has no script");
+    }
+
+    // tests: build video
+    #[test]
+    fn build_video_takes_one_lesson_or_the_pilot_set_never_both() {
+        assert!(Cli::try_parse_from(["aoex-actr", "build", "video"]).is_err(), "a lesson or --all-pilot is a must");
+        assert!(Cli::try_parse_from(["aoex-actr", "build", "video", "ao102-prot-intro", "--all-pilot"]).is_err());
+        let cli = Cli::try_parse_from(["aoex-actr", "build", "video", "ao102-prot-intro", "--scenes", "1,3"]).unwrap();
+        let Top::Build { command: BuildCmd::Video { lesson, all_pilot, scenes, .. } } = cli.command else { panic!("not build video") };
+        assert_eq!((lesson.as_deref(), all_pilot, scenes.as_deref()), (Some("ao102-prot-intro"), false, Some("1,3")));
+        assert!(Cli::try_parse_from(["aoex-actr", "build", "video", "--all-pilot"]).is_ok());
+    }
+
     #[test]
     fn every_lesson_renders() {
         let cat = actr_lib::catalogue();
