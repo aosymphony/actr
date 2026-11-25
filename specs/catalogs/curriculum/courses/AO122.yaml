@@ -24,8 +24,8 @@ modules:
     - Explain a complex command — a preset of a compound with fixed parameters
     - Explain that every command runs under the workflow engine, and its work is placed by the workload engine
     sources:
-    - ao-ao/docs/md/single-source-verb-workflows.md#5a
-    - ao-ao/docs/md/steps.md
+    - ao/docs/md/single-source-verb-workflows.md#5a
+    - ao/docs/md/steps.md
   - id: ao122-cards
     title: The card — a command with all its parameters
     kind: reading
@@ -37,9 +37,9 @@ modules:
     - Find a family's atomic cards (specs/run/wf/atomic) and workflow cards (specs/run/wf/base)
     - Explain why a step that is a compiled subcommand is listed nowhere as a command
     sources:
-    - ao-prot/docs/md/commands.md#1
-    - ao-prot/specs/run/wf/base/backup.yaml
-    - ao-ao/docs/md/steps.md
+    - prot/docs/md/commands.md#1
+    - prot/specs/run/wf/base/backup.yaml
+    - ao/docs/md/steps.md
 - id: ao122-m2
   title: Parameters and policies
   lessons:
@@ -53,7 +53,7 @@ modules:
     - Explain the fleet's parameter vocabulary — one name per meaning in every family
     - Explain why a path value is absolute or resolved once
     sources:
-    - ao-ao/docs/md/parameters-vocabulary.md
+    - ao/docs/md/parameters-vocabulary.md
   - id: ao122-policies
     title: Parameter policies — `set policy`, `get policy`, `--policy`
     kind: lab
@@ -65,8 +65,8 @@ modules:
     - List the stored policies of the estate
     - Explain that a flag given on the call wins over the policy's value
     sources:
-    - ao-pkmg/docs/md/policies.md
-    - ao-stnd/specs/msgs/messages.yaml
+    - pkmg/docs/md/policies.md
+    - stnd/specs/msgs/messages.yaml
     lab:
       setup:
       - an installed AO estate
@@ -88,9 +88,9 @@ modules:
     - Ask a command for JSON (`--output json`, or `AO_OUTPUT=json` where the command reads it)
     - Read a numbered message — family, number, severity — and find it in the family's message catalogue
     sources:
-    - ao-msgh/README.md
-    - ao-stnd/specs/msgs/messages.yaml
-    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
+    - msgh/README.md
+    - stnd/specs/msgs/messages.yaml
+    - pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
   - id: ao122-notify
     title: Notifications — channels, routes and a test message
     kind: lab
@@ -101,7 +101,7 @@ modules:
     - Send a test notification to the channels
     - Explain routes — which events go to which channel — and secrets kept by reference
     sources:
-    - ao-ntfr/docs/md/notifications.md
+    - ntfr/docs/md/notifications.md
     lab:
       setup:
       - an installed AO estate with at least one notification channel configured
@@ -120,7 +120,7 @@ modules:
     objectives:
     - Confirm the command kinds, cards and policies
     sources:
-    - ao-ao/docs/md/single-source-verb-workflows.md
+    - ao/docs/md/single-source-verb-workflows.md
     quiz:
       questions:
       - q: A compound command is …
@@ -130,14 +130,14 @@ modules:
         - a command that needs two operators
         answer: 1
         explain: A compound is a command of commands.
-        source: ao-ao/docs/md/single-source-verb-workflows.md#5a
+        source: ao/docs/md/single-source-verb-workflows.md#5a
       - q: You call a command with `--policy nightly` and also give `--mode delta`. Which mode runs?
         choices: [the policy's mode, delta — a flag on the call wins, the command refuses]
         answer: 1
         explain: The call's flag overrides the policy's value; the message says so (a warning).
-        source: ao-stnd/specs/msgs/messages.yaml
+        source: stnd/specs/msgs/messages.yaml
       - q: Where are a family's atomic cards?
         choices: [specs/run/wf/atomic, docs/md, /etc/ao]
         answer: 0
         explain: Atomic cards are generated one-step cards in specs/run/wf/atomic.
-        source: ao-prot/docs/md/commands.md#1
+        source: prot/docs/md/commands.md#1

@@ -23,7 +23,7 @@ modules:
     - List the migration pairs and the step workflows `run` selects
     - Show one pair binding
     sources:
-    - ao-migr/docs/md/commands.md#1
+    - migr/docs/md/commands.md#1
     lab:
       setup:
       - an installed migr family
@@ -44,9 +44,9 @@ modules:
     - Run a phase with `aoex migr run --kind --source --target --phase`, a dry run first
     - Explain the cutover and its helper family micv
     sources:
-    - ao-migr/README.md
-    - ao-migr/docs/md/commands.md#2
-    - ao-micv/README.md
+    - migr/README.md
+    - migr/docs/md/commands.md#2
+    - micv/README.md
 - id: ao323-m2
   title: Underneath a migration
   lessons:
@@ -59,8 +59,8 @@ modules:
     - Explain the four verb kinds composing as a pipe with emit as the IO subsystem
     - Tell structure categories (six steps) from data categories (four)
     sources:
-    - ao-migr/docs/md/four-verb-workflow.md#1
-    - ao-migr/docs/md/four-verb-workflow.md#2
+    - migr/docs/md/four-verb-workflow.md#1
+    - migr/docs/md/four-verb-workflow.md#2
   - id: ao323-trfm
     title: Lifting a scheduler's jobs with trfm
     kind: lab
@@ -70,8 +70,8 @@ modules:
     - List the (category, product) pairs the build links, with their lift and lower drivers
     - Explain a transform — lift a native body into the category IR, lower it into another product
     sources:
-    - ao-trfm/README.md
-    - ao-migr/docs/md/automic-migration.md
+    - trfm/README.md
+    - migr/docs/md/automic-migration.md
     lab:
       setup:
       - an installed trfm family
@@ -88,8 +88,8 @@ modules:
     objectives:
     - Explain how retention and the 3-2-1-1-0 policy choose how the data moves
     sources:
-    - ao-migr/README.md
-    - ao-prot/README.md
+    - migr/README.md
+    - prot/README.md
   - id: ao323-quiz
     title: Migration — check yourself
     kind: quiz
@@ -99,16 +99,16 @@ modules:
     objectives:
     - Confirm the migration model
     sources:
-    - ao-migr/README.md
+    - migr/README.md
     quiz:
       questions:
       - q: Which family renders an IR back into a vendor-native workflow body?
         choices: [extr, trfm (lower), emit]
         answer: 1
         explain: trfm lifts a native body into the IR and lowers the IR into another product's body.
-        source: ao-trfm/README.md
+        source: trfm/README.md
       - q: Which phases does `aoex migr run` take?
         choices: ["initial | delta | cutover", "full | incremental", "plan | apply"]
         answer: 0
         explain: A migration runs its phases initial, delta and cutover.
-        source: ao-migr/README.md
+        source: migr/README.md

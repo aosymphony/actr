@@ -6,8 +6,8 @@ title: The AO principle — activities and parameters
 # The AO principle — activities and parameters
 
 The video script of lesson ao101-principle (course AO101). The facts are
-those of ao-ao/docs/md/why-we-win.md §1.1, ao-ao/docs/md/overview.md
-(The AO principle) and ao-ao/docs/md/principles.md. Each scene's `visual` block is what the video build
+those of ao/docs/md/why-we-win.md §1.1, ao/docs/md/overview.md
+(The AO principle) and ao/docs/md/principles.md. Each scene's `visual` block is what the video build
 draws; the `at` numbers are the narration's sentences, counted from 1.
 
 ## 1. slide: One question, one answer

@@ -23,9 +23,9 @@ modules:
     - Explain every command's default policy, named like the command, and the precedence
     - Set a policy and get its stored versions
     sources:
-    - ao-prot/docs/md/policies.md#the-structure
-    - ao-prot/docs/md/policies.md#precedence
-    - ao-prot/docs/md/policies.md#setting-and-getting-policies
+    - prot/docs/md/policies.md#the-structure
+    - prot/docs/md/policies.md#precedence
+    - prot/docs/md/policies.md#setting-and-getting-policies
   - id: ao224-policy-lab
     title: Store a backup policy and read it back
     kind: lab
@@ -35,7 +35,7 @@ modules:
     objectives:
     - Store a protection policy with one entry and read its stored yaml
     sources:
-    - ao-prot/docs/md/policies.md#setting-and-getting-policies
+    - prot/docs/md/policies.md#setting-and-getting-policies
     lab:
       setup:
       - the tree of ao124-testdata in ${LAB}/src
@@ -58,8 +58,8 @@ modules:
     - Execute it (logical-delete markers, idempotent), then prune after the grace period (irreversible, confirmed)
     - Explain how a legal hold keeps packages and what they read from
     sources:
-    - ao-prot/docs/md/commands.md#housekeeping
-    - ao-prot/docs/md/commands.md#archive
+    - prot/docs/md/commands.md#housekeeping
+    - prot/docs/md/commands.md#archive
   - id: ao224-housekeeping-lab
     title: A housekeeping plan under a legal hold
     kind: lab
@@ -69,7 +69,7 @@ modules:
     objectives:
     - Build a plan over a chain that carries a hold and find the held packages reported as under legal hold
     sources:
-    - ao-prot/docs/md/commands.md#archive
+    - prot/docs/md/commands.md#archive
     lab:
       setup:
       - the held chain of ao124-legal-hold in ${LAB}/chain
@@ -88,8 +88,8 @@ modules:
     - Move packages older than a threshold to tape or a WORM vault (`archive tape`)
     - Read the chain's audits — index, runs, history, verify, immutability
     sources:
-    - ao-prot/docs/md/commands.md#archive
-    - ao-prot/docs/md/commands.md#audit
+    - prot/docs/md/commands.md#archive
+    - prot/docs/md/commands.md#audit
 - id: ao224-m3
   title: Governance and acceptance
   lessons:
@@ -102,7 +102,7 @@ modules:
     - Find stale recovery points, empty chains and unprotected policy entries
     - Export the evidence pack for an auditor
     sources:
-    - ao-prot/docs/md/commands.md#5
+    - prot/docs/md/commands.md#5
     lab:
       setup:
       - an estate with at least one protected chain
@@ -120,7 +120,7 @@ modules:
     objectives:
     - Explain `prot scan` — change, rename and entropy signals between a package and the one before, and its verdict
     sources:
-    - ao-prot/docs/md/commands.md#5
+    - prot/docs/md/commands.md#5
   - id: ao224-demos
     title: The volume demos as acceptance tests
     kind: lab
@@ -131,8 +131,8 @@ modules:
     - Run demo-ba-sy-ba-re-vf (backup, synthesize, backup, restore, verify) and read its report
     - Explain why each demo is self-contained — its own test data, chain and restore area — and generated from one template
     sources:
-    - ao-prot/docs/md/demo-ba-sy-ba-re-vf.md
-    - ao-prot/specs/example/wf/demo-ba-sy-ba-re-vf-1.yaml
+    - prot/docs/md/demo-ba-sy-ba-re-vf.md
+    - prot/specs/example/wf/demo-ba-sy-ba-re-vf-1.yaml
     lab:
       setup:
       - an installed prot family and the free space the demo's size needs
@@ -152,14 +152,14 @@ modules:
     objectives:
     - Confirm retention, holds and governance
     sources:
-    - ao-prot/docs/md/commands.md
+    - prot/docs/md/commands.md
     quiz:
       questions:
       - q: Which housekeeping step is irreversible?
         choices: [plan, execute, prune execute]
         answer: 2
         explain: execute writes logical-delete markers; prune execute removes package directories and needs --confirm.
-        source: ao-prot/docs/md/commands.md#housekeeping
+        source: prot/docs/md/commands.md#housekeeping
       - q: What does `governance check` report as `stale-recovery-point`?
         choices:
         - a chain whose newest package is older than the threshold
@@ -167,4 +167,4 @@ modules:
         - a policy without a name
         answer: 0
         explain: Medium past the threshold, High past twice the threshold.
-        source: ao-prot/docs/md/commands.md#5
+        source: prot/docs/md/commands.md#5

@@ -23,8 +23,8 @@ modules:
     - Read the cluster's configuration, partitions and nodes
     - Read the queue and the multifactor priority of waiting jobs
     sources:
-    - ao-wlen/README.md#the-cluster-scheduler-enterprise-mode
-    - ao-wlen/docs/md/commands.md#cluster-nodes
+    - wlen/README.md#the-cluster-scheduler-enterprise-mode
+    - wlen/docs/md/commands.md#cluster-nodes
     lab:
       setup:
       - an estate with wlen in enterprise mode
@@ -45,8 +45,8 @@ modules:
     - Map wlen's verbs onto Slurm's (submit, run, sched, job hold, release, requeue, cancel)
     - Explain when wlen hands work to an existing Slurm or HTCondor instead of placing it itself
     sources:
-    - ao-wlen/README.md#the-command-set-against-slurms
-    - ao-ao/docs/md/editions.md#1
+    - wlen/README.md#the-command-set-against-slurms
+    - ao/docs/md/editions.md#1
   - id: ao322-topology
     title: Fault tolerance by topology
     kind: reading
@@ -55,9 +55,9 @@ modules:
     objectives:
     - Explain crash-fault tolerance by topology and the coordination planes
     sources:
-    - ao-wlen/README.md#fault-tolerance-by-topology-cft-bft-by-conversion
-    - ao-wlen/docs/md/topology.md
-    - ao-ao/docs/md/clustering-the-engines.md
+    - wlen/README.md#fault-tolerance-by-topology-cft-bft-by-conversion
+    - wlen/docs/md/topology.md
+    - ao/docs/md/clustering-the-engines.md
 - id: ao322-m2
   title: Distributed work
   lessons:
@@ -70,8 +70,8 @@ modules:
     - Explain the four distribution strategies of pack and the locked invariants
     - Place a restore's containers on N nodes, capacity-weighted
     sources:
-    - ao-pkmg/docs/md/commands.md#14
-    - ao-ctnr/README.md
+    - pkmg/docs/md/commands.md#14
+    - ctnr/README.md
   - id: ao322-k8op
     title: AO on Kubernetes — the operator
     kind: reading
@@ -80,8 +80,8 @@ modules:
     objectives:
     - Explain the AoPackage custom resource and what it reconciles into — Deployment and Service, Job, CronJob, Indexed Job
     sources:
-    - ao-k8op/README.md
-    - ao-k8op/docs/md/master.md
+    - k8op/README.md
+    - k8op/docs/md/master.md
   - id: ao322-federation
     title: Workload federation across sites
     kind: reading
@@ -89,12 +89,12 @@ modules:
     families: [wlfd]
     status: planned
     planned: >-
-      ao-wlfd (workload federation) is declared PLANNED in REPOS.toml; its
+      wlfd (workload federation) is declared PLANNED in REPOS.toml; its
       commands are not built beyond the first surface.
     objectives:
     - Federate workload across sites
     sources:
-    - ao-wlfd/README.md
+    - wlfd/README.md
   - id: ao322-quiz
     title: The workload engine — check yourself
     kind: quiz
@@ -104,14 +104,14 @@ modules:
     objectives:
     - Confirm the workload engine concepts
     sources:
-    - ao-wlen/README.md
+    - wlen/README.md
     quiz:
       questions:
       - q: How many work units does the tiny mode of wlen run at once on its one node?
         choices: ["at most 64", "unlimited", "at most 4"]
         answer: 0
         explain: The tiny mode is one node, at most 64 work units at once.
-        source: ao-wlen/README.md
+        source: wlen/README.md
       - q: What does AO charge for in the enterprise workload story?
         choices:
         - the right to schedule work at all
@@ -119,4 +119,4 @@ modules:
         - each job
         answer: 1
         explain: The tiny engines are community; the commercial line is integration with the site's scheduler.
-        source: ao-ao/docs/md/editions.md#1
+        source: ao/docs/md/editions.md#1

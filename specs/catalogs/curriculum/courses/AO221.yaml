@@ -24,7 +24,7 @@ modules:
     - Explain that config, state and secrets live under $AO_HOME/config and $AO_DATA/state, never in an account's home
     - Explain why the data root must be a local filesystem
     sources:
-    - ao-ao/docs/md/deployment-layout.md
+    - ao/docs/md/deployment-layout.md
   - id: ao221-bootstrap
     title: A bare node — the platform, then the GUI, then the products
     kind: video
@@ -36,7 +36,7 @@ modules:
     - Explain the toolchain an install needs and whose account it belongs to
     - Install the GUI and then the product families
     sources:
-    - ao-ao/docs/md/bare-node-bootstrap.md
+    - ao/docs/md/bare-node-bootstrap.md
   - id: ao221-install-verify
     title: Install, verify, update a family
     kind: lab
@@ -48,8 +48,8 @@ modules:
     - Verify an installed family with `aoex verify <family>`
     - Read a family's install closure — require, require-wf, require-wl, require-indirect
     sources:
-    - ao-ao/specs/deploy/family-deps.yaml
-    - ao-ao/docs/md/deployment-layout.md
+    - ao/specs/deploy/family-deps.yaml
+    - ao/docs/md/deployment-layout.md
     lab:
       setup:
       - an estate where the stnd family is installed (or any small family)
@@ -70,7 +70,7 @@ modules:
     - List every AO daemon the host has — systemd units, user units, GUI instances, quadlets, unmanaged processes
     - Show one daemon's state, pid, ports and memory; restart one
     sources:
-    - ao-moni/README.md#the-ao-daemons
+    - moni/README.md#the-ao-daemons
     lab:
       setup:
       - an installed estate with the moni family
@@ -90,9 +90,9 @@ modules:
     - List a family's settings with their values in force and where each comes from
     - Read one setting and explain who may change it
     sources:
-    - ao-ao/docs/md/configuration.md#2
-    - ao-ao/docs/md/configuration.md#3
-    - ao-cfgs/README.md
+    - ao/docs/md/configuration.md#2
+    - ao/docs/md/configuration.md#3
+    - cfgs/README.md
     lab:
       setup:
       - an installed estate with the cfgs family
@@ -111,8 +111,8 @@ modules:
     - Show one provider joined from its parts across the families
     - List the connections and explain secret references (_file, _env, _ref — never inline)
     sources:
-    - ao-prvd/README.md
-    - ao-ao/docs/md/provider-concept.md
+    - prvd/README.md
+    - ao/docs/md/provider-concept.md
     lab:
       setup:
       - an installed estate with the prvd family
@@ -131,14 +131,14 @@ modules:
     objectives:
     - Confirm layout, install and configuration rules
     sources:
-    - ao-ao/docs/md/deployment-layout.md
+    - ao/docs/md/deployment-layout.md
     quiz:
       questions:
       - q: Where does a family's configuration live?
         choices: ["~/.config/ao of the operator", "$AO_HOME/config/<area>", "/tmp"]
         answer: 1
         explain: Config, state and secrets are never in an account's home.
-        source: ao-ao/docs/md/deployment-layout.md#config-state-and-secrets--never-an-accounts-home
+        source: ao/docs/md/deployment-layout.md#config-state-and-secrets--never-an-accounts-home
       - q: "`aoex install prot` installs …"
         choices:
         - only prot
@@ -146,4 +146,4 @@ modules:
         - every family of the fleet
         answer: 1
         explain: The install closure (require-all) comes with it.
-        source: ao-ao/specs/deploy/family-deps.yaml
+        source: ao/specs/deploy/family-deps.yaml

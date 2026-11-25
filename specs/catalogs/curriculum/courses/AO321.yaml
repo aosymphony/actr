@@ -24,8 +24,8 @@ modules:
     - Validate it without running anything
     - Explain why a card holds its command lines and all its parameters — no stubs, no hidden presets
     sources:
-    - ao-wfen/docs/md/commands.md#10.3
-    - ao-ao/docs/md/single-source-verb-workflows.md#1
+    - wfen/docs/md/commands.md#10.3
+    - ao/docs/md/single-source-verb-workflows.md#1
     lab:
       setup:
       - mkdir -p ${LAB}
@@ -46,9 +46,9 @@ modules:
     - Pass data between steps and map a step over a list
     - Read a run's lineage — what each step read and wrote
     sources:
-    - ao-wfen/docs/md/processing.md#3.3
-    - ao-wfen/docs/md/processing.md#3.4
-    - ao-wfen/docs/md/processing.md#3.6
+    - wfen/docs/md/processing.md#3.3
+    - wfen/docs/md/processing.md#3.4
+    - wfen/docs/md/processing.md#3.6
   - id: ao321-graph-editor
     title: The graph editor — compound cards on a canvas
     kind: video
@@ -59,8 +59,8 @@ modules:
     - Create a compound card from the family's command palette, connect steps, set parameters as literals or variables
     - Explain why the daemon refuses a save that does not parse or changes a card's kind
     sources:
-    - ao-fgui/README.md
-    - ao-wfgr/README.md
+    - fgui/README.md
+    - wfgr/README.md
 - id: ao321-m2
   title: The enterprise engine
   lessons:
@@ -73,10 +73,10 @@ modules:
     - Explain why a Petri net expresses what a DAG cannot — cycles, waits for messages, resources
     - Read a Petri-net run in the card engine
     sources:
-    - ao-wfen/docs/md/petri-series-00-overview.md
-    - ao-wfen/docs/md/petri-series-02-petri-nets-with-wfen-and-wlen.md
-    - ao-wfen/docs/md/processing.md#4
-    - ao-wfen/docs/md/why-we-win.md#1.1
+    - wfen/docs/md/petri-series-00-overview.md
+    - wfen/docs/md/petri-series-02-petri-nets-with-wfen-and-wlen.md
+    - wfen/docs/md/processing.md#4
+    - wfen/docs/md/why-we-win.md#1.1
   - id: ao321-scheduler-objects
     title: Calendars, timeframes, triggers, resources, SLAs
     kind: lab
@@ -85,7 +85,7 @@ modules:
     objectives:
     - Read the scheduler objects and their state now — the next days of a calendar, a timeframe's state, an armed trigger, who holds a resource, an SLA's forecast
     sources:
-    - ao-wfen/docs/md/processing.md#6
+    - wfen/docs/md/processing.md#6
     lab:
       setup:
       - an installed estate (the scheduler objects run in both modes)
@@ -106,8 +106,8 @@ modules:
     objectives:
     - Lift an Event-Driven Ansible rulebook into a standing Petri net and run it
     sources:
-    - ao-wfen/docs/md/commands.md#6.2
-    - ao-wfen/docs/md/commands.md#6.3
+    - wfen/docs/md/commands.md#6.2
+    - wfen/docs/md/commands.md#6.3
   - id: ao321-foreign-runners
     title: Steps on foreign products — SAP, Slurm, Kubernetes
     kind: reading
@@ -115,10 +115,10 @@ modules:
     families: [wfen, sapi, prvd]
     objectives:
     - Explain a step with a foreign runner and the provider that serves it
-    - Explain the SAP runner — BC-XBP over RFC, application jobs on S/4HANA Cloud — through ao-sapi
+    - Explain the SAP runner — BC-XBP over RFC, application jobs on S/4HANA Cloud — through sapi
     sources:
-    - ao-wfen/docs/md/processing.md#7a
-    - ao-sapi/README.md
+    - wfen/docs/md/processing.md#7a
+    - sapi/README.md
   - id: ao321-api
     title: The REST API of the workflow daemon
     kind: reading
@@ -127,8 +127,8 @@ modules:
     objectives:
     - Explain the API listener of the workflow daemon and its routes for runs and decisions
     sources:
-    - ao-wfen/docs/md/processing.md#5a
-    - ao-wfen/docs/md/commands.md#10.9
+    - wfen/docs/md/processing.md#5a
+    - wfen/docs/md/commands.md#10.9
   - id: ao321-quiz
     title: Workflow engineering — check yourself
     kind: quiz
@@ -138,16 +138,16 @@ modules:
     objectives:
     - Confirm the card and net concepts
     sources:
-    - ao-wfen/README.md
+    - wfen/README.md
     quiz:
       questions:
       - q: Which mode of wfen runs Petri nets, event sources and rulebooks?
         choices: [tiny, enterprise, both]
         answer: 1
         explain: The tiny mode takes DAG workflows within its caps; Petri nets are enterprise.
-        source: ao-ao/docs/md/editions.md#1
+        source: ao/docs/md/editions.md#1
       - q: How does wfen run a step on an SAP system?
-        choices: [it does not, "`runner: sap` runs `aoex sapi step` through ao-sapi", through a shell script]
+        choices: [it does not, "`runner: sap` runs `aoex sapi step` through sapi", through a shell script]
         answer: 1
         explain: The SAP interface is its own family; wfen's sap runner calls it.
-        source: ao-sapi/README.md
+        source: sapi/README.md

@@ -6,8 +6,8 @@ title: Chains and packages
 # Chains and packages
 
 The video script of lesson ao102-chains-and-packages (course AO102). The
-facts are those of ao-pkmg/README.md, ao-pkmg/docs/md/data-model.md,
-ao-pkmg/docs/md/commands.md, ao-pkcm/README.md and ao-ctnr/README.md.
+facts are those of pkmg/README.md, pkmg/docs/md/data-model.md,
+pkmg/docs/md/commands.md, pkcm/README.md and ctnr/README.md.
 
 ## 1. slide: The record a backup writes
 

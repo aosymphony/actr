@@ -25,9 +25,9 @@ modules:
     - Explain that retention and the 3-2-1-1-0 redundancy policy are two independent axes prot applies
     - Tell a filesystem backup (walked and packed directly) from a logical asset backup (the asset's own tool produces a consistent stream that pkmg packs)
     sources:
-    - ao-prot/README.md
-    - ao-prot/docs/md/commands.md#3
-    - ao-prot/docs/md/demo-ba-re-vf.md
+    - prot/README.md
+    - prot/docs/md/commands.md#3
+    - prot/docs/md/demo-ba-re-vf.md
   - id: ao102-what-prot-protects
     title: What prot protects — filesystems, databases, VMs, Kubernetes, storage
     kind: reading
@@ -39,8 +39,8 @@ modules:
     - Say which restore targets are refused today (vm and k8s have no emit writer) and which work (db through the vendor driver, storage through the ONTAP REST API)
     - Explain that a snapshot (snap) holds a source still while it is read
     sources:
-    - ao-prot/docs/md/commands.md#restore-db-restore-vm-restore-k8s-restore-storage
-    - ao-snap/README.md
+    - prot/docs/md/commands.md#restore-db-restore-vm-restore-k8s-restore-storage
+    - snap/README.md
 - id: ao102-m2
   title: Chains and packages
   lessons:
@@ -56,11 +56,11 @@ modules:
     - Explain containers (the content of a package) and the one package-meta file written last
     - Explain why a chain can be verified offline — content addressing and a Merkle tree, signatures and seals
     sources:
-    - ao-pkmg/README.md
-    - ao-pkmg/docs/md/data-model.md#2
-    - ao-pkmg/docs/md/data-model.md#3
-    - ao-pkcm/README.md
-    - ao-ctnr/README.md
+    - pkmg/README.md
+    - pkmg/docs/md/data-model.md#2
+    - pkmg/docs/md/data-model.md#3
+    - pkcm/README.md
+    - ctnr/README.md
   - id: ao102-check-vs-verify
     title: Check and verify — two different questions
     kind: reading
@@ -71,8 +71,8 @@ modules:
     - Explain `pkcm check` — is the target a chain of this source, is the mode possible, are the needed packages there — read-only, before a run
     - Explain `pkmg check chain` — is this a chain, and its state — and `pkcm verify` — integrity, signatures, restorability of the packages
     sources:
-    - ao-pkcm/README.md
-    - ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
+    - pkcm/README.md
+    - pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
 - id: ao102-m3
   title: Seeing it work
   lessons:
@@ -87,8 +87,8 @@ modules:
     - Explain that every family step runs as a child run of the demo's run, listed under it in the runs window
     - Explain why the 1 GB size is enough — variety of files, not volume, decides what a backup must get right
     sources:
-    - ao-prot/docs/md/demo-ba-re-vf.md
-    - ao-prot/specs/example/wf/demo-ba-re-vf-1.yaml
+    - prot/docs/md/demo-ba-re-vf.md
+    - prot/specs/example/wf/demo-ba-re-vf-1.yaml
   - id: ao102-quiz
     title: Protection and packaging — check yourself
     kind: quiz
@@ -98,14 +98,14 @@ modules:
     objectives:
     - Confirm the protection vocabulary — chain, package, full, delta, synthetic, check, verify
     sources:
-    - ao-prot/README.md
+    - prot/README.md
     quiz:
       questions:
       - q: What makes an archive an archive rather than a backup?
         choices: [It is written to tape, A retention policy, It is encrypted]
         answer: 1
         explain: Archive is pack with a retention policy — retention is what makes it archiving.
-        source: ao-prot/README.md
+        source: prot/README.md
       - q: How does prot back up a filesystem?
         choices:
         - With its own packer
@@ -113,7 +113,7 @@ modules:
         - Through a vendor backup product
         answer: 1
         explain: Backup is pack and restore is unpack.
-        source: ao-prot/docs/md/demo-ba-re-vf.md
+        source: prot/docs/md/demo-ba-re-vf.md
       - q: How are the packages of a chain numbered?
         choices:
         - "pkg-000001, pkg-000002 …"
@@ -121,7 +121,7 @@ modules:
         - by timestamp only
         answer: 1
         explain: Package ids are numbers — 1, 2, 3 …; the spellings pkg-000001 and timestamp ids are refused by name.
-        source: ao-pkmg/docs/md/data-model.md
+        source: pkmg/docs/md/data-model.md
       - q: A synthetic full is …
         choices:
         - a full package made from a package's view without reading the source
@@ -129,9 +129,9 @@ modules:
         - a delta that is renamed
         answer: 0
         explain: pkmg synthesize manufactures a full from the chain alone.
-        source: ao-pkmg/docs/md/commands.md#the-command-surface-index
+        source: pkmg/docs/md/commands.md#the-command-surface-index
       - q: Which command answers "is this directory a chain, and in which state" and writes nothing?
         choices: [aoex pkmg init chain, aoex pkmg check chain, aoex pkcm finalize]
         answer: 1
         explain: check chain is read-only and exits by the chain's state; init chain creates a chain only when there is none.
-        source: ao-pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
+        source: pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain

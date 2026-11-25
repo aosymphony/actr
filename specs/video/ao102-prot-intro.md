@@ -9,8 +9,8 @@ The video script of lesson ao102-prot-intro (course AO102). One `##`
 heading per scene: `slide` (a slide built from the scene), `gui` (a
 recording of the prot family GUI), `term` (a recording of a terminal).
 The narration is what the voice says, word for word; the facts are those
-of ao-prot/README.md, ao-prot/docs/md/commands.md and
-ao-prot/docs/md/demo-ba-re-vf.md.
+of prot/README.md, prot/docs/md/commands.md and
+prot/docs/md/demo-ba-re-vf.md.
 
 ## 1. slide: What Protect does
 

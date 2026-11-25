@@ -23,7 +23,7 @@ modules:
     - List the discovery layers and the engines wired into the installed binary
     - Explain the one discovery verb `discover` and how the kind selects the step
     sources:
-    - ao-disc/README.md#surfaces
+    - disc/README.md#surfaces
     lab:
       setup:
       - an installed disc family
@@ -43,7 +43,7 @@ modules:
     - Walk a directory tree in parallel and emit its assets
     - List the discovered assets and export the estate manifest
     sources:
-    - ao-disc/docs/md/commands.md
+    - disc/docs/md/commands.md
     lab:
       setup:
       - the tree of ao124-testdata in ${LAB}/src
@@ -63,8 +63,8 @@ modules:
     - Explain the three exports and that the CMDB export is a plan — nothing is pushed
     - Explain how discovery output enters the one asset store of icas
     sources:
-    - ao-disc/README.md#surfaces
-    - ao-icas/README.md
+    - disc/README.md#surfaces
+    - icas/README.md
   - id: ao226-reachable
     title: Is the endpoint reachable from here? — the placement precondition
     kind: reading
@@ -73,7 +73,7 @@ modules:
     objectives:
     - Explain the reachability check a workload placement makes before it sends work to a node
     sources:
-    - ao-disc/docs/md/commands.md
+    - disc/docs/md/commands.md
 - id: ao226-m2
   title: Walkers and senses
   lessons:
@@ -87,8 +87,8 @@ modules:
     - Explain that a walk reports one row per path with its full metadata as the facet map, the same shape for pack, index and compare
     - Explain that files-metadata.parquet is the crawl a package carries
     sources:
-    - ao-crwl/README.md
-    - ao-crwl/docs/md/architecture.md
+    - crwl/README.md
+    - crwl/docs/md/architecture.md
   - id: ao226-sense
     title: Discover, sense, task — claims beside facts
     kind: reading
@@ -97,7 +97,7 @@ modules:
     objectives:
     - Explain the senser — claims about what a fact means for a task, kept beside the facts, confirmed or rejected
     sources:
-    - ao-sens/README.md
+    - sens/README.md
   - id: ao226-agents
     title: Agent-based discovery
     kind: reading
@@ -106,11 +106,11 @@ modules:
     status: planned
     planned: >-
       Discovery is agentless; agent-based discovery is missing in the
-      discovery matrix (ao-disc/docs/md/gap-analysis.md, row D2).
+      discovery matrix (disc/docs/md/gap-analysis.md, row D2).
     objectives:
     - Discover hosts through an installed agent
     sources:
-    - ao-disc/docs/md/gap-analysis.md#D2
+    - disc/docs/md/gap-analysis.md#D2
   - id: ao226-quiz
     title: Discovery — check yourself
     kind: quiz
@@ -120,16 +120,16 @@ modules:
     objectives:
     - Confirm discovery and walker concepts
     sources:
-    - ao-disc/README.md
+    - disc/README.md
     quiz:
       questions:
       - q: What does `aoex disc export` do with a CMDB?
         choices: [pushes every CI, writes a CI plan — nothing is pushed, deletes stale CIs]
         answer: 1
         explain: The CMDB export is a plan.
-        source: ao-disc/README.md#surfaces
+        source: disc/README.md#surfaces
       - q: Does AO discovery need an agent on the hosts?
         choices: [yes, no — it is agentless (agent-based discovery is a documented gap)]
         answer: 1
         explain: D1 agentless is full; D2 agent-based is missing.
-        source: ao-disc/docs/md/gap-analysis.md#D1
+        source: disc/docs/md/gap-analysis.md#D1

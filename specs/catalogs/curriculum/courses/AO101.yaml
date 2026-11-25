@@ -25,11 +25,11 @@ modules:
     - Show that the same activity is a CLI call, a form in the GUI's Commands window and a step of a workflow
     - Name the principles that follow from it — one activity on every surface, workflows on AO's own engines, open and provable data, composable families, the estate as a family, rights and accountability, standards as data, honesty as a method, learnable by design
     sources:
-    - ao-ao/docs/md/principles.md
-    - ao-ao/docs/md/why-we-win.md#1.1
-    - ao-ao/docs/md/steps.md
-    - ao-ao/docs/md/single-source-verb-workflows.md
-    - ao-ao/docs/md/parameters-vocabulary.md
+    - ao/docs/md/principles.md
+    - ao/docs/md/why-we-win.md#1.1
+    - ao/docs/md/steps.md
+    - ao/docs/md/single-source-verb-workflows.md
+    - ao/docs/md/parameters-vocabulary.md
   - id: ao101-what-is-ao
     title: AO in ten minutes
     kind: video
@@ -40,8 +40,8 @@ modules:
     - Name the primary applications — protect, migrate, workflow, managed file transfer, discover — and that observability layers on top
     - Explain that everything is invoked the same way — `aoex <family> <activity>` with its parameters, or the self-service GUI
     sources:
-    - ao-ao/README.md
-    - ao-ao/docs/md/overview.md
+    - ao/README.md
+    - ao/docs/md/overview.md
   - id: ao101-families
     title: Families, repos and the fleet
     kind: reading
@@ -53,9 +53,9 @@ modules:
     - Find a family's README, its docs/md documents and its command reference
     - Explain that `aoex` resolves a verb to an `aoex-<family>` binary and passes the arguments through
     sources:
-    - ao-ao/README.md
-    - ao-aoex/README.md
-    - ao-ao/docs/md/overview.md#the-fleet-in-one-map
+    - ao/README.md
+    - aoex/README.md
+    - ao/docs/md/overview.md#the-fleet-in-one-map
   - id: ao101-taxonomy
     title: Products, suites and substrates
     kind: video
@@ -67,8 +67,8 @@ modules:
     - Name the six substrate kinds — library, service, operation, model, platform, tool — with one example each
     - Read a family's classification line, for example "substrate · operation of pkmg"
     sources:
-    - ao-ao/docs/md/substrates-and-products.md
-    - ao-ao/REPOS.toml
+    - ao/docs/md/substrates-and-products.md
+    - ao/REPOS.toml
 - id: ao101-m2
   title: The estate and the editions
   lessons:
@@ -83,9 +83,9 @@ modules:
     - Explain the estate / state / status trichotomy and measured versus stated values
     - Explain the estate diff and the convergence and migration workflows that act on it
     sources:
-    - ao-ao/docs/md/estate-concept.md#1
-    - ao-ao/docs/md/estate-concept.md#2
-    - ao-ao/docs/md/estate-concept.md#5
+    - ao/docs/md/estate-concept.md#1
+    - ao/docs/md/estate-concept.md#2
+    - ao/docs/md/estate-concept.md#5
   - id: ao101-editions
     title: Editions — Community, Professional, Enterprise
     kind: video
@@ -97,9 +97,9 @@ modules:
     - Name the three axes — scale, breadth, governance — and what each edition adds
     - Explain why the tiny modes of wfen and wlen are community software and what the enterprise modes add
     sources:
-    - ao-ao/docs/md/editions.md#1
-    - ao-wfen/README.md#two-modes-tiny--enterprise
-    - ao-wlen/README.md
+    - ao/docs/md/editions.md#1
+    - wfen/README.md#two-modes-tiny--enterprise
+    - wlen/README.md
 - id: ao101-m3
   title: The two ways in
   lessons:
@@ -114,7 +114,7 @@ modules:
     - Find which binary a verb resolves to with `aoex plugin path`
     - Read a family's help as a subcommand (`aoex pkmg help`, `aoex pkmg pack --help`)
     sources:
-    - ao-aoex/README.md#surfaces
+    - aoex/README.md#surfaces
     lab:
       setup:
       - an installed AO estate and a shell with `aoex` on PATH
@@ -136,8 +136,8 @@ modules:
     - Name the main surfaces — Commands, Runs, Configuration — and what the sdlc group adds
     - Explain that a command started in the GUI is queued for the workflow engine, never run by the GUI itself
     sources:
-    - ao-fgui/README.md
-    - ao-fgui/docs/md/master.md
+    - fgui/README.md
+    - fgui/docs/md/master.md
   - id: ao101-quiz
     title: AO Introduction — check yourself
     kind: quiz
@@ -147,7 +147,7 @@ modules:
     objectives:
     - Confirm the vocabulary of the course — activity, parameter, policy, family, product, suite, substrate, estate, edition
     sources:
-    - ao-ao/docs/md/substrates-and-products.md
+    - ao/docs/md/substrates-and-products.md
     quiz:
       questions:
       - q: What does a user give to make an AO activity concrete — say, `aoex prot backup`?
@@ -157,7 +157,7 @@ modules:
         - A plan assigned to a client and a subclient
         answer: 1
         explain: Every family offers activities; an activity is made concrete by its parameters, nothing else. A policy is the same parameters under a name.
-        source: ao-ao/docs/md/why-we-win.md#1.1
+        source: ao/docs/md/why-we-win.md#1.1
       - q: What is a suite in AO?
         choices:
         - A product adopted for its own sake
@@ -165,12 +165,12 @@ modules:
         - A library compiled into other families
         answer: 1
         explain: A suite composes its members (eamp, ictm) and owns no register.
-        source: ao-ao/REPOS.toml
+        source: ao/REPOS.toml
       - q: Which substrate kind is pkmg (pack / unpack)?
         choices: [library, operation, model, tool]
         answer: 1
         explain: pkmg, pkcm, ctnr, crwl, frze, extr, trfm, emit and snap are operations of the data plane.
-        source: ao-ao/docs/md/substrates-and-products.md
+        source: ao/docs/md/substrates-and-products.md
       - q: What does `aoex pkmg pack` do before anything is packed?
         choices:
         - Nothing — aoex is the packer
@@ -178,12 +178,12 @@ modules:
         - aoex asks the GUI to run it
         answer: 1
         explain: aoex is a kubectl-style dispatcher with no product dependencies.
-        source: ao-aoex/README.md
+        source: aoex/README.md
       - q: Which edition axis covers RBAC, the control plane, WORM retention and approvals?
         choices: [Scale, Breadth, Governance]
         answer: 2
         explain: Governance is the third axis of the edition model.
-        source: ao-ao/docs/md/editions.md#1
+        source: ao/docs/md/editions.md#1
       - q: The tiny modes of wfen and wlen are …
         choices:
         - a time-limited trial of the enterprise modes
@@ -191,4 +191,4 @@ modules:
         - only available in the Enterprise edition
         answer: 1
         explain: The tiny engines are ruled pure community; the commercial line is integration with the scheduler a site already runs.
-        source: ao-ao/docs/md/editions.md#1
+        source: ao/docs/md/editions.md#1

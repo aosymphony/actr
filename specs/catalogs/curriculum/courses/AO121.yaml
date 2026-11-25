@@ -24,8 +24,8 @@ modules:
     - Read the account icon — red without a login, the account's initial after
     - Explain that the AI window's account is the remote provider account, not the AO account
     sources:
-    - ao-fgui/README.md
-    - ao-fgui/docs/md/processing.md#7
+    - fgui/README.md
+    - fgui/docs/md/processing.md#7
   - id: ao121-reaching
     title: Where the GUIs listen — ports and the estate
     kind: reading
@@ -35,8 +35,8 @@ modules:
     - Find a family's GUI from the canonical port map
     - Explain that a family GUI is branded per family and shows that family's cards
     sources:
-    - ao-fgui/README.md#ports--one-canonical-map
-    - ao-ao/docs/md/reaching-the-gui.md
+    - fgui/README.md#ports--one-canonical-map
+    - ao/docs/md/reaching-the-gui.md
 - id: ao121-m2
   title: Commands and runs
   lessons:
@@ -51,9 +51,9 @@ modules:
     - Explain a command with subcommands as one row with its described subcommand rows (drill-down)
     - Use a stored policy in the form instead of typing every parameter
     sources:
-    - ao-fgui/README.md#the-policy-in-the-command-window-policy-stage-2
-    - ao-fgui/README.md#subcommands-in-the-commands-window
-    - ao-fgui/docs/md/processing.md#2
+    - fgui/README.md#the-policy-in-the-command-window-policy-stage-2
+    - fgui/README.md#subcommands-in-the-commands-window
+    - fgui/docs/md/processing.md#2
   - id: ao121-runs-table
     title: The runs table — history, child runs, output, acts
     kind: video
@@ -65,10 +65,10 @@ modules:
     - Find a run's child runs under its row (a sub-workflow is a child run with its own id, journal and record)
     - Use the run's acts — rerun from a step, skip, force OK, hold and release
     sources:
-    - ao-fgui/README.md
-    - ao-fgui/docs/md/processing.md#3
-    - ao-wfen/docs/md/processing.md#2
-    - ao-fgui/docs/md/gap-analysis.md
+    - fgui/README.md
+    - fgui/docs/md/processing.md#3
+    - wfen/docs/md/processing.md#2
+    - fgui/docs/md/gap-analysis.md
   - id: ao121-run-a-demo
     title: Run the protection demo from the GUI
     kind: lab
@@ -79,7 +79,7 @@ modules:
     - Start demo-ba-re-vf-1 from the prot GUI's example group and follow its child runs
     - Find the run's report and the history of the run on the command line
     sources:
-    - ao-prot/docs/md/demo-ba-re-vf.md
+    - prot/docs/md/demo-ba-re-vf.md
     lab:
       setup:
       - an installed prot family with its GUI, and the 2 GB of free space the 1 GB demo needs
@@ -105,8 +105,8 @@ modules:
     - Open a chain, its packages and what a package holds
     - Read a parquet file's footer and rows in the Parquet window
     sources:
-    - ao-fgui/docs/md/processing.md#5
-    - ao-fgui/README.md
+    - fgui/docs/md/processing.md#5
+    - fgui/README.md
   - id: ao121-configuration
     title: The Configuration window
     kind: video
@@ -116,8 +116,8 @@ modules:
     - Find a setting in the twelve groups and read its value, source and scope
     - Explain global, product and own values, a FORCED global value, and resetting to the inherited one
     sources:
-    - ao-fgui/README.md
-    - ao-ao/docs/md/configuration.md#2
+    - fgui/README.md
+    - ao/docs/md/configuration.md#2
   - id: ao121-documents-ai
     title: Documents and the AI window
     kind: reading
@@ -127,8 +127,8 @@ modules:
     - Open a family's documents in the Documents window
     - Explain that the AI assistant proposes command lines and never runs them
     sources:
-    - ao-fgui/docs/md/processing.md#6
-    - ao-fgui/docs/md/processing.md#8
+    - fgui/docs/md/processing.md#6
+    - fgui/docs/md/processing.md#8
   - id: ao121-providers-view
     title: The Providers view of every family
     kind: video
@@ -139,12 +139,12 @@ modules:
       The estate view providers × families and a Providers entry in every
       family GUI are queued, not built; today the Providers view is in the
       sdlc group, over a checkout, for developers and admins
-      (ao-fgui/README.md, sdlc group).
+      (fgui/README.md, sdlc group).
     objectives:
     - Find which providers serve a family and their state
     sources:
-    - ao-fgui/README.md
-    - ao-prvd/README.md
+    - fgui/README.md
+    - prvd/README.md
   - id: ao121-quiz
     title: Operating from the GUI — check yourself
     kind: quiz
@@ -154,7 +154,7 @@ modules:
     objectives:
     - Confirm how the GUI starts, shows and acts on runs
     sources:
-    - ao-fgui/README.md
+    - fgui/README.md
     quiz:
       questions:
       - q: What happens when you submit a command in the GUI?
@@ -164,7 +164,7 @@ modules:
         - It is sent to a support engineer
         answer: 1
         explain: A run is a request in the family's queue that a workflow daemon takes.
-        source: ao-fgui/README.md
+        source: fgui/README.md
       - q: Where do you find the steps of the demo that ran as sub-workflows?
         choices:
         - As child runs under the demo's row in the runs table
@@ -172,7 +172,7 @@ modules:
         - Nowhere; sub-workflows are hidden
         answer: 0
         explain: A sub-workflow is a child run with its own id, journal and record, linked to its parent.
-        source: ao-prot/docs/md/demo-ba-re-vf.md
+        source: prot/docs/md/demo-ba-re-vf.md
       - q: A value marked FORCED in the global configuration …
         choices:
         - can be overridden by any family
@@ -180,4 +180,4 @@ modules:
         - applies only to the ao family
         answer: 1
         explain: A forced global value beats product, suite and family values.
-        source: ao-ao/docs/md/configuration.md#2
+        source: ao/docs/md/configuration.md#2
