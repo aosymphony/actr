@@ -1,0 +1,83 @@
+# AO workflow — scenario: catalogue-check
+#
+# THE CHECK OF THE CATALOGUE AGAINST THE FLEET: `aoex actr check` reads the
+# catalogue (here a small one in the work directory, `--catalogue`) and
+# proves every reference it makes into the fleet — a source document and
+# its anchor, a family named, a lab's aoex command against the family's
+# CLI surface spec. A small fleet of checkouts in the work directory holds
+# what the catalogue cites: the check is clean (text and json); the same
+# references read from an installation ($AO_HOME/<family>/…, no
+# --fleet-root) are clean too; a renamed heading and a removed parameter
+# are named, with exit 1; the compiled-in catalogue against an empty fleet
+# names the families it lacks.
+name: catalogue-check
+description: |-
+  Scenario: check proves a small catalogue's sources, anchors and lab
+  commands against a fleet of checkouts and an installation, and names what
+  a fleet lacks with exit 1. Subject and assertions are all steps.
+runner: shell
+variables:
+  WORK: ''        # the small catalogue, the fleet and the answers. Required.
+sandbox:
+  dirs: ['$WORK']
+tier: single
+# WHO RUNS IT, AND WHAT IT NEEDS (the SDLC → Test view: its group and
+# its prerequisites; `config:<area>/<file>` is copied into the run's
+# sandbox AO_HOME from the estate's config — nothing else of it is seen)
+audience: quick
+tasks:
+- name: a-catalogue-and-its-fleet
+  # one course: a reading lesson citing a heading, a lab whose task and
+  # check are prot commands; the fleet holds the document and prot's spec
+  command: >-
+    mkdir -p "${WORK}"/cat/curriculum/courses "${WORK}"/fleet/prot/docs/md "${WORK}"/fleet/prot/specs/run/cli
+    && printf 'code: AO101\ntitle: T\nlevel: introduction\ntrack: platform\naudience: [customer]\nsummary: s\nmodules:\n- id: ao101-m1\n  title: M\n  lessons:\n  - {id: ao101-read, title: R, kind: reading, minutes: 5, families: [prot], objectives: [o], sources: [prot/docs/md/commands.md#backup]}\n  - id: ao101-lab\n    title: L\n    kind: lab\n    minutes: 5\n    families: [prot]\n    objectives: [o]\n    sources: [prot/docs/md/commands.md]\n    lab:\n      setup:\n      - a tree in lab/src\n      tasks:\n      - aoex prot backup --source lab/src\n      check:\n        command: aoex prot backup --source lab/src\n        proves: the backup ran\n'
+    > "${WORK}"/cat/curriculum/courses/AO101.yaml
+    && printf '# prot commands\n\n## backup\n\nBack up a tree.\n' > "${WORK}"/fleet/prot/docs/md/commands.md
+    && printf 'commands:\n  backup:\n    parameters:\n      source:\n        type: path\n' > "${WORK}"/fleet/prot/specs/run/cli/cli.yaml
+    && test -s "${WORK}"/fleet/prot/specs/run/cli/cli.yaml
+- name: the-check-is-clean
+  command: >-
+    aoex actr --catalogue "${WORK}"/cat check --fleet-root "${WORK}"/fleet > "${WORK}"/clean.txt
+    && grep -q '^0 error(s), 0 warning(s)' "${WORK}"/clean.txt
+    && grep -q 'checked 2 source(s), 2 command(s)' "${WORK}"/clean.txt
+    && aoex actr --catalogue "${WORK}"/cat check --fleet-root "${WORK}"/fleet --output json > "${WORK}"/clean.json
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1]));
+    assert v["errors"] == 0 and v["family"] == "actr", v;
+    r=v["report"]; assert (r["courses"], r["lessons"], r["labs"], r["sources"], r["commands"]) == (1, 2, 1, 2, 2), r;
+    assert r["findings"] == [], r["findings"]' "${WORK}"/clean.json
+- name: an-installation-is-a-fleet-too
+  # no --fleet-root: the installed families under $AO_HOME (<home>/prot/…)
+  command: >-
+    mkdir -p "${WORK}"/home
+    && cp -r "${WORK}"/fleet/prot "${WORK}"/home/prot
+    && AO_HOME="${WORK}"/home aoex actr --catalogue "${WORK}"/cat check > "${WORK}"/installed.txt
+    && grep -q '^0 error(s)' "${WORK}"/installed.txt
+    && grep -q "the installation ${WORK}/home" "${WORK}"/installed.txt
+- name: a-broken-reference-is-named
+  # the heading renamed, the parameter gone: both named, exit 1
+  command: >-
+    sed -i 's/^## backup$/## restore/' "${WORK}"/fleet/prot/docs/md/commands.md
+    && sed -i 's/^      source:$/      target:/' "${WORK}"/fleet/prot/specs/run/cli/cli.yaml
+    && ! aoex actr --catalogue "${WORK}"/cat check --fleet-root "${WORK}"/fleet > "${WORK}"/broken.txt
+    && grep -q 'ao101-read.*no heading, section number or table row `backup`' "${WORK}"/broken.txt
+    && grep -q 'ao101-lab.*check: .*`aoex prot backup` has no parameter --source' "${WORK}"/broken.txt
+    && grep -q '^3 error(s)' "${WORK}"/broken.txt
+- name: an-empty-fleet-lacks-every-family
+  # the compiled-in catalogue: every family it teaches is missing
+  command: >-
+    mkdir -p "${WORK}"/nofleet
+    && ! aoex actr check --fleet-root "${WORK}"/nofleet --output json > "${WORK}"/empty.json
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); r=v["report"];
+    assert v["errors"] > 0 and r["courses"] >= 17, (v["errors"], r["courses"]);
+    msgs=[f["message"] for f in r["findings"] if f["severity"] == "error"];
+    assert any("family `prot` is not in the checkouts" in m for m in msgs), msgs[:5]' "${WORK}"/empty.json
+edges:
+- from: a-catalogue-and-its-fleet
+  to: the-check-is-clean
+- from: the-check-is-clean
+  to: an-installation-is-a-fleet-too
+- from: an-installation-is-a-fleet-too
+  to: a-broken-reference-is-named
+- from: a-broken-reference-is-named
+  to: an-empty-fleet-lacks-every-family
