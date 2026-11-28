@@ -29,7 +29,7 @@ modules:
       setup:
       - mkdir -p ${LAB}
       tasks:
-      - aoex util testdata --target ${LAB}/src --size 200M --files 5000 --seed 1 --need-free-gb 1
+      - aoex util testdata --target ${LAB}/src --size 200MB --files 5000 --seed 1 --need-free-gb 1
       - aoex util testdata report --target ${LAB}/src
       check:
         command: aoex util testdata report --target ${LAB}/src
