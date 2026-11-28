@@ -74,9 +74,9 @@ modules:
       setup:
       - the held chain of ao124-legal-hold in ${LAB}/chain
       tasks:
-      - aoex prot housekeeping plan --chain-root ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json
+      - aoex prot housekeeping plan --source ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json
       check:
-        command: aoex prot housekeeping plan --chain-root ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json
+        command: aoex prot housekeeping plan --source ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json
         proves: a plan is built read-only; the held packages stay in it as kept
   - id: ao224-archive
     title: Long-term archive — seal, tape, audit

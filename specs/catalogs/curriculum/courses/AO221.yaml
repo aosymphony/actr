@@ -78,7 +78,7 @@ modules:
       - aoex moni daemon list
       - aoex moni daemon status --family wfen
       check:
-        command: aoex moni daemon list --format json
+        command: aoex moni daemon list --output json
         proves: the administrator sees every daemon of the host, discovered, not listed by hand
   - id: ao221-configuration
     title: Configuration — global, family and account

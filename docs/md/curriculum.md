@@ -305,7 +305,7 @@ The administrator's estate: one application home ($AO_HOME) and one data root ($
 | Providers and connections (`ao221-providers`) | lab | 12 | prvd |  |
 | The estate — check yourself (`ao221-quiz`) | quiz | 8 | ao, cfgs, moni |  |
 
-- Lab `ao221-daemons` is graded by `aoex moni daemon list --format json` — the administrator sees every daemon of the host, discovered, not listed by hand.
+- Lab `ao221-daemons` is graded by `aoex moni daemon list --output json` — the administrator sees every daemon of the host, discovered, not listed by hand.
 - Lab `ao221-configuration` is graded by `aoex cfgs list kvs --family prot` — the administrator reads prot's settings in force with their sources.
 - Lab `ao221-providers` is graded by `aoex prvd list` — the fleet catalogue of providers is readable on this estate.
 
@@ -396,7 +396,7 @@ Running protection as a service: protection policies with their entries, retenti
 | A housekeeping plan under a legal hold (`ao224-housekeeping-lab`) | lab | 15 | prot |  |
 | Long-term archive — seal, tape, audit (`ao224-archive`) | reading | 12 | prot, pkmg |  |
 
-- Lab `ao224-housekeeping-lab` is graded by `aoex prot housekeeping plan --chain-root ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json` — a plan is built read-only; the held packages stay in it as kept.
+- Lab `ao224-housekeeping-lab` is graded by `aoex prot housekeeping plan --source ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json` — a plan is built read-only; the held packages stay in it as kept.
 
 **Governance and acceptance**
 

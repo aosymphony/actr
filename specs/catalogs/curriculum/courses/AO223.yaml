@@ -30,7 +30,7 @@ modules:
       setup:
       - mkdir -p ${LAB}/chains
       tasks:
-      - aoex pkmg add chain-store --store ${LAB}/chains --chain-family pkmg
+      - aoex pkmg add chain-store --chain-store ${LAB}/chains --chain-family pkmg
       - aoex pkmg list chain-stores --chain-family pkmg
       check:
         command: aoex pkmg list chain-stores --chain-family pkmg
