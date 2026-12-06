@@ -1,8 +1,14 @@
-# ao-actr — AO Academy, customer training
+# ao-actr — AO Academy, the AO courses
 
-**The customer courses of AO, as data: what to learn, at which level, from which documents, and how a lab is graded.** actr — AO Academy's customer training, a member of the learning suite [acds](../acds/README.md) — holds the courses from introduction to advanced with Red Hat-style codes (AO101 … AO324): modules and lessons (video, lab, quiz, reading), each lesson with its objectives, the families it covers and the documents it is built from; every lab is graded by an `aoex` command that exists; the video scripts of its video lessons.
+**The AO courses, as data: what to learn, at which level, from which documents, and how a lab is graded.** actr — AO Academy's courses, a member of the learning suite [acds](../acds/README.md) — is where partners who sell AO learn to install, run and support it; it holds the courses from introduction to advanced with Red Hat-style codes (AO101 … AO324): modules and lessons (video, lab, quiz, reading), each lesson with its objectives, the families it covers and the documents it is built from; every lab is graded by an `aoex` command that exists; the video scripts of its video lessons.
 
 > **product · member of acds · training** · surfaces: **CLI** (`aoex-actr`) + **library** (`actr-lib`)
+
+AO Academy is the offer to partners who want to sell AO: they learn to sell,
+install and support AO here and in [acpc](../acpc/README.md), where they are
+certified. A customer academy that trains a customer's own operators is
+planned as a family of its own (lern), which takes these courses over for
+customers; until then a certified partner trains them with these courses.
 
 The material is about the families and is built from their documents; the
 documents stay in their families. The format, the check and the commands'
