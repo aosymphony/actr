@@ -130,7 +130,7 @@ The applications beyond protection, one lesson each at introduction level: disco
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Accounts, configuration, providers, standards, documentation (`ao103-shared-services`) | video | 12 | user, cfgs, prvd, stnd, docs |  |
+| Accounts, configuration, providers, standards, documentation (`ao103-shared-services`) | video | 12 | usrm, cfgs, prvd, stnd, docs |  |
 | The product families — check yourself (`ao103-quiz`) | quiz | 10 | disc, migr, wfen, wlen, moni, obsv, eamp |  |
 
 ## Operator
@@ -145,7 +145,7 @@ The family GUI as an operator uses it: logging in, starting a command from its f
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Logging in — the layered login and the account icon (`ao121-login`) | video | 8 | fgui, user |  |
+| Logging in — the layered login and the account icon (`ao121-login`) | video | 8 | fgui, usrm |  |
 | Where the GUIs listen — ports and the estate (`ao121-reaching`) | reading | 6 | fgui, ao |  |
 
 **Commands and runs**
@@ -321,21 +321,21 @@ The account plane: users with roles and MFA, service accounts for work no person
 |---|---|---|---|---|
 | Users, roles, MFA and sessions (`ao222-accounts`) | video | 12 | user |  |
 | Who am I, and may I? (`ao222-whoami`) | lab | 10 | user |  |
-| Service accounts for automation (`ao222-service-accounts`) | reading | 10 | user, wfen |  |
-| Login options and external identity (`ao222-external-identity`) | reading | 10 | user, fgui |  |
+| Service accounts for automation (`ao222-service-accounts`) | reading | 10 | usrm, wfen |  |
+| Login options and external identity (`ao222-external-identity`) | reading | 10 | usrm, fgui |  |
 
-- Lab `ao222-whoami` is graded by `aoex user role list --output json` — the roles file is read and its roles (operator among them) are listed with their permissions.
+- Lab `ao222-whoami` is graded by `aoex usrm role list --output json` — the roles file is read and its roles (operator among them) are listed with their permissions.
 
 **Rights and duties**
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Rights per object — grants, denies and the scope tree (`ao222-rights`) | reading | 15 | user, wfen, wlen |  |
+| Rights per object — grants, denies and the scope tree (`ao222-rights`) | reading | 15 | usrm, wfen, wlen |  |
 | Segregation of duties — conflicts, four eyes, recertification (`ao222-sod`) | video | 12 | user |  |
 | Four eyes on a destructive command (`ao222-approval-lab`) | lab | 15 | user |  |
 | Accounts and rights — check yourself (`ao222-quiz`) | quiz | 8 | user |  |
 
-- Lab `ao222-approval-lab` is graded by `aoex user approval list --output json` — the approval is recorded and listed for the requester.
+- Lab `ao222-approval-lab` is graded by `aoex usrm approval list --output json` — the approval is recorded and listed for the requester.
 
 ### AO223
 

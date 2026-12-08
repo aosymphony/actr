@@ -17,7 +17,7 @@ modules:
     title: Users, roles, MFA and sessions
     kind: video
     minutes: 12
-    families: [user]
+    families: [usrm]
     objectives:
     - Explain the user store, roles as sets of permissions in the roles file, and the default roles
     - Explain the two factors — password and TOTP — and stateless sessions revoked everywhere on logout
@@ -28,7 +28,7 @@ modules:
     title: Who am I, and may I?
     kind: lab
     minutes: 10
-    families: [user]
+    families: [usrm]
     prerequisites: [ao222-accounts]
     objectives:
     - Show the logged-in account, its roles and permissions
@@ -38,19 +38,19 @@ modules:
     - user/docs/md/commands.md
     lab:
       setup:
-      - an estate with accounts enrolled, logged in with `aoex user login`
+      - an estate with accounts enrolled, logged in with `aoex usrm login`
       tasks:
-      - aoex user whoami
-      - aoex user role list
+      - aoex usrm whoami
+      - aoex usrm role list
       check:
-        command: aoex user role list --output json
+        command: aoex usrm role list --output json
         expect-output: operator
         proves: the roles file is read and its roles (operator among them) are listed with their permissions
   - id: ao222-service-accounts
     title: Service accounts for automation
     kind: reading
     minutes: 10
-    families: [user, wfen]
+    families: [usrm, wfen]
     objectives:
     - Explain a service account — no password, no interactive login, a key file is the only way in, admin refused
     - Create, rotate and drop one; explain which schedules run under one
@@ -61,7 +61,7 @@ modules:
     title: Login options and external identity
     kind: reading
     minutes: 10
-    families: [user, fgui]
+    families: [usrm, fgui]
     objectives:
     - List the login options of an area or family
     - Explain external identity providers next to the local form
@@ -74,7 +74,7 @@ modules:
     title: Rights per object — grants, denies and the scope tree
     kind: reading
     minutes: 15
-    families: [user, wfen, wlen]
+    families: [usrm, wfen, wlen]
     objectives:
     - Explain subjects, permissions, roles, grants and denies over the scope tree of object ids
     - Explain the two choke points — admission in wfen once per run, wlen verifying before it places work
@@ -85,7 +85,7 @@ modules:
     title: Segregation of duties — conflicts, four eyes, recertification
     kind: video
     minutes: 12
-    families: [user]
+    families: [usrm]
     prerequisites: [ao222-rights]
     objectives:
     - Explain conflicting duties in the roles file and where they are refused
@@ -98,7 +98,7 @@ modules:
     title: Four eyes on a destructive command
     kind: lab
     minutes: 15
-    families: [user]
+    families: [usrm]
     prerequisites: [ao222-sod]
     objectives:
     - Request an approval, have a second account grant it, list the approvals
@@ -108,17 +108,17 @@ modules:
       setup:
       - two enrolled accounts, one holding `approve`
       tasks:
-      - aoex user approval request --for "aoex prot housekeeping prune execute" --reason training
-      - (second account) aoex user approval grant <id>
-      - aoex user approval list
+      - aoex usrm approval request --for "aoex prot housekeeping prune execute" --reason training
+      - (second account) aoex usrm approval grant <id>
+      - aoex usrm approval list
       check:
-        command: aoex user approval list --output json
+        command: aoex usrm approval list --output json
         proves: the approval is recorded and listed for the requester
   - id: ao222-quiz
     title: Accounts and rights — check yourself
     kind: quiz
     minutes: 8
-    families: [user]
+    families: [usrm]
     prerequisites: [ao222-sod]
     objectives:
     - Confirm the account and duty rules

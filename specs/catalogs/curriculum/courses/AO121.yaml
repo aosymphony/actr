@@ -18,7 +18,7 @@ modules:
     title: Logging in — the layered login and the account icon
     kind: video
     minutes: 8
-    families: [fgui, user]
+    families: [fgui, usrm]
     objectives:
     - Explain the layered login — the ao family's icon logs in for every family GUI on the host, a family's icon for that family, an area's icon for that area; most specific wins
     - Read the account icon — red without a login, the account's initial after

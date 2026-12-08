@@ -121,7 +121,7 @@ modules:
     title: Accounts, configuration, providers, standards, documentation
     kind: video
     minutes: 12
-    families: [user, cfgs, prvd, stnd, docs]
+    families: [usrm, cfgs, prvd, stnd, docs]
     objectives:
     - Explain the account plane (the user family) — users with roles, MFA, service accounts, sessions — and segregation of duties
     - Explain cfgs — every family's settings changed by the same rules in the GUI and on the command line
