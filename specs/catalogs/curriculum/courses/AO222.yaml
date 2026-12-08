@@ -22,8 +22,8 @@ modules:
     - Explain the user store, roles as sets of permissions in the roles file, and the default roles
     - Explain the two factors — password and TOTP — and stateless sessions revoked everywhere on logout
     sources:
-    - user/README.md
-    - user/docs/md/maintaining-roles.md
+    - usrm/README.md
+    - usrm/docs/md/maintaining-roles.md
   - id: ao222-whoami
     title: Who am I, and may I?
     kind: lab
@@ -35,7 +35,7 @@ modules:
     - List the roles and their permissions
     - Ask whether an account may do something, and why or why not
     sources:
-    - user/docs/md/commands.md
+    - usrm/docs/md/commands.md
     lab:
       setup:
       - an estate with accounts enrolled, logged in with `aoex usrm login`
@@ -55,7 +55,7 @@ modules:
     - Explain a service account — no password, no interactive login, a key file is the only way in, admin refused
     - Create, rotate and drop one; explain which schedules run under one
     sources:
-    - user/docs/md/commands.md
+    - usrm/docs/md/commands.md
     - ao/docs/md/rights-management.md#5
   - id: ao222-external-identity
     title: Login options and external identity
@@ -66,7 +66,7 @@ modules:
     - List the login options of an area or family
     - Explain external identity providers next to the local form
     sources:
-    - user/docs/md/external-identity.md
+    - usrm/docs/md/external-identity.md
 - id: ao222-m2
   title: Rights and duties
   lessons:
@@ -93,7 +93,7 @@ modules:
     - Review the accounts and record a recertification decision
     - Explain the command-line check modes off, warn (default) and enforce
     sources:
-    - user/README.md#segregation-of-duties
+    - usrm/README.md#segregation-of-duties
   - id: ao222-approval-lab
     title: Four eyes on a destructive command
     kind: lab
@@ -103,7 +103,7 @@ modules:
     objectives:
     - Request an approval, have a second account grant it, list the approvals
     sources:
-    - user/README.md#segregation-of-duties
+    - usrm/README.md#segregation-of-duties
     lab:
       setup:
       - two enrolled accounts, one holding `approve`
@@ -123,21 +123,21 @@ modules:
     objectives:
     - Confirm the account and duty rules
     sources:
-    - user/README.md
+    - usrm/README.md
     quiz:
       questions:
       - q: Can an administrator approve their own request?
         choices: [yes, no — no self-approval, an administrator neither]
         answer: 1
         explain: Four eyes holds for every account, admin included.
-        source: user/README.md#segregation-of-duties
+        source: usrm/README.md#segregation-of-duties
       - q: What is the default mode of the command-line rights check?
         choices: ["off", "warn — never refuses, logs a refusal", "enforce"]
         answer: 1
         explain: AO_ACCESS_CLI defaults to warn.
-        source: user/README.md#segregation-of-duties
+        source: usrm/README.md#segregation-of-duties
       - q: How does a service account log in?
         choices: [with a password and TOTP, with its key file only, through the GUI]
         answer: 1
         explain: No password, no authenticator, no interactive login — the key file is the only way in.
-        source: user/README.md
+        source: usrm/README.md

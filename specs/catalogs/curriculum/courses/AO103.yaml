@@ -128,7 +128,7 @@ modules:
     - Explain providers (prvd) — one outside system declared beside the code in each family that serves it
     - Explain stnd — the standards catalogue families reference by requirement id — and docs, the documentation tooling
     sources:
-    - user/README.md
+    - usrm/README.md
     - cfgs/README.md
     - prvd/README.md
     - stnd/README.md
