@@ -319,8 +319,8 @@ The account plane: users with roles and MFA, service accounts for work no person
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Users, roles, MFA and sessions (`ao222-accounts`) | video | 12 | user |  |
-| Who am I, and may I? (`ao222-whoami`) | lab | 10 | user |  |
+| Users, roles, MFA and sessions (`ao222-accounts`) | video | 12 | usrm |  |
+| Who am I, and may I? (`ao222-whoami`) | lab | 10 | usrm |  |
 | Service accounts for automation (`ao222-service-accounts`) | reading | 10 | usrm, wfen |  |
 | Login options and external identity (`ao222-external-identity`) | reading | 10 | usrm, fgui |  |
 
@@ -331,9 +331,9 @@ The account plane: users with roles and MFA, service accounts for work no person
 | lesson | kind | min | families | |
 |---|---|---|---|---|
 | Rights per object — grants, denies and the scope tree (`ao222-rights`) | reading | 15 | usrm, wfen, wlen |  |
-| Segregation of duties — conflicts, four eyes, recertification (`ao222-sod`) | video | 12 | user |  |
-| Four eyes on a destructive command (`ao222-approval-lab`) | lab | 15 | user |  |
-| Accounts and rights — check yourself (`ao222-quiz`) | quiz | 8 | user |  |
+| Segregation of duties — conflicts, four eyes, recertification (`ao222-sod`) | video | 12 | usrm |  |
+| Four eyes on a destructive command (`ao222-approval-lab`) | lab | 15 | usrm |  |
+| Accounts and rights — check yourself (`ao222-quiz`) | quiz | 8 | usrm |  |
 
 - Lab `ao222-approval-lab` is graded by `aoex usrm approval list --output json` — the approval is recorded and listed for the requester.
 
