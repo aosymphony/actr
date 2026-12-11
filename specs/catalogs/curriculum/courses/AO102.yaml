@@ -39,7 +39,7 @@ modules:
     - Say which restore targets are refused today (vm and k8s have no emit writer) and which work (db through the vendor driver, storage through the ONTAP REST API)
     - Explain that a snapshot (snap) holds a source still while it is read
     sources:
-    - prot/docs/md/commands.md#restore-db-restore-vm-restore-k8s-restore-storage
+    - prot/docs/md/commands.md#restore-db-restore-vm-restore-k8s-restore-storage-restore-m365
     - snap/README.md
 - id: ao102-m2
   title: Chains and packages
