@@ -29,7 +29,7 @@ modules:
       - an installed migr family
       tasks:
       - aoex migr catalog list
-      - aoex migr catalog get <pair-id>
+      - aoex migr catalog show <pair-id>
       check:
         command: aoex migr catalog list
         proves: the migration catalog of this installation is readable

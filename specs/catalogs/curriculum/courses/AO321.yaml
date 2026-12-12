@@ -31,9 +31,9 @@ modules:
       - mkdir -p ${LAB}
       tasks:
       - Write ${LAB}/hello.yaml — a card with a variable NAME and two steps, the second depending on the first
-      - aoex wfen validate --file ${LAB}/hello.yaml
+      - aoex wfen check --file ${LAB}/hello.yaml
       check:
-        command: aoex wfen validate --file ${LAB}/hello.yaml
+        command: aoex wfen check --file ${LAB}/hello.yaml
         proves: the card is structurally valid for the card engine — it would run as written
   - id: ao321-step-rules
     title: Step rules, data between steps, dynamic mapping

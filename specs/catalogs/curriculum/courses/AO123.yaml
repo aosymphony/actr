@@ -29,7 +29,7 @@ modules:
       - an estate where at least one command has run (AO121's demo lab, or any command)
       tasks:
       - aoex wfen history list --limit 10
-      - aoex wfen history get <run-id>
+      - aoex wfen history show <run-id>
       - aoex wfen history logs <run-id>
       - aoex wfen history report <run-id> --out ${LAB}/report.md
       check:

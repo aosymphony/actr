@@ -477,7 +477,7 @@ Designing work for wfen: writing and validating a card, composing sub-workflows,
 | Step rules, data between steps, dynamic mapping (`ao321-step-rules`) | reading | 15 | wfen |  |
 | The graph editor — compound cards on a canvas (`ao321-graph-editor`) | video | 10 | fgui, wfgr |  |
 
-- Lab `ao321-write-a-card` is graded by `aoex wfen validate --file ${LAB}/hello.yaml` — the card is structurally valid for the card engine — it would run as written.
+- Lab `ao321-write-a-card` is graded by `aoex wfen check --file ${LAB}/hello.yaml` — the card is structurally valid for the card engine — it would run as written.
 
 **The enterprise engine**
 
