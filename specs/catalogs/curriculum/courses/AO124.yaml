@@ -152,9 +152,9 @@ modules:
       - the chain of ao124-backup-full in ${LAB}/chain
       tasks:
       - aoex prot archive hold --source ${LAB}/chain --case-id LAB-1 --reason training
-      - aoex prot archive hold --source ${LAB}/chain --list true
+      - aoex prot archive hold --source ${LAB}/chain --list-only true
       check:
-        command: aoex prot archive hold --source ${LAB}/chain --list true
+        command: aoex prot archive hold --source ${LAB}/chain --list-only true
         expect-output: LAB-1
         proves: the hold is recorded with the chain under its case id
   - id: ao124-audit

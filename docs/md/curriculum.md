@@ -275,7 +275,7 @@ Hands-on protection, in a lab directory of your own: make a test tree, back it u
 | Restoring a VM or a Kubernetes namespace (`ao124-restore-vm-k8s`) | lab | 30 | prot, emit | planned — `aoex prot restore vm` and `restore k8s` are refused today — there is no emit writer for vm or k8s (prot/docs/md/commands.md, rst-rcv). |
 | Backup and restore — check yourself (`ao124-quiz`) | quiz | 8 | prot, pkmg |  |
 
-- Lab `ao124-legal-hold` is graded by `aoex prot archive hold --source ${LAB}/chain --list true` — the hold is recorded with the chain under its case id.
+- Lab `ao124-legal-hold` is graded by `aoex prot archive hold --source ${LAB}/chain --list-only true` — the hold is recorded with the chain under its case id.
 - Lab `ao124-audit` is graded by `aoex prot audit verify --source ${LAB}/chain` — the chain's integrity holds — audit verify exits non-zero on a failure.
 
 ## Administrator
