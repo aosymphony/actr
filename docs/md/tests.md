@@ -27,7 +27,7 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 
 ## 2. The commands and their tests
 
-10 commands; 8 have every test kind their class requires.
+11 commands; 8 have every test kind their class requires.
 One row per command and test: the kind, the test, what it proves.
 A scenario with cases names them; `exit` in the check column means only the exit code is checked, `asserted` that the outcome is.
 `<family>:<scenario>` is a scenario of another family that calls the command.
@@ -42,6 +42,7 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `check` | unit | `actr-lib` `the_embedded_catalogue_checks_clean_against_the_fleet` | test | the embedded catalogue checks clean against the fleet |
 | `check lab` | cli | `lab-grading` | asserted | check lab passes and fails on the check command's result, with a stand-in aoex |
 | `check lab` | unit | `aoex-actr` `check_lab_dry_run_runs_nothing_and_a_planned_lab_is_refused` | test | check lab dry run runs nothing and a planned lab is refused |
+| `delete policy` | — | — | — | not tested yet |
 | `get policy` | — | — | — | excluded by the test plan |
 | `list curricula` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
 | `list curricula` | unit | `aoex-actr` `list_curricula_filters_by_known_levels_and_refuses_an_unknown_one` | test | list curricula filters by known levels and refuses an unknown one |
@@ -57,7 +58,11 @@ A scenario with cases names them; `exit` in the check column means only the exit
 
 ## 3. Not tested yet
 
-Every command has every required kind.
+A required kind without a test, and the rule that requires it.
+
+| command | missing | required because |
+|---|---|---|
+| `delete policy` | cli | every command |
 
 ## 4. Called, the result not checked
 
