@@ -123,7 +123,7 @@ The applications beyond protection, one lesson each at introduction level: disco
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| The ICT suite — asset, service and lifecycle management (`ao103-ictm`) | reading | 10 | ictm, icas, icsv, iclc |  |
+| The ICT suite — asset, service and lifecycle management (`ao103-ictm`) | reading | 10 | ictm, icam, icsm, iclm |  |
 | The enterprise asset management suite (eamp) (`ao103-eamp`) | reading | 10 | eamp, pasm, plnt, mntc, work, wlph |  |
 
 **The shared services**
@@ -446,7 +446,7 @@ Knowing the estate before protecting or moving it: disc's layers and engines, a 
 |---|---|---|---|---|
 | Layers and engines (`ao226-layers-engines`) | lab | 10 | disc |  |
 | A parallel filesystem walk into the asset store (`ao226-fs-walk`) | lab | 15 | disc |  |
-| Exports — estate manifest, asset graph, CMDB plan (`ao226-exports`) | reading | 10 | disc, icas |  |
+| Exports — estate manifest, asset graph, CMDB plan (`ao226-exports`) | reading | 10 | disc, icam |  |
 | Is the endpoint reachable from here? — the placement precondition (`ao226-reachable`) | reading | 8 | disc, wlen |  |
 
 - Lab `ao226-layers-engines` is graded by `aoex disc engine list` — the discovery engines of this installation are known.
