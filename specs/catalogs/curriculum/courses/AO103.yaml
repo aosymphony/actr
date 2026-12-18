@@ -95,15 +95,15 @@ modules:
     title: The ICT suite — asset, service and lifecycle management
     kind: reading
     minutes: 10
-    families: [ictm, icas, icsv, iclc]
+    families: [ictm, icam, icsm, iclm]
     objectives:
-    - Name the suite's parts — icas (asset management), icsv (service management), iclc (content and patch lifecycle)
-    - Explain iclc's flow — repositories, content views, environments, promotion, patch plan and apply
+    - Name the suite's parts — icam (asset management), icsm (service management), iclm (content and patch lifecycle)
+    - Explain iclm's flow — repositories, content views, environments, promotion, patch plan and apply
     - Say what is library code only today (the ictm integration layer persists nothing yet)
     sources:
     - ictm/README.md
-    - icas/README.md
-    - iclc/README.md
+    - icam/README.md
+    - iclm/README.md
   - id: ao103-eamp
     title: The enterprise asset management suite (eamp)
     kind: reading
