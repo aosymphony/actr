@@ -109,7 +109,7 @@ modules:
       - two enrolled accounts, one holding `approve`
       tasks:
       - aoex usrm approval request --for "aoex prot housekeeping prune execute" --reason training
-      - (second account) aoex usrm approval grant <id>
+      - (second account) aoex usrm grant approval --request <id>
       - aoex usrm approval list
       check:
         command: aoex usrm approval list --output json
