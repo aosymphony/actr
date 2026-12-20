@@ -44,8 +44,8 @@ modules:
     families: [ao, aoex]
     prerequisites: [ao221-bootstrap]
     objectives:
-    - Install a family with `aoex install <family>` — it brings every family it requires, engines included
-    - Verify an installed family with `aoex verify <family>`
+    - Install a family with `aoex install --family <family>` — it brings every family it requires, engines included
+    - Verify an installed family with `aoex verify --family <family>`
     - Read a family's install closure — require, require-wf, require-wl, require-indirect
     sources:
     - ao/specs/deploy/family-deps.yaml
@@ -54,9 +54,9 @@ modules:
       setup:
       - an estate where the stnd family is installed (or any small family)
       tasks:
-      - aoex verify stnd
+      - aoex verify --family stnd
       check:
-        command: aoex verify stnd
+        command: aoex verify --family stnd
         proves: the family's installation matches what its install card declares
 - id: ao221-m2
   title: Daemons and configuration
@@ -139,7 +139,7 @@ modules:
         answer: 1
         explain: Config, state and secrets are never in an account's home.
         source: ao/docs/md/deployment-layout.md#config-state-and-secrets--never-an-accounts-home
-      - q: "`aoex install prot` installs …"
+      - q: "`aoex install --family prot` installs …"
         choices:
         - only prot
         - prot and every family it requires, the engines included

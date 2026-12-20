@@ -30,7 +30,7 @@ tasks:
     assert all(c["member"] == "actr" for c in v)' "${WORK}"/courses.json
 - name: list-the-sales-lessons
   command: >-
-    aoex actr list curricula --lessons --audience sales --output json > "${WORK}"/sales.json
+    aoex actr list curricula --lessons true --audience sales --output json > "${WORK}"/sales.json
     && python3 -c 'import json,sys; v=json.load(open(sys.argv[1]));
     assert v and all("sales" in l["audience"] for l in v), v;
     assert any(l["course"] == "AO101" for l in v)' "${WORK}"/sales.json

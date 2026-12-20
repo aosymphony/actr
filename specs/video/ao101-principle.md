@@ -28,7 +28,7 @@ blocks:
 
 ## 2. slide: An activity is a command
 
-**Shows:** The form `aoex <family> <activity> --<parameter> <value> …`, then six calls of four families, the last one `aoex install prot`.
+**Shows:** The form `aoex <family> <activity> --<parameter> <value> …`, then six calls of four families, the last one `aoex install --family prot`.
 
 **Narration:** An activity is a command of a family. You run it as aoex, the family, and the activity. Protect has backup and restore. The pack substrate has pack. Migrate has run, and discover has discover. Even installing a family is an activity, with the family as its parameter. What changes between families is the activity's name and its parameters. How it is called does not change.
 
@@ -42,7 +42,7 @@ blocks:
   - {text: "aoex pkmg pack    --source /data/home --source-type fs --target /backup/home/chain --target-type fs --target-copy-policy none --mode delta", at: 4}
   - {text: "aoex migr run     --kind db --source oracle://… --target postgresql://…", at: 5}
   - {text: "aoex disc discover --kind fs --source /data", at: 5}
-  - {text: "aoex install prot", at: 6}
+  - {text: "aoex install --family prot", at: 6}
 - {type: note, text: "what changes: the activity's name and its parameters — what does not: how it is called", at: 7}
 ```
 

@@ -48,7 +48,7 @@ modules:
       setup:
       - the tree of ao124-testdata in ${LAB}/src
       tasks:
-      - aoex disc discover fs walk run ${LAB}/src --output-file ${LAB}/walk.json
+      - aoex disc discover fs walk run --path ${LAB}/src --output-file ${LAB}/walk.json
       - aoex disc asset list
       - aoex disc export estate --output-file ${LAB}/estate.yaml
       check:

@@ -42,7 +42,7 @@ modules:
       - aoex moni check list --file <estate.yaml>
       - aoex moni problem list --file <estate.yaml>
       check:
-        command: aoex moni daemon status --all
+        command: aoex moni daemon status --all true
         proves: the monitoring family reads the host's daemons, the first input of the platform board
   - id: ao225-standing
     title: Standing watches and the platform board
