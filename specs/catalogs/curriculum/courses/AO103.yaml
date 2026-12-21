@@ -95,22 +95,22 @@ modules:
     title: The ICT suite — asset, service and lifecycle management
     kind: reading
     minutes: 10
-    families: [ictm, icam, icsm, iclm]
+    families: [ictm, asim, icsm, iclm]
     objectives:
-    - Name the suite's parts — icam (asset management), icsm (service management), iclm (content and patch lifecycle)
+    - Name the suite's parts — asim (asset management), icsm (service management), iclm (content and patch lifecycle)
     - Explain iclm's flow — repositories, content views, environments, promotion, patch plan and apply
     - Say what is library code only today (the ictm integration layer persists nothing yet)
     sources:
     - ictm/README.md
-    - icam/README.md
+    - asim/README.md
     - iclm/README.md
   - id: ao103-eamp
     title: The enterprise asset management suite (eamp)
     kind: reading
     minutes: 10
-    families: [eamp, pasm, plnt, mntc, work, wlph]
+    families: [eamp, aspm, plnt, mntc, work, wlph]
     objectives:
-    - Explain the thirteen products of the discipline and which five ship (pasm, plnt, mntc, work, wlph)
+    - Explain the thirteen products of the discipline and which five ship (aspm, plnt, mntc, work, wlph)
     - Read the discipline matrix — asset, service, workload for the physical and the ICT estate
     sources:
     - eamp/README.md
@@ -169,5 +169,5 @@ modules:
       - q: How many of the thirteen eamp products ship today?
         choices: ["thirteen", "five", "none"]
         answer: 1
-        explain: pasm, plnt, mntc, work and wlph ship; the other eight are declared before they are built.
+        explain: aspm, plnt, mntc, work and wlph ship; the other eight are declared before they are built.
         source: eamp/README.md
