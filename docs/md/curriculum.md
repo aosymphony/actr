@@ -123,8 +123,8 @@ The applications beyond protection, one lesson each at introduction level: disco
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| The ICT suite — asset, service and lifecycle management (`ao103-ictm`) | reading | 10 | ictm, icam, icsm, iclm |  |
-| The enterprise asset management suite (eamp) (`ao103-eamp`) | reading | 10 | eamp, pasm, plnt, mntc, work, wlph |  |
+| The ICT suite — asset, service and lifecycle management (`ao103-ictm`) | reading | 10 | ictm, asim, icsm, iclm |  |
+| The enterprise asset management suite (eamp) (`ao103-eamp`) | reading | 10 | eamp, aspm, plnt, mntc, work, wlph |  |
 
 **The shared services**
 
@@ -294,7 +294,7 @@ The administrator's estate: one application home ($AO_HOME) and one data root ($
 | A bare node — the platform, then the GUI, then the products (`ao221-bootstrap`) | video | 12 | ao, fgui |  |
 | Install, verify, update a family (`ao221-install-verify`) | lab | 20 | ao, aoex |  |
 
-- Lab `ao221-install-verify` is graded by `aoex verify stnd` — the family's installation matches what its install card declares.
+- Lab `ao221-install-verify` is graded by `aoex verify --family stnd` — the family's installation matches what its install card declares.
 
 **Daemons and configuration**
 
@@ -424,7 +424,7 @@ Keeping the estate healthy: moni's checks, triggers, health states and the probl
 | The checks of an estate file and the problems they would open (`ao225-checks-lab`) | lab | 15 | moni |  |
 | Standing watches and the platform board (`ao225-standing`) | reading | 10 | moni, fgui |  |
 
-- Lab `ao225-checks-lab` is graded by `aoex moni daemon status --all` — the monitoring family reads the host's daemons, the first input of the platform board.
+- Lab `ao225-checks-lab` is graded by `aoex moni daemon status --all true` — the monitoring family reads the host's daemons, the first input of the platform board.
 
 **Observability**
 
@@ -446,7 +446,7 @@ Knowing the estate before protecting or moving it: disc's layers and engines, a 
 |---|---|---|---|---|
 | Layers and engines (`ao226-layers-engines`) | lab | 10 | disc |  |
 | A parallel filesystem walk into the asset store (`ao226-fs-walk`) | lab | 15 | disc |  |
-| Exports — estate manifest, asset graph, CMDB plan (`ao226-exports`) | reading | 10 | disc, icam |  |
+| Exports — estate manifest, asset graph, CMDB plan (`ao226-exports`) | reading | 10 | disc, asim |  |
 | Is the endpoint reachable from here? — the placement precondition (`ao226-reachable`) | reading | 8 | disc, wlen |  |
 
 - Lab `ao226-layers-engines` is graded by `aoex disc engine list` — the discovery engines of this installation are known.
