@@ -250,14 +250,6 @@ commands:
               the command
             type: string
             value: COMMAND
-          json:
-            help: |-
-              `--output json` in its former spelling (still taken)
-            value: JSON
-            hidden: true
-            possible_values:
-            - 'true'
-            - 'false'
   list:
     about: 'List: curricula (the courses or their lessons)'
     compiled: true
