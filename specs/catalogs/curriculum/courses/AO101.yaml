@@ -87,7 +87,7 @@ modules:
     - ao/docs/md/estate-concept.md#2
     - ao/docs/md/estate-concept.md#5
   - id: ao101-editions
-    title: Editions — Community, Professional, Enterprise
+    title: Editions — Community, Standard, Professional, Enterprise
     kind: video
     minutes: 8
     families: [ao, wfen, wlen]
