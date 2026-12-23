@@ -55,9 +55,13 @@ modules:
       - an estate where the stnd family is installed (or any small family)
       tasks:
       - aoex verify --family stnd
+      hints:
+      - "`aoex verify --family stnd` checks an installed family against its manifest"
+      - "a family that is not installed is installed with `aoex install stnd`"
       check:
         command: aoex verify --family stnd
         proves: the family's installation matches what its install card declares
+        fail: "stnd does not verify — reinstall it with `aoex install stnd`"
 - id: ao221-m2
   title: Daemons and configuration
   lessons:
@@ -77,9 +81,13 @@ modules:
       tasks:
       - aoex moni daemon list
       - aoex moni daemon status --family wfen
+      hints:
+      - "`aoex moni daemon list` lists the daemons moni watches"
+      - "`--output json` is what the check reads"
       check:
         command: aoex moni daemon list --output json
         proves: the administrator sees every daemon of the host, discovered, not listed by hand
+        fail: "moni cannot list the daemons — is the moni family installed?"
   - id: ao221-configuration
     title: Configuration — global, family and account
     kind: lab
@@ -98,9 +106,13 @@ modules:
       - an installed estate with the cfgs family
       tasks:
       - aoex cfgs list keys --family prot
+      hints:
+      - "`aoex cfgs list keys --family prot` lists the configuration keys of prot"
+      - "the keys live in the estate's configuration, never in the user's home"
       check:
         command: aoex cfgs list keys --family prot
         proves: the administrator reads prot's settings in force with their sources
+        fail: "cfgs cannot list the keys of prot — are cfgs and prot installed?"
   - id: ao221-providers
     title: Providers and connections
     kind: lab
@@ -119,9 +131,18 @@ modules:
       tasks:
       - aoex prvd list
       - aoex prvd connections list
+      hints:
+      - "`aoex prvd list` lists the providers; `prvd connections list` their connections"
+      - "an empty connection list passes"
       check:
         command: aoex prvd list
         proves: the fleet catalogue of providers is readable on this estate
+        fail: "prvd cannot list the providers — is the prvd family installed?"
+      parts:
+      - command: aoex prvd connections list
+        proves: the provider connections are listed
+        task: 2
+        fail: "task 2 is not done yet: `aoex prvd connections list` fails"
   - id: ao221-quiz
     title: The estate — check yourself
     kind: quiz

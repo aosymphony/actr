@@ -30,9 +30,15 @@ modules:
       tasks:
       - aoex migr catalog list
       - aoex migr catalog show <pair-id>
+      solve:
+      - "aoex migr catalog list"
+      hints:
+      - "`aoex migr catalog list` lists the migration pairs"
+      - "take a pair id from the list for `aoex migr catalog show <pair-id>`"
       check:
         command: aoex migr catalog list
         proves: the migration catalog of this installation is readable
+        fail: "migr cannot list its catalogue — is the migr family installed?"
   - id: ao323-plan-run
     title: A plan and its phases — initial, delta, cutover
     kind: reading
@@ -77,9 +83,13 @@ modules:
       - an installed trfm family
       tasks:
       - aoex trfm list
+      hints:
+      - "`aoex trfm list` lists the transformations"
+      - "an error means trfm is not installed"
       check:
         command: aoex trfm list
         proves: the lift and lower drivers of this build are listed
+        fail: "trfm cannot list its transformations — is the trfm family installed?"
   - id: ao323-data-movement
     title: Data movement by policy — pack/unpack, backup/restore, archive/restore
     kind: reading

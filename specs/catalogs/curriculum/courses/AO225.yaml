@@ -41,9 +41,13 @@ modules:
       tasks:
       - aoex moni check list --file <estate.yaml>
       - aoex moni problem list --file <estate.yaml>
+      hints:
+      - "the estate file names the hosts and the packs moni checks"
+      - "`aoex moni daemon status --all true` shows whether the moni daemons run"
       check:
         command: aoex moni daemon status --all true
         proves: the monitoring family reads the host's daemons, the first input of the platform board
+        fail: "the moni daemons are not all running — start them, then check again"
   - id: ao225-standing
     title: Standing watches and the platform board
     kind: reading

@@ -17,3 +17,11 @@ outline curriculum:
 - kind: curriculum
   path: '${OUTPUT_FILE}'
   title: course outline
+outline trainer:
+- kind: document
+  path: '${OUTPUT_FILE}'
+  title: trainer guide
+outline slides:
+- kind: document
+  path: '${OUTPUT_FILE}'
+  title: slide deck

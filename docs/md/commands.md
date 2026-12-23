@@ -47,9 +47,10 @@ The rule and the table: ao `docs/md/commands.md`, "The command groups".
 
 Every command takes `--output text|json`; `--catalogue DIR`
 (`AO_ACTR_CATALOGUE`) reads another copy of the catalogue. Every
-command reads only, except the graders, which run one read-only aoex
-command, `build video`, which writes the video, and the documents, which
-write the file their `--out` names.
+command reads only, except the graders, which run read-only aoex
+commands, `setup lab` and `test lab`, which run a lab's setup and solution
+in its lab directory (never elsewhere), `build video`, which writes the
+video, and the documents, which write the file their `--out` names.
 
 | command | what it does |
 |---|---|
@@ -57,7 +58,12 @@ write the file their `--out` names.
 | `aoex actr show curriculum <id>` | a course (its outline), a module or a lesson in full: objectives, families, prerequisites, sources, the lab or the quiz |
 | `aoex actr outline curriculum <course> [--out FILE]` | a course as a document (Markdown): its modules and lessons with objectives, families and sources, every lab's setup, tasks and check, every quiz's questions — never an answer; written to `--out`, else printed |
 | `aoex actr show lab <lab>` | a lab: its setup, its tasks and the check that grades it |
-| `aoex actr check lab <lab> [--lab-dir DIR] [--aoex PATH] [--dry-run true]` | GRADE a lab: its check command runs with `LAB` set to the lab directory (default `$AO_DATA/actr/labs/<lab>`), the given aoex first on PATH; pass exits 0, fail 1 |
+| `aoex actr check lab <lab> [--lab-dir DIR] [--aoex PATH] [--dry-run true]` | GRADE a lab: every graded check runs, scored by its points; the first decides pass or fail; on a fail the lab's hints are shown. Its check command runs with `LAB` set to the lab directory (default `$AO_DATA/actr/labs/<lab>`), the given aoex first on PATH; pass exits 0, fail 1 |
+| `aoex actr setup lab <lab> [--lab-dir DIR] [--aoex PATH] [--dry-run true]` | PREPARE a lab: the labs it builds on first (their setup and solution, in the same directory), then its own setup commands; what only a running estate gives is listed as a precondition, never run; `--dry-run true` lists the steps and makes nothing |
+| `aoex actr test lab <lab> \| --all true [--lab-root DIR] [--aoex PATH] [--dry-run true]` | PROVE a lab end to end in a fresh directory (default `$AO_DATA/scratch/actr/labtest/<lab>`): set up, its check must fail, its solution, its check must pass — `pass`; a check that already passes before the solution is `weak`; a lab done by hand is `manual`; only `fail` exits 1 |
+| `aoex actr grade quiz <quiz> [--answers a,c,b,…]` | GRADE a quiz: the answers (letters or numbers from 1, in the order of the questions; read from stdin without `--answers`) against the right ones — the score, pass at the quiz's pass mark (default 70 %), for a wrong answer the right one and its source; pass exits 0, fail 1 |
+| `aoex actr outline trainer <course> [--out FILE]` | THE TRAINER GUIDE (Markdown): the agenda with the time of every lesson, the talking points of every video, every lab's setup, tasks, solution, graded checks with points and hints, and the answer key of every quiz — for the trainer, never for the learner |
+| `aoex actr outline slides <course> [--out FILE]` | THE SLIDE DECK (Markdown for Marp): a slide per lesson with its objectives and the commands it shows — never an answer |
 | `aoex actr video plan <lesson>` | the scene plan of a video lesson's script (`specs/video/<lesson>.md`): each scene's kind, what it shows, its narration, its length |
 | `aoex actr build video <lesson> \| --all-pilot true [--scenes N,…]` | the video: MP4 (a chapter per scene), SRT and poster into `$AO_DATA/actr/video/<lesson>/`, by the suite's pipeline (tools: `$AO_HOME/config/acds/video.toml`) |
 | `aoex actr check [--fleet-root DIR]` | THE GATE: the catalogue against itself and against the fleet (the checkouts with `--fleet-root`, else `$AO_HOME`); errors exit 1 |

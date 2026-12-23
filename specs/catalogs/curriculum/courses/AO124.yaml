@@ -31,9 +31,14 @@ modules:
       tasks:
       - aoex util testdata --target ${LAB}/src --size 200MB --files 5000 --seed 1 --need-free-gb 1
       - aoex util testdata report --target ${LAB}/src
+      hints:
+      - "the tree goes to ${LAB}/src: `aoex util testdata --target ${LAB}/src …`"
+      - "the seed makes the tree reproducible — the same seed gives the same tree"
+      - "the tool needs 1 GB of free space (`--need-free-gb 1`)"
       check:
         command: aoex util testdata report --target ${LAB}/src
         proves: the tree exists and the test-data tool knows its base — the starting point of every later lab
+        fail: "no test tree in ${LAB}/src — generate it with `aoex util testdata --target ${LAB}/src`"
   - id: ao124-backup-full
     title: Back up full — your first chain
     kind: lab
@@ -52,9 +57,14 @@ modules:
       tasks:
       - aoex prot backup --source ${LAB}/src --source-type fs --target ${LAB}/chain --target-type fs --target-copy-policy none --mode full
       - aoex pkmg check chain --source ${LAB}/chain
+      hints:
+      - "the source is ${LAB}/src, the target ${LAB}/chain, both of type fs"
+      - "`--mode full` writes the first package of a new chain"
+      - "`aoex pkmg check chain --source ${LAB}/chain` tells what the directory is"
       check:
         command: aoex pkmg check chain --source ${LAB}/chain
         proves: the backup wrote a chain — exit 0 is the state `chain`
+        fail: "${LAB}/chain is not a chain yet — run the full backup into it"
   - id: ao124-backup-delta
     title: Change the tree, back up the delta, prove it
     kind: lab
@@ -75,9 +85,18 @@ modules:
       - aoex util testdata change --target ${LAB}/src --data-step add
       - aoex util testdata change --target ${LAB}/src --data-step delete
       - aoex prot backup --source ${LAB}/src --source-type fs --target ${LAB}/chain --target-type fs --target-copy-policy none --mode delta
+      hints:
+      - "change the tree first (modify, add, delete), then back up with `--mode delta` onto the same chain"
+      - "the check compares the delta's recorded changes with the tree's own change report — a change after the backup makes them differ"
       check:
         command: aoex util testdata check --target ${LAB}/src --chain ${LAB}/chain
         proves: the delta's recorded crawl diff equals the tree's own change report — nothing missed, nothing extra
+        fail: "the delta does not match the tree's changes — back up again with `--mode delta` after the last change"
+      parts:
+      - command: aoex pkmg check chain --source ${LAB}/chain
+        proves: the chain is still a chain after the delta
+        task: 4
+        fail: "task 4 is not done yet: `aoex pkmg check chain --source ${LAB}/chain` fails"
 - id: ao124-m2
   title: Getting it back
   lessons:
@@ -99,9 +118,13 @@ modules:
       tasks:
       - aoex prot restore --source ${LAB}/chain --target ${LAB}/restore
       - aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
+      hints:
+      - "restore into an empty directory: `--target ${LAB}/restore`"
+      - "verify against the chain and the source tree in one call with `--reference ${LAB}/src`"
       check:
         command: aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
         proves: the restore is the head of the chain and equals the source tree in every path, type, size, mode, mtime, link and byte
+        fail: "the restore differs from the chain or the source — restore again into an empty ${LAB}/restore"
   - id: ao124-selective-restore
     title: Restore only some paths
     kind: reading
@@ -129,9 +152,13 @@ modules:
       - the chain of ao124-backup-delta in ${LAB}/chain
       tasks:
       - aoex pkcm verify --source ${LAB}/chain --restorable true
+      hints:
+      - "`aoex pkcm verify --restorable true` proves every package of the chain can be restored"
+      - "the chain is the one of ao124-backup-delta in ${LAB}/chain"
       check:
         command: aoex pkcm verify --source ${LAB}/chain --restorable true
         proves: everything a restore of the head needs is in the chain
+        fail: "the chain is not restorable — check it with `aoex pkmg check chain --source ${LAB}/chain`"
 - id: ao124-m3
   title: Holding and inspecting
   lessons:
@@ -153,10 +180,14 @@ modules:
       tasks:
       - aoex prot archive hold --source ${LAB}/chain --case-id LAB-1 --reason training
       - aoex prot archive hold --source ${LAB}/chain --list-only true
+      hints:
+      - "a hold needs a case id and a reason: `--case-id LAB-1 --reason training`"
+      - "`--list-only true` lists the holds on the chain; the check looks for LAB-1"
       check:
         command: aoex prot archive hold --source ${LAB}/chain --list-only true
         expect-output: LAB-1
         proves: the hold is recorded with the chain under its case id
+        fail: "no hold LAB-1 on the chain — place it with `aoex prot archive hold`"
   - id: ao124-audit
     title: The chain's audit — history and integrity
     kind: lab
@@ -173,9 +204,13 @@ modules:
       - the chain of ao124-backup-delta in ${LAB}/chain
       tasks:
       - aoex prot audit verify --source ${LAB}/chain
+      hints:
+      - "`aoex prot audit verify` proves the chain's audit trail is unbroken"
+      - "the chain is the one of ao124-backup-delta in ${LAB}/chain"
       check:
         command: aoex prot audit verify --source ${LAB}/chain
         proves: the chain's integrity holds — audit verify exits non-zero on a failure
+        fail: "the audit trail of the chain does not verify — was the chain changed outside prot?"
   - id: ao124-restore-vm-k8s
     title: Restoring a VM or a Kubernetes namespace
     kind: lab

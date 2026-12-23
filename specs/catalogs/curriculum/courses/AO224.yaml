@@ -42,9 +42,13 @@ modules:
       tasks:
       - aoex prot set policy --name lab-home --command backup --source ${LAB}/src --target ${LAB}/chain
       - aoex prot get policy --name lab-home
+      hints:
+      - "a policy has a name, the command it is for and that command's parameters"
+      - "`aoex prot get policy --name lab-home` reads it back"
       check:
         command: aoex prot get policy --name lab-home
         proves: the policy is stored under its name with a version and can be used as `--policy lab-home`
+        fail: "no policy lab-home — store it with `aoex prot set policy --name lab-home …`"
 - id: ao224-m2
   title: Retention and archive
   lessons:
@@ -75,9 +79,13 @@ modules:
       - the held chain of ao124-legal-hold in ${LAB}/chain
       tasks:
       - aoex prot housekeeping plan --source ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json
+      hints:
+      - "the plan is written to ${LAB}/plan.json and changes nothing"
+      - "the held chain of ao124-legal-hold must stay in the plan's kept list"
       check:
         command: aoex prot housekeeping plan --source ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json
         proves: a plan is built read-only; the held packages stay in it as kept
+        fail: "no housekeeping plan was written — run `aoex prot housekeeping plan` with `--output-path ${LAB}/plan.json`"
   - id: ao224-archive
     title: Long-term archive — seal, tape, audit
     kind: reading
@@ -109,9 +117,13 @@ modules:
       tasks:
       - aoex prot governance check --max-age-hours 26
       - aoex prot governance violations
+      hints:
+      - "`aoex prot governance check --max-age-hours 26` checks every protected chain's age"
+      - "`governance violations` lists what is overdue"
       check:
         command: aoex prot governance check --max-age-hours 26
         proves: the protected estate meets the recovery-point age the administrator requires
+        fail: "a protected chain is older than 26 hours — back it up, then check again"
   - id: ao224-scan
     title: The change scan of a package — ransomware signals
     kind: reading
@@ -139,10 +151,14 @@ modules:
       tasks:
       - Start demo-ba-sy-ba-re-vf-1 from the prot GUI's example group
       - aoex wfen history list --limit 5
+      hints:
+      - "start the demo from the prot GUI's example group and wait for its runs"
+      - "`aoex wfen history list --limit 20` shows the demo's runs"
       check:
         command: aoex wfen history list --limit 20
         expect-output: demo-ba-sy-ba-re-vf-1
         proves: the acceptance demo ran through the engine and is in its history (its report holds the verdicts)
+        fail: "the run history cannot be read — is the workflow daemon running?"
   - id: ao224-quiz
     title: Protection administration — check yourself
     kind: quiz

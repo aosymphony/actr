@@ -1,0 +1,49 @@
+# AO workflow — scenario: quiz-and-trainer
+#
+# A QUIZ IS SCORED, A COURSE HAS ITS TRAINER MATERIAL: `aoex actr grade quiz`
+# scores a learner's answers (pass at the quiz's pass mark, exit 1 below it,
+# the right answer and its source shown for a wrong one); `outline trainer`
+# writes the trainer guide with the lab solutions and the answer key;
+# `outline slides` the deck, never with an answer. Nothing outside the work
+# directory is touched.
+name: quiz-and-trainer
+description: |-
+  Scenario: grade quiz scores right and wrong answers; outline trainer and
+  outline slides write the trainer's material. Subject and assertions are
+  all steps.
+runner: shell
+variables:
+  WORK: ''        # the documents. Required.
+sandbox:
+  dirs: ['$WORK']
+tier: single
+audience: quick
+tasks:
+- name: the-answer-key
+  command: >-
+    mkdir -p "${WORK}"
+    && aoex actr outline trainer AO124 --out "${WORK}"/trainer.md
+    && grep -q 'Answer key' "${WORK}"/trainer.md && grep -q '^Solution:' "${WORK}"/trainer.md
+    && python3 -c 'import re,sys; t=open(sys.argv[1]).read(); s=t[t.index("Answer key"):]; print(",".join(re.findall(r"— \*\*([a-z])\)", s)))' "${WORK}"/trainer.md > "${WORK}"/key
+    && test -s "${WORK}"/key
+- name: right-answers-pass
+  command: >-
+    aoex actr grade quiz ao124-quiz --answers "$(cat "${WORK}"/key)" > "${WORK}"/right.txt
+    && grep -q '^PASS' "${WORK}"/right.txt
+- name: wrong-answers-fail-with-the-source
+  command: >-
+    python3 -c 'import sys; print(",".join("b" if k == "a" else "a" for k in open(sys.argv[1]).read().strip().split(",")))' "${WORK}"/key > "${WORK}"/wrongkey
+    && ! aoex actr grade quiz ao124-quiz --answers "$(cat "${WORK}"/wrongkey)" --output json > "${WORK}"/wrong.json
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert not v["passed"] and v["right"] == 0 and all(q.get("source") for q in v["questions"]), v' "${WORK}"/wrong.json
+- name: the-slides-hold-no-answer
+  command: >-
+    aoex actr outline slides AO124 --out "${WORK}"/slides.md
+    && head -2 "${WORK}"/slides.md | grep -q 'marp: true'
+    && ! grep -q 'Answer key' "${WORK}"/slides.md
+edges:
+- from: the-answer-key
+  to: right-answers-pass
+- from: right-answers-pass
+  to: wrong-answers-fail-with-the-source
+- from: wrong-answers-fail-with-the-source
+  to: the-slides-hold-no-answer

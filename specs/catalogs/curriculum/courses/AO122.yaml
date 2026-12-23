@@ -73,9 +73,18 @@ modules:
       tasks:
       - aoex ao get policy
       - aoex stnd get policy
+      hints:
+      - "`aoex <family> get policy` reads the policies a family stores; an empty list is a pass, an error is not"
+      - "a missing policy store means the family is not installed on this estate"
       check:
         command: aoex ao get policy
         proves: the operator can read the estate's stored parameter policies
+        fail: "the policies of ao cannot be read — is the estate installed (`aoex verify --family ao`)?"
+      parts:
+      - command: aoex stnd get policy
+        proves: the policies of stnd are read
+        task: 2
+        fail: "task 2 is not done yet: `aoex stnd get policy` fails"
 - id: ao122-m3
   title: Reading results
   lessons:
@@ -108,9 +117,13 @@ modules:
       tasks:
       - aoex ntfr channels
       - aoex ntfr test
+      hints:
+      - "`aoex ntfr channels` lists the configured notification channels — configure one first"
+      - "`aoex ntfr test` sends a test message through every channel"
       check:
         command: aoex ntfr channels
         proves: the notifier (family ntfr) reads its channel configuration
+        fail: "ntfr cannot list its channels — is the ntfr family installed and a channel configured?"
   - id: ao122-quiz
     title: The command line — check yourself
     kind: quiz

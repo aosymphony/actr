@@ -122,9 +122,18 @@ modules:
       - aoex plugin list
       - aoex plugin path pkmg
       - aoex pkmg pack --help
+      hints:
+      - "`aoex plugin list` names every installed family; pkmg must be among them"
+      - "`aoex plugin path pkmg` prints the path of the pkmg binary — a failure means pkmg is not installed: `aoex install pkmg`"
       check:
         command: aoex plugin path pkmg
         proves: the executor finds the pkmg family's binary — the CLI path into the estate works
+        fail: "pkmg is not found by aoex — is it installed and is aoex on PATH?"
+      parts:
+      - command: aoex plugin list
+        proves: the installed families are listed
+        task: 1
+        fail: "task 1 is not done yet: `aoex plugin list` fails"
   - id: ao101-gui-first-look
     title: The GUI — one shell for every family
     kind: video
