@@ -50,7 +50,7 @@ modules:
     title: Hold, release, skip, rerun, resume
     kind: video
     minutes: 12
-    families: [wfen, fgui]
+    families: [wfen, guip]
     prerequisites: [ao123-history]
     objectives:
     - Hold a run (a queued request stays in its queue) and release it

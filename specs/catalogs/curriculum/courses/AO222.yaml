@@ -61,7 +61,7 @@ modules:
     title: Login options and external identity
     kind: reading
     minutes: 10
-    families: [usrm, fgui]
+    families: [usrm, guip]
     objectives:
     - List the login options of an area or family
     - Explain external identity providers next to the local form

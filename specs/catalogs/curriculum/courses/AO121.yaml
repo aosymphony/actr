@@ -18,24 +18,24 @@ modules:
     title: Logging in — the layered login and the account icon
     kind: video
     minutes: 8
-    families: [fgui, usrm]
+    families: [guip, usrm]
     objectives:
     - Explain the layered login — the ao family's icon logs in for every family GUI on the host, a family's icon for that family, an area's icon for that area; most specific wins
     - Read the account icon — red without a login, the account's initial after
     - Explain that the AI window's account is the remote provider account, not the AO account
     sources:
-    - fgui/README.md
-    - fgui/docs/md/processing.md#7
+    - guip/README.md
+    - guip/docs/md/processing.md#7
   - id: ao121-reaching
     title: Where the GUIs listen — ports and the estate
     kind: reading
     minutes: 6
-    families: [fgui, ao]
+    families: [guip, ao]
     objectives:
     - Find a family's GUI from the canonical port map
     - Explain that a family GUI is branded per family and shows that family's cards
     sources:
-    - fgui/README.md#ports--one-canonical-map
+    - guip/README.md#ports--one-canonical-map
     - ao/docs/md/reaching-the-gui.md
 - id: ao121-m2
   title: Commands and runs
@@ -44,36 +44,36 @@ modules:
     title: The command window — parameters, policies, subcommands
     kind: video
     minutes: 12
-    families: [fgui]
+    families: [guip]
     prerequisites: [ao121-login]
     objectives:
     - Start a command from its card's form — parameters grouped source, target, connection, workflow, workload, policy
     - Explain a command with subcommands as one row with its described subcommand rows (drill-down)
     - Use a stored policy in the form instead of typing every parameter
     sources:
-    - fgui/README.md#the-policy-in-the-command-window-policy-stage-2
-    - fgui/README.md#subcommands-in-the-commands-window
-    - fgui/docs/md/processing.md#2
+    - guip/README.md#the-policy-in-the-command-window-policy-stage-2
+    - guip/README.md#subcommands-in-the-commands-window
+    - guip/docs/md/processing.md#2
   - id: ao121-runs-table
     title: The runs table — history, child runs, output, acts
     kind: video
     minutes: 12
-    families: [fgui, wfen]
+    families: [guip, wfen]
     prerequisites: [ao121-command-form]
     objectives:
     - Read a run's row — elapsed, cpu, max RSS, status — and its live output
     - Find a run's child runs under its row (a sub-workflow is a child run with its own id, journal and record)
     - Use the run's acts — rerun from a step, skip, force OK, hold and release
     sources:
-    - fgui/README.md
-    - fgui/docs/md/processing.md#3
+    - guip/README.md
+    - guip/docs/md/processing.md#3
     - wfen/docs/md/processing.md#2
-    - fgui/docs/md/gap-analysis.md
+    - guip/docs/md/gap-analysis.md
   - id: ao121-run-a-demo
     title: Run the protection demo from the GUI
     kind: lab
     minutes: 30
-    families: [fgui, prot, wfen]
+    families: [guip, prot, wfen]
     prerequisites: [ao121-runs-table, ao102-demo-walkthrough]
     objectives:
     - Start demo-ba-re-vf-1 from the prot GUI's example group and follow its child runs
@@ -98,63 +98,63 @@ modules:
     title: Chains, packages and parquet in the GUI
     kind: video
     minutes: 10
-    families: [fgui, pkmg]
+    families: [guip, pkmg]
     prerequisites: [ao102-chains-and-packages]
     objectives:
     - Explain that chains are discovered, not declared — the daemon scans its chain roots
     - Open a chain, its packages and what a package holds
     - Read a parquet file's footer and rows in the Parquet window
     sources:
-    - fgui/docs/md/processing.md#5
-    - fgui/README.md
+    - guip/docs/md/processing.md#5
+    - guip/README.md
   - id: ao121-configuration
     title: The Configuration window
     kind: video
     minutes: 10
-    families: [fgui, cfgs]
+    families: [guip, cfgs]
     objectives:
     - Find a setting in the twelve groups and read its value, source and scope
     - Explain global, product and own values, a FORCED global value, and resetting to the inherited one
     sources:
-    - fgui/README.md
+    - guip/README.md
     - ao/docs/md/configuration.md#2
   - id: ao121-documents-ai
     title: Documents and the AI window
     kind: reading
     minutes: 8
-    families: [fgui]
+    families: [guip]
     objectives:
     - Open a family's documents in the Documents window
     - Explain that the AI assistant proposes command lines and never runs them
     sources:
-    - fgui/docs/md/processing.md#6
-    - fgui/docs/md/processing.md#8
+    - guip/docs/md/processing.md#6
+    - guip/docs/md/processing.md#8
   - id: ao121-providers-view
     title: The Providers view of every family
     kind: video
     minutes: 8
-    families: [fgui, prvd]
+    families: [guip, prvd]
     status: planned
     planned: >-
       The estate view providers × families and a Providers entry in every
       family GUI are queued, not built; today the Providers view is in the
       sdlc group, over a checkout, for developers and admins
-      (fgui/README.md, sdlc group).
+      (guip/README.md, sdlc group).
     objectives:
     - Find which providers serve a family and their state
     sources:
-    - fgui/README.md
+    - guip/README.md
     - prvd/README.md
   - id: ao121-quiz
     title: Operating from the GUI — check yourself
     kind: quiz
     minutes: 8
-    families: [fgui, wfen]
+    families: [guip, wfen]
     prerequisites: [ao121-runs-table, ao121-configuration]
     objectives:
     - Confirm how the GUI starts, shows and acts on runs
     sources:
-    - fgui/README.md
+    - guip/README.md
     quiz:
       questions:
       - q: What happens when you submit a command in the GUI?
@@ -164,7 +164,7 @@ modules:
         - It is sent to a support engineer
         answer: 1
         explain: A run is a request in the family's queue that a workflow daemon takes.
-        source: fgui/README.md
+        source: guip/README.md
       - q: Where do you find the steps of the demo that ran as sub-workflows?
         choices:
         - As child runs under the demo's row in the runs table

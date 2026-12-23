@@ -17,7 +17,7 @@ modules:
     title: 'The AO principle: activities and parameters'
     kind: video
     minutes: 8
-    families: [ao, prot, pkmg, migr, wfen, fgui]
+    families: [ao, prot, pkmg, migr, wfen, guip]
     objectives:
     - State the principle — every family offers a set of activities that answer "what can I do with it?", and an activity is made concrete by its parameters, nothing else
     - Tell the three kinds of activity apart — atomic (a compiled command), compound (a workflow of commands), complex (a preset — the activity with some parameters given) — and that a card's steps are not activities
@@ -129,15 +129,15 @@ modules:
     title: The GUI — one shell for every family
     kind: video
     minutes: 10
-    families: [fgui]
+    families: [guip]
     prerequisites: [ao101-families]
     objectives:
     - Explain that one daemon and one frontend give every family its GUI, branded per family
     - Name the main surfaces — Commands, Runs, Configuration — and what the sdlc group adds
     - Explain that a command started in the GUI is queued for the workflow engine, never run by the GUI itself
     sources:
-    - fgui/README.md
-    - fgui/docs/md/master.md
+    - guip/README.md
+    - guip/docs/md/master.md
   - id: ao101-quiz
     title: AO Introduction — check yourself
     kind: quiz
