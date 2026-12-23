@@ -1,4 +1,4 @@
-# ao-actr — AO Academy, the AO courses
+# actr — AO Academy, the AO courses
 
 **The AO courses, as data: what to learn, at which level, from which documents, and how a lab is graded.** actr — AO Academy's courses, a member of the learning suite [acds](../acds/README.md) — is where partners who sell AO learn to install, run and support it; it holds the courses from introduction to advanced with Red Hat-style codes (AO101 … AO324): modules and lessons (video, lab, quiz, reading), each lesson with its objectives, the families it covers and the documents it is built from; every lab is graded by an `aoex` command that exists; the video scripts of its video lessons.
 
@@ -7,7 +7,7 @@
 AO Academy is the offer to partners who want to sell AO: they learn to sell,
 install and support AO here and in [acpc](../acpc/README.md), where they are
 certified. A customer academy that trains a customer's own operators is
-planned as a family of its own (lern), which takes these courses over for
+not built: a family of its own (lern) would take these courses over for
 customers; until then a certified partner trains them with these courses.
 
 The material is about the families and is built from their documents; the
@@ -36,16 +36,16 @@ audiences — is the suite's, compiled in with it.
 | `aoex actr video plan <lesson>` | the scene plan of a video lesson's script (`specs/video/<lesson>.md`): each scene's kind, what it shows, its narration, its length |
 | `aoex actr build video <lesson> \| --all-pilot true [--scenes N,…]` | the video: MP4 (a chapter per scene), SRT and poster into `$AO_DATA/actr/video/<lesson>/`, by the suite's pipeline (tools: `$AO_HOME/config/acds/video.toml`) |
 | `aoex actr check [--fleet-root DIR]` | THE GATE: the catalogue against itself and against the fleet (the checkouts with `--fleet-root`, else `$AO_HOME`); errors exit 1 |
-| `aoex actr set \| get policy` | the fleet's parameter policies (ao-clap) |
+| `aoex actr set \| get policy` | the fleet's parameter policies (clap) |
 
-Every verb takes `--output text|json`; `--catalogue DIR`
+Every command takes `--output text|json`; `--catalogue DIR`
 (`AO_ACTR_CATALOGUE`) reads another copy of the catalogue than the one
 compiled in. Details: [docs/md/commands.md](docs/md/commands.md).
 
 ## Dependencies / Dependents
 
-- **rust-dependencies**: ao-acds (`acds-lib`, `acds-embed`: the format, the
-  check, the renderings, the embedding), ao-clap (`command-spec`: the shared
+- **rust-dependencies**: acds (`acds-lib`, `acds-embed`: the format, the
+  check, the renderings, the embedding), clap (`command-spec`: the shared
   parser, the parameter policy).
 - **rust-dependents**: none.
 
