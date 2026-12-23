@@ -7,7 +7,7 @@ prerequisites: [AO123, AO222]
 summary: >-
   Designing work for wfen: writing and validating a card, composing
   sub-workflows, the step rules and data between steps, the graph editor,
-  Petri nets and event rulebooks in the enterprise mode, the scheduler's own
+  Petri nets and event rulebooks (closed source), the scheduler's own
   objects (calendars, timeframes, triggers, resources, SLAs), foreign
   automation products as runners (SAP among them), and the REST API.
 modules:
@@ -62,7 +62,7 @@ modules:
     - fgui/README.md
     - wfgr/README.md
 - id: ao321-m2
-  title: The enterprise engine
+  title: The closed source engine
   lessons:
   - id: ao321-petri
     title: Petri nets — places, tokens, inhibitor and read arcs
@@ -144,7 +144,7 @@ modules:
       - q: Which mode of wfen runs Petri nets, event sources and rulebooks?
         choices: [tiny, enterprise, both]
         answer: 1
-        explain: The tiny mode takes DAG workflows within its caps; Petri nets are enterprise.
+        explain: The tiny mode takes DAG workflows within its caps; Petri nets are closed source (mode enterprise).
         source: ao/docs/md/editions.md#1
       - q: How does wfen run a step on an SAP system?
         choices: [it does not, "`runner: sap` runs `aoex sapi step` through sapi", through a shell script]

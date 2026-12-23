@@ -58,7 +58,7 @@ What AO is: an asset-lifecycle platform driven from one CLI (`aoex`) or one GUI,
 | lesson | kind | min | families | |
 |---|---|---|---|---|
 | The estate — assets, state and status (`ao101-estate`) | reading | 15 | ao |  |
-| Editions — Community, Professional, Enterprise (`ao101-editions`) | video | 8 | ao, wfen, wlen |  |
+| Open source and the closed source editions — Standard, Advanced, Enterprise (`ao101-editions`) | video | 8 | ao, wfen, wlen |  |
 
 **The two ways in**
 
@@ -467,7 +467,7 @@ Knowing the estate before protecting or moving it: disc's layers and engines, a 
 
 **Workflow engineering — cards, sub-workflows, Petri nets, scheduler objects** — Advanced · Workflow and workload automation · for Customers, Partners, AO staff · 2 h 03 min · take first: AO123, AO222
 
-Designing work for wfen: writing and validating a card, composing sub-workflows, the step rules and data between steps, the graph editor, Petri nets and event rulebooks in the enterprise mode, the scheduler's own objects (calendars, timeframes, triggers, resources, SLAs), foreign automation products as runners (SAP among them), and the REST API.
+Designing work for wfen: writing and validating a card, composing sub-workflows, the step rules and data between steps, the graph editor, Petri nets and event rulebooks (closed source), the scheduler's own objects (calendars, timeframes, triggers, resources, SLAs), foreign automation products as runners (SAP among them), and the REST API.
 
 **Cards**
 
@@ -479,7 +479,7 @@ Designing work for wfen: writing and validating a card, composing sub-workflows,
 
 - Lab `ao321-write-a-card` is graded by `aoex wfen check --file ${LAB}/hello.yaml` — the card is structurally valid for the card engine — it would run as written.
 
-**The enterprise engine**
+**The closed source engine**
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
@@ -496,7 +496,7 @@ Designing work for wfen: writing and validating a card, composing sub-workflows,
 
 **The workload engine in depth — clusters, placement, distributed work** — Advanced · Workflow and workload automation · for Customers, Partners, AO staff · 1 h 21 min · take first: AO123, AO223
 
-wlen beyond one node: the cluster scheduler of the enterprise mode (partitions, priorities, queues, usage), the planes that coordinate many nodes (raft, nats, redb), fault tolerance by topology, placing a distributed pack or restore, handing work to Slurm or HTCondor, the Kubernetes operator, and workload federation.
+wlen beyond one node: the closed source cluster scheduler (partitions, priorities, queues, usage), the planes that coordinate many nodes (raft, nats, redb), fault tolerance by topology, placing a distributed pack or restore, handing work to Slurm or HTCondor, the Kubernetes operator, and workload federation.
 
 **The cluster scheduler**
 

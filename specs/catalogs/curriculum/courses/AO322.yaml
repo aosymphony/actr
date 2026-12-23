@@ -5,7 +5,7 @@ track: automation
 audience: [customer, partner, staff]
 prerequisites: [AO123, AO223]
 summary: >-
-  wlen beyond one node: the cluster scheduler of the enterprise mode
+  wlen beyond one node: the closed source cluster scheduler
   (partitions, priorities, queues, usage), the planes that coordinate many
   nodes (raft, nats, redb), fault tolerance by topology, placing a
   distributed pack or restore, handing work to Slurm or HTCondor, the
@@ -27,7 +27,7 @@ modules:
     - wlen/docs/md/commands.md#cluster-nodes
     lab:
       setup:
-      - an estate with wlen in enterprise mode
+      - an estate with wlen in the mode enterprise (closed source)
       tasks:
       - aoex wlen cluster config
       - aoex wlen cluster partitions
@@ -112,11 +112,11 @@ modules:
         answer: 0
         explain: The tiny mode is one node, at most 64 work units at once.
         source: wlen/README.md
-      - q: What does AO charge for in the enterprise workload story?
+      - q: What does AO charge for in the closed source workload story?
         choices:
         - the right to schedule work at all
         - integration with the workload manager a site already runs (Slurm, Kubernetes, HTCondor)
         - each job
         answer: 1
-        explain: The tiny engines are community; the commercial line is integration with the site's scheduler.
+        explain: The tiny engines are open source; the commercial line is integration with the site's scheduler.
         source: ao/docs/md/editions.md#1
