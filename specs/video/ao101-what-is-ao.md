@@ -54,15 +54,15 @@ blocks:
 
 ## 4. term: The families on this host
 
-**Shows:** A terminal: `aoex prvd list` and `aoex stnd list --jurisdiction eu --tag backup`, two families answering in the same shape.
+**Shows:** A terminal: `aoex prvd list` and `aoex stnd list --jurisdiction eu`, two families answering in the same shape.
 
-**Narration:** Here is the shape on a real host. Every family answers in the same form: a family name, an activity, its parameters. The providers family lists the outside systems it knows; the standards family lists the backup requirements of the European rules. Different families, the same way of asking.
+**Narration:** Here is the shape on a real host. Every family answers in the same form: a family name, an activity, its parameters. The providers family lists the outside systems it knows; the standards family lists the requirements of the European rules. Different families, the same way of asking.
 
 ```visual
 commands:
 - run: aoex prvd list
   at: 2
-- run: aoex stnd list --jurisdiction eu --tag backup
+- run: aoex stnd list --jurisdiction eu
   at: 3
 note: "two families, one shape: aoex <family> <activity> --parameters"
 ```

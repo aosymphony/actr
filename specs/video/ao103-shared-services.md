@@ -69,15 +69,15 @@ blocks:
 
 ## 5. term: Reading them
 
-**Shows:** A terminal: `aoex usrm role list` and `aoex stnd list --jurisdiction eu --tag backup`.
+**Shows:** A terminal: `aoex usrm role list` and `aoex stnd list --jurisdiction eu`.
 
-**Narration:** Two reads on the command line: the roles of the user family, and the backup requirements in the standards catalogue.
+**Narration:** Two reads on the command line: the roles of the user family, and the European requirements in the standards catalogue.
 
 ```visual
 commands:
 - run: aoex usrm role list
   at: 2
-- run: aoex stnd list --jurisdiction eu --tag backup
+- run: aoex stnd list --jurisdiction eu
   at: 3
 note: "roles · standards"
 ```
