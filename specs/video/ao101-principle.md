@@ -39,7 +39,7 @@ blocks:
   lines:
   - {text: "aoex prot backup  --source /data/home --source-type fs --target /backup/home/chain --target-type fs --target-copy-policy none", at: 3}
   - {text: "aoex prot restore --source /backup/home/chain --target /restore/home", at: 3}
-  - {text: "aoex pkmg pack    --source /data/home --source-type fs --target /backup/home/chain --target-type fs --target-copy-policy none --mode delta", at: 4}
+  - {text: "aoex pkgm pack    --source /data/home --source-type fs --target /backup/home/chain --target-type fs --target-copy-policy none --mode delta", at: 4}
   - {text: "aoex migr run     --kind db --source oracle://… --target postgresql://…", at: 5}
   - {text: "aoex disc discover --kind fs --source /data", at: 5}
   - {text: "aoex install --family prot", at: 6}
@@ -50,15 +50,15 @@ blocks:
 
 **Shows:** A table of the three kinds — atomic, compound, complex — with what each is and an example; below, "a card's steps are not activities".
 
-**Narration:** An activity is one of three kinds. An atomic activity is the family's own compiled command, for example pkmg verify. A compound activity is a workflow card whose steps are commands, such as prot backup, whose step is pkmg pack. A complex activity is a preset: the same activity with some parameters already given, such as restore oracle rman. The steps a card calls internally are not activities. They are never listed and never asked for.
+**Narration:** An activity is one of three kinds. An atomic activity is the family's own compiled command, for example pkgm verify. A compound activity is a workflow card whose steps are commands, such as prot backup, whose step is pkgm pack. A complex activity is a preset: the same activity with some parameters already given, such as restore oracle rman. The steps a card calls internally are not activities. They are never listed and never asked for.
 
 ```visual
 blocks:
 - type: table
   head: [kind, what it is, example]
   rows:
-  - {cells: [atomic, "the family's own compiled command", "aoex pkmg verify"], at: 2}
-  - {cells: [compound, "a workflow card whose steps are commands", "aoex prot backup → aoex pkmg pack"], at: 3}
+  - {cells: [atomic, "the family's own compiled command", "aoex pkgm verify"], at: 2}
+  - {cells: [compound, "a workflow card whose steps are commands", "aoex prot backup → aoex pkgm pack"], at: 3}
   - {cells: [complex, "a preset: the activity with some parameters given", "restore-oracle-rman = restore, target an Oracle database"], at: 4}
 - {type: note, text: "a step a card calls internally is not an activity — never listed, never asked for", at: 5}
 ```
@@ -81,7 +81,7 @@ blocks:
 
 ## 5. term: The same parameters, one level down
 
-**Shows:** A terminal: `aoex prot backup --help` and `aoex pkmg pack --help`, each narrowed to the lines of `--source`, `--target` and `--mode`.
+**Shows:** A terminal: `aoex prot backup --help` and `aoex pkgm pack --help`, each narrowed to the lines of `--source`, `--target` and `--mode`.
 
 **Narration:** Here is the compound activity backup, and the atomic activity pack underneath it. Both take a source, a target and a mode. Backup's one step is pack, handed every parameter of pack. A user who knows the activity on the command line knows it as a step.
 
@@ -90,7 +90,7 @@ commands:
 - run: aoex prot backup --help
   keep: '^\s+--(source|target|mode) '
   at: 1
-- run: aoex pkmg pack --help
+- run: aoex pkgm pack --help
   keep: '^\s+--(source|target|mode) '
   after: 1
   at: 1

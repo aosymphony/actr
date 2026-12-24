@@ -65,7 +65,7 @@ modules:
     - List the stored policies of the estate
     - Explain that a flag given on the call wins over the policy's value
     sources:
-    - pkmg/docs/md/policies.md
+    - pkgm/docs/md/policies.md
     - stnd/specs/msgs/messages.yaml
     lab:
       setup:
@@ -90,7 +90,7 @@ modules:
     sources:
     - msgh/README.md
     - stnd/specs/msgs/messages.yaml
-    - pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
+    - pkgm/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
   - id: ao122-notify
     title: Notifications — channels, routes and a test message
     kind: lab

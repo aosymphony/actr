@@ -48,13 +48,13 @@ modules:
     title: Standing watches and the platform board
     kind: reading
     minutes: 10
-    families: [moni, fgui]
+    families: [moni, guip]
     objectives:
     - Explain standing watches (start, stop, status, auto) and the platform watch that opens daemon-down problems
     - Read the monitoring window of the GUI
     sources:
     - moni/README.md#the-ao-daemons
-    - fgui/docs/md/processing.md#8a
+    - guip/docs/md/processing.md#8a
 - id: ao225-m2
   title: Observability
   lessons:
