@@ -29,7 +29,7 @@ modules:
     title: A bare node — the platform, then the GUI, then the products
     kind: video
     minutes: 12
-    families: [ao, fgui]
+    families: [ao, guip]
     prerequisites: [ao221-layout]
     objectives:
     - Bootstrap a bare node with the one-line install of family ao

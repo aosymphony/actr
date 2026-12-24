@@ -17,7 +17,7 @@ modules:
     title: 'The AO principle: activities and parameters'
     kind: video
     minutes: 8
-    families: [ao, prot, pkmg, migr, wfen, fgui]
+    families: [ao, prot, pkgm, migr, wfen, guip]
     objectives:
     - State the principle — every family offers a set of activities that answer "what can I do with it?", and an activity is made concrete by its parameters, nothing else
     - Tell the three kinds of activity apart — atomic (a compiled command), compound (a workflow of commands), complex (a preset — the activity with some parameters given) — and that a card's steps are not activities
@@ -65,7 +65,7 @@ modules:
     objectives:
     - Tell a product (adopted for its own sake), a suite (an umbrella of member products, no records of its own) and a substrate (built into others) apart
     - Name the six substrate kinds — library, service, operation, model, platform, tool — with one example each
-    - Read a family's classification line, for example "substrate · operation of pkmg"
+    - Read a family's classification line, for example "substrate · operation of pkgm"
     sources:
     - ao/docs/md/substrates-and-products.md
     - ao/REPOS.toml
@@ -112,7 +112,7 @@ modules:
     objectives:
     - List the installed families with `aoex plugin list`
     - Find which binary a verb resolves to with `aoex plugin path`
-    - Read a family's help as a subcommand (`aoex pkmg help`, `aoex pkmg pack --help`)
+    - Read a family's help as a subcommand (`aoex pkgm help`, `aoex pkgm pack --help`)
     sources:
     - aoex/README.md#surfaces
     lab:
@@ -120,24 +120,24 @@ modules:
       - an installed AO estate and a shell with `aoex` on PATH
       tasks:
       - aoex plugin list
-      - aoex plugin path pkmg
-      - aoex pkmg pack --help
+      - aoex plugin path pkgm
+      - aoex pkgm pack --help
       check:
-        command: aoex plugin path pkmg
-        proves: the executor finds the pkmg family's binary — the CLI path into the estate works
+        command: aoex plugin path pkgm
+        proves: the executor finds the pkgm family's binary — the CLI path into the estate works
   - id: ao101-gui-first-look
     title: The GUI — one shell for every family
     kind: video
     minutes: 10
-    families: [fgui]
+    families: [guip]
     prerequisites: [ao101-families]
     objectives:
     - Explain that one daemon and one frontend give every family its GUI, branded per family
     - Name the main surfaces — Commands, Runs, Configuration — and what the sdlc group adds
     - Explain that a command started in the GUI is queued for the workflow engine, never run by the GUI itself
     sources:
-    - fgui/README.md
-    - fgui/docs/md/master.md
+    - guip/README.md
+    - guip/docs/md/master.md
   - id: ao101-quiz
     title: AO Introduction — check yourself
     kind: quiz
@@ -166,15 +166,15 @@ modules:
         answer: 1
         explain: A suite composes its members (eamp, ictm) and owns no register.
         source: ao/REPOS.toml
-      - q: Which substrate kind is pkmg (pack / unpack)?
+      - q: Which substrate kind is pkgm (pack / unpack)?
         choices: [library, operation, model, tool]
         answer: 1
-        explain: pkmg, pkcm, ctnr, crwl, frze, extr, trfm, emit and snap are operations of the data plane.
+        explain: pkgm, pkcm, ctnr, crwl, frze, extr, trfm, emit and snap are operations of the data plane.
         source: ao/docs/md/substrates-and-products.md
-      - q: What does `aoex pkmg pack` do before anything is packed?
+      - q: What does `aoex pkgm pack` do before anything is packed?
         choices:
         - Nothing — aoex is the packer
-        - aoex resolves `pkmg` to the `aoex-pkmg` binary and passes the arguments through
+        - aoex resolves `pkgm` to the `aoex-pkgm` binary and passes the arguments through
         - aoex asks the GUI to run it
         answer: 1
         explain: aoex is a kubectl-style dispatcher with no product dependencies.

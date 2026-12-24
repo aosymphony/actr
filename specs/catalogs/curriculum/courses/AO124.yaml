@@ -38,28 +38,28 @@ modules:
     title: Back up full — your first chain
     kind: lab
     minutes: 15
-    families: [prot, pkmg]
+    families: [prot, pkgm]
     prerequisites: [ao124-testdata]
     objectives:
     - Back up a directory into a new chain with `aoex prot backup --mode full`
-    - Check the result is a chain with `aoex pkmg check chain`
+    - Check the result is a chain with `aoex pkgm check chain`
     sources:
     - prot/docs/md/commands.md#backup
-    - pkmg/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
+    - pkgm/docs/md/commands.md#the-chain-a-pack-writes-and-an-unpack-reads--check-chain--init-chain
     lab:
       setup:
       - the tree of ao124-testdata in ${LAB}/src
       tasks:
       - aoex prot backup --source ${LAB}/src --source-type fs --target ${LAB}/chain --target-type fs --target-copy-policy none --mode full
-      - aoex pkmg check chain --source ${LAB}/chain
+      - aoex pkgm check chain --source ${LAB}/chain
       check:
-        command: aoex pkmg check chain --source ${LAB}/chain
+        command: aoex pkgm check chain --source ${LAB}/chain
         proves: the backup wrote a chain — exit 0 is the state `chain`
   - id: ao124-backup-delta
     title: Change the tree, back up the delta, prove it
     kind: lab
     minutes: 20
-    families: [prot, pkmg, util]
+    families: [prot, pkgm, util]
     prerequisites: [ao124-backup-full]
     objectives:
     - Apply recorded change steps — modify, add, delete, rename, attrs
@@ -85,7 +85,7 @@ modules:
     title: Restore the head and verify it twice
     kind: lab
     minutes: 20
-    families: [prot, pkmg]
+    families: [prot, pkgm]
     prerequisites: [ao124-backup-delta]
     objectives:
     - Restore the chain's head into an empty directory
@@ -98,21 +98,21 @@ modules:
       - the chain of ao124-backup-delta in ${LAB}/chain
       tasks:
       - aoex prot restore --source ${LAB}/chain --target ${LAB}/restore
-      - aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
+      - aoex pkgm verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
       check:
-        command: aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
+        command: aoex pkgm verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
         proves: the restore is the head of the chain and equals the source tree in every path, type, size, mode, mtime, link and byte
   - id: ao124-selective-restore
     title: Restore only some paths
     kind: reading
     minutes: 8
-    families: [pkmg, prot]
+    families: [pkgm, prot]
     prerequisites: [ao124-restore-verify]
     objectives:
     - Restore selected paths with `--source-paths` or `--source-paths-file`
     - Restore an older package than the head with `--package-id`
     sources:
-    - pkmg/docs/md/commands.md#the-command-surface-index
+    - pkgm/docs/md/commands.md#the-command-surface-index
   - id: ao124-restorable
     title: Is the chain restorable? — without restoring
     kind: lab
@@ -201,7 +201,7 @@ modules:
     title: Backup and restore — check yourself
     kind: quiz
     minutes: 8
-    families: [prot, pkmg]
+    families: [prot, pkgm]
     prerequisites: [ao124-restore-verify, ao124-legal-hold]
     objectives:
     - Confirm the operator's protection verbs
@@ -211,8 +211,8 @@ modules:
       questions:
       - q: Which command proves a restore equals the source tree byte for byte?
         choices:
-        - aoex pkmg check chain
-        - aoex pkmg verify --reference <source>
+        - aoex pkgm check chain
+        - aoex pkgm verify --reference <source>
         - aoex prot history list
         answer: 1
         explain: verify checks the restore against the chain and, with --reference, against the source tree itself.

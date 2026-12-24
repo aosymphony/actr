@@ -81,7 +81,7 @@ modules:
     title: The walkers — kernel mount or protocol
     kind: reading
     minutes: 10
-    families: [crwl, pkmg]
+    families: [crwl, pkgm]
     objectives:
     - Explain the two walker kinds — over a kernel mount, or speaking the protocol itself
     - Explain that a walk reports one row per path with its full metadata as the facet map, the same shape for pack, index and compare
