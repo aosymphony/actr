@@ -48,7 +48,7 @@ What AO is: an asset-lifecycle platform driven from one CLI (`aoex`) or one GUI,
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| The AO principle: activities and parameters (`ao101-principle`) | video | 8 | ao, prot, pkmg, migr, wfen, fgui |  |
+| The AO principle: activities and parameters (`ao101-principle`) | video | 8 | ao, prot, pkmg, migr, wfen, guip |  |
 | AO in ten minutes (`ao101-what-is-ao`) | video | 10 | ao |  |
 | Families, repos and the fleet (`ao101-families`) | reading | 15 | ao, aoex |  |
 | Products, suites and substrates (`ao101-taxonomy`) | video | 12 | ao |  |
@@ -65,7 +65,7 @@ What AO is: an asset-lifecycle platform driven from one CLI (`aoex`) or one GUI,
 | lesson | kind | min | families | |
 |---|---|---|---|---|
 | The command line — `aoex` and its families (`ao101-cli-first-look`) | lab | 15 | aoex |  |
-| The GUI — one shell for every family (`ao101-gui-first-look`) | video | 10 | fgui |  |
+| The GUI — one shell for every family (`ao101-gui-first-look`) | video | 10 | guip |  |
 | AO Introduction — check yourself (`ao101-quiz`) | quiz | 10 | ao, aoex, wfen, wlen |  |
 
 - Lab `ao101-cli-first-look` is graded by `aoex plugin path pkmg` — the executor finds the pkmg family's binary — the CLI path into the estate works.
@@ -145,16 +145,16 @@ The family GUI as an operator uses it: logging in, starting a command from its f
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Logging in — the layered login and the account icon (`ao121-login`) | video | 8 | fgui, usrm |  |
-| Where the GUIs listen — ports and the estate (`ao121-reaching`) | reading | 6 | fgui, ao |  |
+| Logging in — the layered login and the account icon (`ao121-login`) | video | 8 | guip, usrm |  |
+| Where the GUIs listen — ports and the estate (`ao121-reaching`) | reading | 6 | guip, ao |  |
 
 **Commands and runs**
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| The command window — parameters, policies, subcommands (`ao121-command-form`) | video | 12 | fgui |  |
-| The runs table — history, child runs, output, acts (`ao121-runs-table`) | video | 12 | fgui, wfen |  |
-| Run the protection demo from the GUI (`ao121-run-a-demo`) | lab | 30 | fgui, prot, wfen |  |
+| The command window — parameters, policies, subcommands (`ao121-command-form`) | video | 12 | guip |  |
+| The runs table — history, child runs, output, acts (`ao121-runs-table`) | video | 12 | guip, wfen |  |
+| Run the protection demo from the GUI (`ao121-run-a-demo`) | lab | 30 | guip, prot, wfen |  |
 
 - Lab `ao121-run-a-demo` is graded by `aoex wfen history list --limit 20` — the demo ran through the workflow engine and its run is in the engine's history.
 
@@ -162,11 +162,11 @@ The family GUI as an operator uses it: logging in, starting a command from its f
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Chains, packages and parquet in the GUI (`ao121-chains-window`) | video | 10 | fgui, pkmg |  |
-| The Configuration window (`ao121-configuration`) | video | 10 | fgui, cfgs |  |
-| Documents and the AI window (`ao121-documents-ai`) | reading | 8 | fgui |  |
-| The Providers view of every family (`ao121-providers-view`) | video | 8 | fgui, prvd | planned — The estate view providers × families and a Providers entry in every family GUI are queued, not built; today the Providers view is in the sdlc group, over a checkout, for developers and admins (fgui/README.md, sdlc group). |
-| Operating from the GUI — check yourself (`ao121-quiz`) | quiz | 8 | fgui, wfen |  |
+| Chains, packages and parquet in the GUI (`ao121-chains-window`) | video | 10 | guip, pkmg |  |
+| The Configuration window (`ao121-configuration`) | video | 10 | guip, cfgs |  |
+| Documents and the AI window (`ao121-documents-ai`) | reading | 8 | guip |  |
+| The Providers view of every family (`ao121-providers-view`) | video | 8 | guip, prvd | planned — The estate view providers × families and a Providers entry in every family GUI are queued, not built; today the Providers view is in the sdlc group, over a checkout, for developers and admins (guip/README.md, sdlc group). |
+| Operating from the GUI — check yourself (`ao121-quiz`) | quiz | 8 | guip, wfen |  |
 
 ### AO122
 
@@ -212,7 +212,7 @@ What an operator does with runs: find them in the history, read a run and its ch
 |---|---|---|---|---|
 | The run history — list, get, logs, report (`ao123-history`) | lab | 15 | wfen |  |
 | Child runs — sub-workflows with their own record (`ao123-child-runs`) | reading | 8 | wfen |  |
-| Hold, release, skip, rerun, resume (`ao123-operate`) | video | 12 | wfen, fgui |  |
+| Hold, release, skip, rerun, resume (`ao123-operate`) | video | 12 | wfen, guip |  |
 | Runs that wait — approvals, questions and messages (`ao123-waits`) | reading | 10 | wfen |  |
 
 - Lab `ao123-history` is graded by `aoex wfen history list --limit 10` — the operator reads the engine's run history.
@@ -291,7 +291,7 @@ The administrator's estate: one application home ($AO_HOME) and one data root ($
 | lesson | kind | min | families | |
 |---|---|---|---|---|
 | Application home and application data (`ao221-layout`) | reading | 12 | ao |  |
-| A bare node — the platform, then the GUI, then the products (`ao221-bootstrap`) | video | 12 | ao, fgui |  |
+| A bare node — the platform, then the GUI, then the products (`ao221-bootstrap`) | video | 12 | ao, guip |  |
 | Install, verify, update a family (`ao221-install-verify`) | lab | 20 | ao, aoex |  |
 
 - Lab `ao221-install-verify` is graded by `aoex verify --family stnd` — the family's installation matches what its install card declares.
@@ -322,7 +322,7 @@ The account plane: users with roles and MFA, service accounts for work no person
 | Users, roles, MFA and sessions (`ao222-accounts`) | video | 12 | usrm |  |
 | Who am I, and may I? (`ao222-whoami`) | lab | 10 | usrm |  |
 | Service accounts for automation (`ao222-service-accounts`) | reading | 10 | usrm, wfen |  |
-| Login options and external identity (`ao222-external-identity`) | reading | 10 | usrm, fgui |  |
+| Login options and external identity (`ao222-external-identity`) | reading | 10 | usrm, guip |  |
 
 - Lab `ao222-whoami` is graded by `aoex usrm role list --output json` — the roles file is read and its roles (operator among them) are listed with their permissions.
 
@@ -422,7 +422,7 @@ Keeping the estate healthy: moni's checks, triggers, health states and the probl
 |---|---|---|---|---|
 | Checks, health states and problems (`ao225-moni-model`) | video | 12 | moni |  |
 | The checks of an estate file and the problems they would open (`ao225-checks-lab`) | lab | 15 | moni |  |
-| Standing watches and the platform board (`ao225-standing`) | reading | 10 | moni, fgui |  |
+| Standing watches and the platform board (`ao225-standing`) | reading | 10 | moni, guip |  |
 
 - Lab `ao225-checks-lab` is graded by `aoex moni daemon status --all true` — the monitoring family reads the host's daemons, the first input of the platform board.
 
@@ -475,7 +475,7 @@ Designing work for wfen: writing and validating a card, composing sub-workflows,
 |---|---|---|---|---|
 | Write a compound card and validate it (`ao321-write-a-card`) | lab | 25 | wfen |  |
 | Step rules, data between steps, dynamic mapping (`ao321-step-rules`) | reading | 15 | wfen |  |
-| The graph editor — compound cards on a canvas (`ao321-graph-editor`) | video | 10 | fgui, wfgr |  |
+| The graph editor — compound cards on a canvas (`ao321-graph-editor`) | video | 10 | guip, wfgr |  |
 
 - Lab `ao321-write-a-card` is graded by `aoex wfen check --file ${LAB}/hello.yaml` — the card is structurally valid for the card engine — it would run as written.
 

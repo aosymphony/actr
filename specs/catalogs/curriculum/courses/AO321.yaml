@@ -53,13 +53,13 @@ modules:
     title: The graph editor — compound cards on a canvas
     kind: video
     minutes: 10
-    families: [fgui, wfgr]
+    families: [guip, wfgr]
     prerequisites: [ao321-write-a-card]
     objectives:
     - Create a compound card from the family's command palette, connect steps, set parameters as literals or variables
     - Explain why the daemon refuses a save that does not parse or changes a card's kind
     sources:
-    - fgui/README.md
+    - guip/README.md
     - wfgr/README.md
 - id: ao321-m2
   title: The closed source engine

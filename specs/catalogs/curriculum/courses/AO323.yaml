@@ -84,7 +84,7 @@ modules:
     title: Data movement by policy — pack/unpack, backup/restore, archive/restore
     kind: reading
     minutes: 10
-    families: [migr, prot, pkmg]
+    families: [migr, prot, pkgm]
     objectives:
     - Explain how retention and the 3-2-1-1-0 policy choose how the data moves
     sources:
