@@ -5,9 +5,10 @@
 //!
 //! The catalogue (specs/catalogs) and the video scripts (specs/video) are
 //! compiled into actr-lib; `--catalogue DIR` reads another copy (a checkout's
-//! specs/catalogs while it is being edited). Every verb reads only, except
+//! specs/catalogs while it is being edited). Every command reads only, except
 //! the graders (`check lab`), which run one
-//! read-only aoex command of the family they teach, and `build video`, which writes the video into $AO_DATA/actr/video, and the documents (`outline curriculum`), which write the file their `--out` names.
+//! read-only aoex command of the family they teach, `setup lab` and `test lab`,
+//! which run a lab's setup and solution in its lab directory, and `build video`, which writes the video into $AO_DATA/actr/video, and the documents (`outline curriculum`), which write the file their `--out` names.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -48,7 +49,8 @@ enum Top {
         #[command(subcommand)]
         command: ShowCmd,
     },
-    /// Write a document: curriculum (a course's outline).
+    /// Write a document: curriculum (a course's outline), trainer (the
+    /// trainer guide), slides (the slide deck).
     Outline {
         #[command(subcommand)]
         command: OutlineCmd,
@@ -57,6 +59,21 @@ enum Top {
     Build {
         #[command(subcommand)]
         command: BuildCmd,
+    },
+    /// Prepare: lab (its directory, the labs it builds on, its setup commands).
+    Setup {
+        #[command(subcommand)]
+        command: SetupCmd,
+    },
+    /// Test: lab (setup, the check fails, the solution, the check passes).
+    Test {
+        #[command(subcommand)]
+        command: TestCmd,
+    },
+    /// Grade: quiz (a learner's answers scored).
+    Grade {
+        #[command(subcommand)]
+        command: GradeCmd,
     },
     /// Check the catalogue and every reference it makes into the fleet;
     /// `check lab` grades a lab.
@@ -169,6 +186,140 @@ enum OutlineCmd {
         /// empty = printed.
         #[arg(long = "out", value_name = "OUTPUT_FILE")]
         out: Option<PathBuf>,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// Write a course's trainer guide: the agenda, the talking points,
+    /// every lab's solution, checks, points and hints, the quiz answer key.
+    ///
+    /// The material an instructor teaches the course from (Markdown): the
+    /// agenda with its times, per lesson the objectives, the documents to
+    /// teach from, a scripted video's scenes as talking points, a lab's
+    /// setup, tasks, solution, graded checks with their points and the
+    /// hints, a quiz's answers with their explanations. For the trainer
+    /// only — the learners get `outline curriculum`.
+    Trainer {
+        /// The course's code (AO101).
+        #[arg(value_name = "COURSE")]
+        course: String,
+        /// The file to write the document to (its directory is made);
+        /// empty = printed.
+        #[arg(long = "out", value_name = "OUTPUT_FILE")]
+        out: Option<PathBuf>,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+    /// Write a course's slide deck: title, agenda, a slide per module and
+    /// lesson, the labs' tasks, the quiz questions — never an answer.
+    ///
+    /// Markdown slides separated by `---` with Marp front matter (Marp,
+    /// reveal.js or pandoc make the deck): a title slide, the agenda, per
+    /// module its lessons, per lesson its objectives, a lab's tasks and how
+    /// it is graded, a quiz's questions; the lesson's sources as speaker
+    /// notes.
+    Slides {
+        /// The course's code (AO101).
+        #[arg(value_name = "COURSE")]
+        course: String,
+        /// The file to write the document to (its directory is made);
+        /// empty = printed.
+        #[arg(long = "out", value_name = "OUTPUT_FILE")]
+        out: Option<PathBuf>,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+}
+
+#[derive(Subcommand)]
+enum SetupCmd {
+    /// Prepare a lab: its directory, the labs it builds on, its setup
+    /// commands; the estate preconditions are listed.
+    ///
+    /// PREPARE a lab in its directory (`--lab-dir`, default
+    /// $AO_DATA/actr/labs/<id>): a setup line that names an earlier lab
+    /// (`the chain of ao124-backup-full in ${LAB}/chain`) prepares and
+    /// solves that lab first in the same directory; a command (`mkdir`,
+    /// `aoex …`) runs through `sh -c` with LAB set and the given aoex first
+    /// on PATH; an estate precondition (`an installed prot family`) is
+    /// listed for the learner. Stops at the first command that fails (exit
+    /// 1). `--dry-run` lists the steps and runs nothing.
+    Lab {
+        /// The lab lesson's id.
+        #[arg(value_name = "ID")]
+        id: String,
+        /// The learner's lab directory (`${LAB}` in the lab's commands).
+        #[arg(long, value_name = "LAB_DIR")]
+        lab_dir: Option<PathBuf>,
+        /// The aoex to run with (its directory goes first on PATH); empty =
+        /// the aoex on PATH.
+        #[arg(long, env = "AO_ACTR_AOEX", value_name = "AOEX")]
+        aoex: Option<PathBuf>,
+        /// List the steps, run nothing.
+        #[arg(long, value_name = "DRY_RUN")]
+        dry_run: bool,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+}
+
+#[derive(Subcommand)]
+enum TestCmd {
+    /// Test a lab end to end: setup, its check fails, the solution, its
+    /// check passes.
+    ///
+    /// TEST a lab, or every offered lab with `--all true`, each in a fresh
+    /// directory under `--lab-root` (default
+    /// $AO_DATA/scratch/actr/labtest): `setup lab`, the check (expected to
+    /// fail), the solution (`solve:`, else the tasks when every task is a
+    /// command), the check and its parts (must pass). A verdict per lab:
+    /// pass; weak (its check passed before the solution — it does not tell
+    /// a done lab from an undone one); manual (its tasks are done by hand);
+    /// fail. Exit 1 when a lab fails. Run on a training estate before a
+    /// course, and as the gate of the labs on an installed estate.
+    Lab {
+        /// The lab lesson's id; absent = --all.
+        #[arg(value_name = "ID", required_unless_present = "all", conflicts_with = "all")]
+        id: Option<String>,
+        /// Every lab that is offered (not planned).
+        #[arg(long, value_name = "ALL")]
+        all: bool,
+        /// The directory the labs' fresh directories go into.
+        #[arg(long, value_name = "LAB_ROOT")]
+        lab_root: Option<PathBuf>,
+        /// The aoex to run with (its directory goes first on PATH); empty =
+        /// the aoex on PATH.
+        #[arg(long, env = "AO_ACTR_AOEX", value_name = "AOEX")]
+        aoex: Option<PathBuf>,
+        /// List each lab's setup, solution and check, run nothing.
+        #[arg(long, value_name = "DRY_RUN")]
+        dry_run: bool,
+        /// text for a person, json for a program.
+        #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
+        output: Output,
+    },
+}
+
+#[derive(Subcommand)]
+enum GradeCmd {
+    /// Score a learner's answers to a quiz lesson.
+    ///
+    /// GRADE a quiz: the answers (`--answers a,c,b`, a letter per question
+    /// in order; absent = one answer per line on standard input, the
+    /// questions asked when it is a terminal) against the quiz's answers.
+    /// A wrong answer shows the right one, its explanation and the document
+    /// it is written in. Passes at the quiz's pass mark (default 70 %):
+    /// exit 0, else 1.
+    Quiz {
+        /// The quiz lesson's id.
+        #[arg(value_name = "ID")]
+        id: String,
+        /// The answers, a letter per question in order (a,c,b).
+        #[arg(long, value_name = "ANSWERS")]
+        answers: Option<String>,
         /// text for a person, json for a program.
         #[arg(long, value_enum, value_name = "OUTPUT", default_value = "text")]
         output: Output,
@@ -297,6 +448,19 @@ fn run(cli: Cli) -> Result<bool, String> {
             document::curriculum_outline(&cat, &course, out.as_deref(), output)
         }
         Top::Check { command: None, fleet_root, output } => render::do_check(&cat, &render::fleet_of(fleet_root.as_deref()), output),
+        Top::Outline { command: OutlineCmd::Trainer { course, out, output } } => {
+            acds_lib::trainer::trainer_outline(&cat, &course, out.as_deref(), output)
+        }
+        Top::Outline { command: OutlineCmd::Slides { course, out, output } } => {
+            acds_lib::trainer::slides_outline(&cat, &course, out.as_deref(), output)
+        }
+        Top::Setup { command: SetupCmd::Lab { id, lab_dir, aoex, dry_run, output } } => {
+            acds_lib::labrun::setup(&cat, &id, lab_dir, aoex.as_deref(), dry_run, output)
+        }
+        Top::Test { command: TestCmd::Lab { id, all, lab_root, aoex, dry_run, output } } => {
+            acds_lib::labrun::test(&cat, id.as_deref(), all, lab_root, aoex.as_deref(), dry_run, output)
+        }
+        Top::Grade { command: GradeCmd::Quiz { id, answers, output } } => acds_lib::quiz::grade_quiz(&cat, &id, answers.as_deref(), output),
         Top::Show { command: ShowCmd::Lab { id, output } } => render::lab_show(&cat, &id, output),
         Top::Check { command: Some(CheckCmd::Lab { id, lab_dir, aoex, dry_run, output }), .. } => {
             render::lab_check(&cat, &id, lab_dir, aoex.as_deref(), dry_run, output)
@@ -449,6 +613,78 @@ mod tests {
         let Top::Build { command: BuildCmd::Video { lesson, all_pilot, scenes, .. } } = cli.command else { panic!("not build video") };
         assert_eq!((lesson.as_deref(), all_pilot, scenes.as_deref()), (Some("ao102-prot-intro"), false, Some("1,3")));
         assert!(Cli::try_parse_from(["aoex-actr", "build", "video", "--all-pilot"]).is_ok());
+    }
+
+    // tests: setup lab
+    #[test]
+    fn setup_lab_dry_run_lists_the_earlier_labs_and_makes_nothing() {
+        let d = scratch("setup");
+        let lab = d.join("lab");
+        assert_eq!(go(&["setup", "lab", "ao124-restore-verify", "--lab-dir", lab.to_str().unwrap(), "--dry-run", "--output", "json"]), Ok(true));
+        assert!(!lab.exists(), "a dry run makes nothing");
+        let steps = acds_lib::labrun::plan(&actr_lib::catalogue(), "ao124-restore-verify").unwrap();
+        let labs: Vec<&str> = steps.iter().filter(|s| s.kind == "solve").map(|s| s.lab.as_str()).collect();
+        assert!(labs.contains(&"ao124-testdata") && labs.contains(&"ao124-backup-full") && labs.contains(&"ao124-backup-delta"), "{labs:?}");
+        assert!(go(&["setup", "lab", "ao102-prot-intro", "--dry-run"]).unwrap_err().contains("not a lab"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // tests: test lab
+    #[test]
+    fn test_lab_takes_one_lab_or_all_and_a_dry_run_runs_nothing() {
+        assert!(Cli::try_parse_from(["aoex-actr", "test", "lab"]).is_err(), "a lab or --all is a must");
+        assert!(Cli::try_parse_from(["aoex-actr", "test", "lab", "ao124-testdata", "--all"]).is_err());
+        let d = scratch("test");
+        assert_eq!(go(&["test", "lab", "--all", "--lab-root", d.join("r").to_str().unwrap(), "--dry-run"]), Ok(true));
+        assert!(!d.join("r").exists(), "a dry run makes nothing");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn every_offered_lab_has_hints_and_a_fail_message() {
+        let cat = actr_lib::catalogue();
+        for (_, _, l) in cat.lessons().filter(|(_, _, l)| l.status == "ready") {
+            if let Some(lab) = &l.lab {
+                assert!(!lab.hints.is_empty(), "{}: no hints", l.id);
+                assert!(lab.check.fail.is_some(), "{}: no fail message", l.id);
+            }
+        }
+    }
+
+    // tests: grade quiz
+    #[test]
+    fn grade_quiz_scores_the_answers_and_refuses_a_lesson_that_is_none() {
+        let cat = actr_lib::catalogue();
+        let (_, _, l) = cat.lesson("ao124-quiz").unwrap();
+        let q = l.quiz.as_ref().unwrap();
+        let right: Vec<String> = q.questions.iter().map(|q| ((b'a' + q.answer as u8) as char).to_string()).collect();
+        assert_eq!(go(&["grade", "quiz", &l.id, "--answers", &right.join(","), "--output", "json"]), Ok(true));
+        let wrong: Vec<String> = q.questions.iter().map(|q| ((b'a' + ((q.answer + 1) % q.choices.len()) as u8) as char).to_string()).collect();
+        assert_eq!(go(&["grade", "quiz", &l.id, "--answers", &wrong.join(",")]), Ok(false));
+        assert!(go(&["grade", "quiz", "ao124-testdata", "--answers", "a"]).unwrap_err().contains("not a quiz"));
+    }
+
+    // tests: outline trainer
+    #[test]
+    fn outline_trainer_writes_the_guide_with_the_answers() {
+        let d = scratch("trainer");
+        let f = d.join("ao124-trainer.md");
+        assert_eq!(go(&["outline", "trainer", "AO124", "--out", f.to_str().unwrap()]), Ok(true));
+        let doc = std::fs::read_to_string(&f).unwrap();
+        assert!(doc.contains("trainer guide") && doc.contains("Answer key") && doc.contains("Solution:"), "{doc}");
+        assert_ne!(go(&["outline", "trainer", "AO999"]), Ok(true));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // tests: outline slides
+    #[test]
+    fn outline_slides_writes_a_deck_without_an_answer() {
+        let d = scratch("slides");
+        let f = d.join("ao124-slides.md");
+        assert_eq!(go(&["outline", "slides", "AO124", "--out", f.to_str().unwrap()]), Ok(true));
+        let doc = std::fs::read_to_string(&f).unwrap();
+        assert!(doc.starts_with("---\nmarp: true") && doc.contains("## Agenda") && !doc.contains("Answer key"), "{doc}");
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

@@ -31,10 +31,14 @@ modules:
       tasks:
       - aoex stnd list --jurisdiction eu --tag backup
       - aoex stnd resolve eu-dora:art-12
+      hints:
+      - "`--jurisdiction eu --tag backup` narrows the list"
+      - "`aoex stnd resolve eu-dora:art-12` resolves one article of a standard"
       check:
         command: aoex stnd resolve eu-dora:art-12
         expect-output: art-12
         proves: a requirement reference resolves to the catalogue's requirement
+        fail: "stnd cannot resolve eu-dora:art-12 — is stnd installed?"
 - id: ao324-m2
   title: Conformance and proof
   lessons:
@@ -55,9 +59,13 @@ modules:
       - an installed stnd family and the families it reads
       tasks:
       - aoex stnd conformance --family prot --standard eu-dora
+      hints:
+      - "`aoex stnd conformance --family prot` grades prot against the standards"
+      - "the check reads the JSON form (`--output json`)"
       check:
         command: aoex stnd conformance --family prot --output json
         proves: prot's conformance claims resolve against the catalogue
+        fail: "stnd cannot grade prot — are stnd and prot installed?"
   - id: ao324-prove-report
     title: Evidence records and the auditor's report
     kind: reading

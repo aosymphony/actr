@@ -9,3 +9,5 @@
 catalogue-check        single  wf/catalogue-check.yaml
 curriculum-and-videos  single  wf/curriculum-and-videos.yaml
 lab-grading            single  wf/lab-grading.yaml
+lab-setup-and-test     single  wf/lab-setup-and-test.yaml
+quiz-and-trainer       single  wf/quiz-and-trainer.yaml

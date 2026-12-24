@@ -1,0 +1,55 @@
+# AO workflow — scenario: lab-setup-and-test
+#
+# A LAB IS PREPARED AND PROVED BY COMMAND: `aoex actr setup lab` prepares a
+# lab's directory — the labs it builds on prepared and solved first, its own
+# setup commands run, the estate preconditions listed; `aoex actr test lab`
+# proves a lab end to end in a fresh directory (setup, the check fails, the
+# solution, the check passes). The scenario hands both a stand-in aoex in its
+# work directory that writes a chain on `prot backup` and answers `pkmg check
+# chain` by whether the chain is there — so no installed family is touched.
+name: lab-setup-and-test
+description: |-
+  Scenario: setup lab prepares the earlier labs and test lab proves a lab
+  (its check fails before the solution and passes after), with a stand-in
+  aoex. Subject and assertions are all steps.
+runner: shell
+variables:
+  WORK: ''        # the stand-in aoex and the lab directories. Required.
+sandbox:
+  dirs: ['$WORK']
+tier: single
+audience: quick
+tasks:
+- name: a-stand-in-aoex
+  command: >-
+    mkdir -p "${WORK}"/bin
+    && printf '#!/bin/sh\necho "$*" >> "$LAB/calls"\ncase "$1 $2" in\n"prot backup") mkdir -p "$LAB/chain" ;;\n"pkmg check") test -d "$LAB/chain" || exit 3 ;;\nesac\nexit 0\n' > "${WORK}"/bin/aoex
+    && chmod +x "${WORK}"/bin/aoex
+- name: setup-prepares-the-earlier-labs
+  command: >-
+    aoex actr setup lab ao124-backup-delta --aoex "${WORK}"/bin/aoex --lab-dir "${WORK}"/delta --output json > "${WORK}"/setup.json
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); labs={s["lab"] for s in v["steps"] if s["kind"]=="solve"}; assert v["ready"] and {"ao124-testdata","ao124-backup-full"} <= labs, v' "${WORK}"/setup.json
+    && grep -q "util testdata --target ${WORK}/delta/src" "${WORK}"/delta/calls
+    && grep -q "prot backup --source ${WORK}/delta/src" "${WORK}"/delta/calls
+    && test -d "${WORK}"/delta/chain
+- name: a-dry-run-makes-nothing
+  command: >-
+    aoex actr setup lab ao124-backup-delta --lab-dir "${WORK}"/dry --dry-run > "${WORK}"/dry.txt
+    && grep -q '^DRY RUN' "${WORK}"/dry.txt && test ! -e "${WORK}"/dry
+- name: test-proves-a-lab
+  command: >-
+    aoex actr test lab ao124-backup-full --aoex "${WORK}"/bin/aoex --lab-root "${WORK}"/test --output json > "${WORK}"/test.json
+    && python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); l=v["labs"][0]; assert v["passed"] and l["verdict"]=="pass" and l["before"] is False, v' "${WORK}"/test.json
+- name: a-lab-done-by-hand-is-listed-not-failed
+  command: >-
+    aoex actr test lab ao121-run-a-demo --aoex "${WORK}"/bin/aoex --lab-root "${WORK}"/test > "${WORK}"/manual.txt
+    && grep -q '^MANUAL' "${WORK}"/manual.txt
+edges:
+- from: a-stand-in-aoex
+  to: setup-prepares-the-earlier-labs
+- from: setup-prepares-the-earlier-labs
+  to: a-dry-run-makes-nothing
+- from: a-dry-run-makes-nothing
+  to: test-proves-a-lab
+- from: test-proves-a-lab
+  to: a-lab-done-by-hand-is-listed-not-failed

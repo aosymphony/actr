@@ -1,0 +1,34 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-actr-outline-trainer 1  "aoex-actr-outline-trainer " 
+.SH NAME
+aoex\-actr\-outline\-trainer \- Write a course\*(Aqs trainer guide: the agenda, the talking points, every lab\*(Aqs solution, checks, points and hints, the quiz answer key
+.SH SYNOPSIS
+\fBaoex\-actr\-outline\-trainer\fR [\fB\-\-out\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fICOURSE\fR> 
+.SH DESCRIPTION
+Write a course\*(Aqs trainer guide: the agenda, the talking points, every lab\*(Aqs solution, checks, points and hints, the quiz answer key.
+.PP
+The material an instructor teaches the course from (Markdown): the agenda with its times, per lesson the objectives, the documents to teach from, a scripted video\*(Aqs scenes as talking points, a lab\*(Aqs setup, tasks, solution, graded checks with their points and the hints, a quiz\*(Aqs answers with their explanations. For the trainer only — the learners get `outline curriculum`.
+.SH OPTIONS
+.TP
+\fB\-\-out\fR \fI<OUTPUT_FILE>\fR
+The file to write the document to (its directory is made); empty = printed
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+<\fICOURSE\fR>
+The course\*(Aqs code (AO101)

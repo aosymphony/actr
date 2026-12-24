@@ -32,9 +32,31 @@ modules:
       tasks:
       - Write ${LAB}/hello.yaml — a card with a variable NAME and two steps, the second depending on the first
       - aoex wfen check --file ${LAB}/hello.yaml
+      solve:
+      - |-
+        cat > ${LAB}/hello.yaml <<'EOF'
+        name: hello
+        description: two steps, the second after the first
+        runner: shell
+        variables:
+          NAME: 'world'
+        tasks:
+        - name: greet
+          command: echo "hello ${NAME}"
+        - name: done
+          command: echo "done ${NAME}"
+        edges:
+        - from: greet
+          to: done
+        EOF
+      - "aoex wfen check --file ${LAB}/hello.yaml"
+      hints:
+      - "a card has a name, variables and tasks; a second task depends on the first through `edges:`"
+      - "`aoex wfen check --file ${LAB}/hello.yaml` names the line of an error"
       check:
         command: aoex wfen check --file ${LAB}/hello.yaml
         proves: the card is structurally valid for the card engine — it would run as written
+        fail: "the card does not check — read the error `aoex wfen check` names and fix that line"
   - id: ao321-step-rules
     title: Step rules, data between steps, dynamic mapping
     kind: reading
@@ -94,9 +116,13 @@ modules:
       - aoex wfen timeframe list
       - aoex wfen trigger list
       - aoex wfen resource list
+      hints:
+      - "calendars, timeframes, triggers and resources are listed by `aoex wfen <object> list`"
+      - "the scheduler objects exist in both modes, standalone and cluster"
       check:
         command: aoex wfen calendar list
         proves: the scheduler's calendars are defined and their next days computed
+        fail: "wfen cannot list its calendars — is the workflow daemon running?"
   - id: ao321-rulebooks
     title: Event rulebooks as standing nets
     kind: reading

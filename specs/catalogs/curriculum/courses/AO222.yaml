@@ -42,10 +42,14 @@ modules:
       tasks:
       - aoex usrm whoami
       - aoex usrm role list
+      hints:
+      - "log in first: `aoex usrm login`"
+      - "`aoex usrm role list` shows the roles of the logged-in account"
       check:
         command: aoex usrm role list --output json
         expect-output: operator
         proves: the roles file is read and its roles (operator among them) are listed with their permissions
+        fail: "the roles cannot be read — are you logged in (`aoex usrm whoami`)?"
   - id: ao222-service-accounts
     title: Service accounts for automation
     kind: reading
@@ -111,9 +115,13 @@ modules:
       - aoex usrm approval request --for "aoex prot housekeeping prune execute" --reason training
       - (second account) aoex usrm grant approval --request <id>
       - aoex usrm approval list
+      hints:
+      - "the request is made by the first account, the grant by the second, which holds `approve`"
+      - "`aoex usrm approval list` shows the request and its state"
       check:
         command: aoex usrm approval list --output json
         proves: the approval is recorded and listed for the requester
+        fail: "the approvals cannot be listed — are you logged in with an enrolled account?"
   - id: ao222-quiz
     title: Accounts and rights — check yourself
     kind: quiz

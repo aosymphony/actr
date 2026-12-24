@@ -1,0 +1,34 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH aoex-actr-grade-quiz 1  "aoex-actr-grade-quiz " 
+.SH NAME
+aoex\-actr\-grade\-quiz \- Score a learner\*(Aqs answers to a quiz lesson
+.SH SYNOPSIS
+\fBaoex\-actr\-grade\-quiz\fR [\fB\-\-answers\fR] [\fB\-\-output\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fIID\fR> 
+.SH DESCRIPTION
+Score a learner\*(Aqs answers to a quiz lesson.
+.PP
+GRADE a quiz: the answers (`\-\-answers a,c,b`, a letter per question in order; absent = one answer per line on standard input, the questions asked when it is a terminal) against the quiz\*(Aqs answers. A wrong answer shows the right one, its explanation and the document it is written in. Passes at the quiz\*(Aqs pass mark (default 70 %): exit 0, else 1.
+.SH OPTIONS
+.TP
+\fB\-\-answers\fR \fI<ANSWERS>\fR
+The answers, a letter per question in order (a,c,b)
+.TP
+\fB\-\-output\fR \fI<OUTPUT>\fR [default: text]
+text for a person, json for a program
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+text
+.IP \(bu 2
+json
+.RE
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help (see a summary with \*(Aq\-h\*(Aq)
+.TP
+<\fIID\fR>
+The quiz lesson\*(Aqs id

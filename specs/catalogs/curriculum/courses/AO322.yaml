@@ -33,9 +33,22 @@ modules:
       - aoex wlen cluster partitions
       - aoex wlen cluster nodes
       - aoex wlen cluster queue
+      hints:
+      - "`aoex wlen cluster config` shows whether wlen runs in enterprise mode"
+      - "the nodes, partitions and the queue are read with `wlen cluster nodes | partitions | queue`"
       check:
         command: aoex wlen cluster nodes
         proves: the cluster scheduler knows its nodes and their capacity
+        fail: "wlen lists no cluster nodes — is wlen running in enterprise mode?"
+      parts:
+      - command: aoex wlen cluster config
+        proves: the cluster configuration is read
+        task: 1
+        fail: "task 1 is not done yet: `aoex wlen cluster config` fails"
+      - command: aoex wlen cluster partitions
+        proves: the partitions are listed
+        task: 2
+        fail: "task 2 is not done yet: `aoex wlen cluster partitions` fails"
   - id: ao322-against-slurm
     title: The command set against Slurm's
     kind: reading

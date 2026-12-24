@@ -13,9 +13,9 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 
 | suite | where | tests |
 |---|---|---|
-| CLI scenarios | `specs/test/cli/scenarios.tab` | 3 cases in 3 scenario files |
-| CLI scenarios, tier single | `specs/test/cli/scenarios.tab` | 3 |
-| unit tests | `#[test]` in the crates' `src/` | 12 |
+| CLI scenarios | `specs/test/cli/scenarios.tab` | 5 cases in 5 scenario files |
+| CLI scenarios, tier single | `specs/test/cli/scenarios.tab` | 5 |
+| unit tests | `#[test]` in the crates' `src/` | 18 |
 | integration tests | `#[test]` in the crates' `tests/` | 0 |
 
 ### Rust tests per crate
@@ -23,11 +23,11 @@ The gate `check-command-tests` reads the same model; the rules are in [`command-
 | crate | unit | integration | ignored |
 |---|---|---|---|
 | `actr-lib` | 2 | 0 | 0 |
-| `aoex-actr` | 10 | 0 | 0 |
+| `aoex-actr` | 16 | 0 | 0 |
 
 ## 2. The commands and their tests
 
-11 commands; 8 have every test kind their class requires.
+16 commands; 13 have every test kind their class requires.
 One row per command and test: the kind, the test, what it proves.
 A scenario with cases names them; `exit` in the check column means only the exit code is checked, `asserted` that the outcome is.
 `<family>:<scenario>` is a scenario of another family that calls the command.
@@ -44,15 +44,25 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `check lab` | unit | `aoex-actr` `check_lab_dry_run_runs_nothing_and_a_planned_lab_is_refused` | test | check lab dry run runs nothing and a planned lab is refused |
 | `delete policy` | — | — | — | excluded by the test plan |
 | `get policy` | — | — | — | excluded by the test plan |
+| `grade quiz` | cli | `quiz-and-trainer` | asserted | grade quiz scores right and wrong answers |
+| `grade quiz` | unit | `aoex-actr` `grade_quiz_scores_the_answers_and_refuses_a_lesson_that_is_none` | test | grade quiz scores the answers and refuses a lesson that is none |
 | `list curricula` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
 | `list curricula` | unit | `aoex-actr` `list_curricula_filters_by_known_levels_and_refuses_an_unknown_one` | test | list curricula filters by known levels and refuses an unknown one |
 | `outline curriculum` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
 | `outline curriculum` | unit | `aoex-actr` `outline_curriculum_writes_the_course_document_and_never_an_answer` | test | outline curriculum writes the course document and never an answer |
+| `outline slides` | cli | `quiz-and-trainer` | exit | grade quiz scores right and wrong answers |
+| `outline slides` | unit | `aoex-actr` `outline_slides_writes_a_deck_without_an_answer` | test | outline slides writes a deck without an answer |
+| `outline trainer` | cli | `quiz-and-trainer` | exit | grade quiz scores right and wrong answers |
+| `outline trainer` | unit | `aoex-actr` `outline_trainer_writes_the_guide_with_the_answers` | test | outline trainer writes the guide with the answers |
 | `set policy` | — | — | — | excluded by the test plan |
+| `setup lab` | cli | `lab-setup-and-test` | asserted | setup lab prepares the earlier labs and test lab proves a lab (its check fails before the solution and passes after), with a stand-in aoex. |
+| `setup lab` | unit | `aoex-actr` `setup_lab_dry_run_lists_the_earlier_labs_and_makes_nothing` | test | setup lab dry run lists the earlier labs and makes nothing |
 | `show curriculum` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
 | `show curriculum` | unit | `aoex-actr` `show_curriculum_takes_a_course_or_a_lesson_and_refuses_an_unknown_id` | test | show curriculum takes a course or a lesson and refuses an unknown id |
 | `show lab` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
 | `show lab` | unit | `aoex-actr` `show_lab_shows_a_lab_and_refuses_a_lesson_that_is_none` | test | show lab shows a lab and refuses a lesson that is none |
+| `test lab` | cli | `lab-setup-and-test` | asserted | setup lab prepares the earlier labs and test lab proves a lab (its check fails before the solution and passes after), with a stand-in aoex. |
+| `test lab` | unit | `aoex-actr` `test_lab_takes_one_lab_or_all_and_a_dry_run_runs_nothing` | test | test lab takes one lab or all and a dry run runs nothing |
 | `video plan` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
 | `video plan` | unit | `aoex-actr` `video_plan_reads_the_scenes_of_a_script_and_refuses_a_lesson_without_one` | test | video plan reads the scenes of a script and refuses a lesson without one |
 

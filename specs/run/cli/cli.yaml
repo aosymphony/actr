@@ -260,6 +260,42 @@ commands:
             possible_values:
             - text
             - json
+  grade:
+    about: 'Grade: quiz (a learner''s answers scored)'
+    compiled: true
+    commands:
+      quiz:
+        about: Score a learner's answers to a quiz lesson
+        about_long: |-
+          Score a learner's answers to a quiz lesson.
+
+          GRADE a quiz: the answers (`--answers a,c,b`, a letter per
+          question in order; absent = one answer per line on standard
+          input, the questions asked when it is a terminal) against the
+          quiz's answers. A wrong answer shows the right one, its
+          explanation and the document it is written in. Passes at the
+          quiz's pass mark (default 70 %): exit 0, else 1.
+        parameters:
+          answers:
+            help: |-
+              The answers, a letter per question in order (a,c,b)
+            type: string
+            value: ANSWERS
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: id
+          help: |-
+            The quiz lesson's id
+          type: string
+          required: true
   list:
     about: 'List: curricula (the courses or their lessons)'
     compiled: true
@@ -308,7 +344,9 @@ commands:
             - text
             - json
   outline:
-    about: 'Write a document: curriculum (a course''s outline)'
+    about: |-
+      Write a document: curriculum (a course's outline), trainer (the
+      trainer guide), slides (the slide deck)
     compiled: true
     commands:
       curriculum:
@@ -324,6 +362,81 @@ commands:
           The training material of one course as Markdown, for the trainer
           who teaches it and the learner who works through it. `--out`
           writes it to a file (default: printed).
+        parameters:
+          out:
+            help: |-
+              The file to write the document to (its directory is
+              made); empty = printed
+            type: path
+            value: OUTPUT_FILE
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: course
+          help: |-
+            The course's code (AO101)
+          type: string
+          required: true
+      slides:
+        about: |-
+          Write a course's slide deck: title, agenda, a slide per module
+          and lesson, the labs' tasks, the quiz questions — never an
+          answer
+        about_long: |-
+          Write a course's slide deck: title, agenda, a slide per module
+          and lesson, the labs' tasks, the quiz questions — never an
+          answer.
+
+          Markdown slides separated by `---` with Marp front matter (Marp,
+          reveal.js or pandoc make the deck): a title slide, the agenda,
+          per module its lessons, per lesson its objectives, a lab's tasks
+          and how it is graded, a quiz's questions; the lesson's sources
+          as speaker notes.
+        parameters:
+          out:
+            help: |-
+              The file to write the document to (its directory is
+              made); empty = printed
+            type: path
+            value: OUTPUT_FILE
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: course
+          help: |-
+            The course's code (AO101)
+          type: string
+          required: true
+      trainer:
+        about: |-
+          Write a course's trainer guide: the agenda, the talking points,
+          every lab's solution, checks, points and hints, the quiz answer
+          key
+        about_long: |-
+          Write a course's trainer guide: the agenda, the talking points,
+          every lab's solution, checks, points and hints, the quiz answer
+          key.
+
+          The material an instructor teaches the course from (Markdown):
+          the agenda with its times, per lesson the objectives, the
+          documents to teach from, a scripted video's scenes as talking
+          points, a lab's setup, tasks, solution, graded checks with their
+          points and the hints, a quiz's answers with their explanations.
+          For the trainer only — the learners get `outline curriculum`.
         parameters:
           out:
             help: |-
@@ -422,6 +535,11 @@ commands:
             - lab-dir
             - aoex
             - output
+          grade quiz:
+            about: Score a learner's answers to a quiz lesson
+            parameters:
+            - answers
+            - output
           list curricula:
             about: List the courses by level, or their lessons
             parameters:
@@ -438,6 +556,30 @@ commands:
             parameters:
             - out
             - output
+          outline slides:
+            about: |-
+              Write a course's slide deck: title, agenda, a slide per module
+              and lesson, the labs' tasks, the quiz questions — never an
+              answer
+            parameters:
+            - out
+            - output
+          outline trainer:
+            about: |-
+              Write a course's trainer guide: the agenda, the talking points,
+              every lab's solution, checks, points and hints, the quiz answer
+              key
+            parameters:
+            - out
+            - output
+          setup lab:
+            about: |-
+              Prepare a lab: its directory, the labs it builds on, its setup
+              commands; the estate preconditions are listed
+            parameters:
+            - lab-dir
+            - aoex
+            - output
           show curriculum:
             about: |-
               One course (its outline), module or lesson in full: objectives,
@@ -448,10 +590,78 @@ commands:
             about: 'A lab: its setup, tasks and the check that grades it'
             parameters:
             - output
+          test lab:
+            about: |-
+              Test a lab end to end: setup, its check fails, the solution, its
+              check passes
+            parameters:
+            - all
+            - lab-root
+            - aoex
+            - output
           video plan:
             about: Show the scene plan of a video lesson's script
             parameters:
             - output
+  setup:
+    about: |-
+      Prepare: lab (its directory, the labs it builds on, its setup
+      commands)
+    compiled: true
+    commands:
+      lab:
+        about: |-
+          Prepare a lab: its directory, the labs it builds on, its setup
+          commands; the estate preconditions are listed
+        about_long: |-
+          Prepare a lab: its directory, the labs it builds on, its setup
+          commands; the estate preconditions are listed.
+
+          PREPARE a lab in its directory (`--lab-dir`, default
+          $AO_DATA/actr/labs/<id>): a setup line that names an earlier lab
+          (`the chain of ao124-backup-full in ${LAB}/chain`) prepares and
+          solves that lab first in the same directory; a command (`mkdir`,
+          `aoex …`) runs through `sh -c` with LAB set and the given aoex
+          first on PATH; an estate precondition (`an installed prot
+          family`) is listed for the learner. Stops at the first command
+          that fails (exit 1). `--dry-run` lists the steps and runs
+          nothing.
+        parameters:
+          lab-dir:
+            help: |-
+              The learner's lab directory (`${LAB}` in the lab's
+              commands)
+            type: path
+            value: LAB_DIR
+          aoex:
+            help: |-
+              The aoex to run with (its directory goes first on PATH);
+              empty = the aoex on PATH
+            type: path
+            value: AOEX
+            env: AO_ACTR_AOEX
+          dry-run:
+            help: |-
+              List the steps, run nothing
+            value: DRY_RUN
+            possible_values:
+            - 'true'
+            - 'false'
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: id
+          help: |-
+            The lab lesson's id
+          type: string
+          required: true
   show:
     about: 'Show: curriculum (a course, module or lesson), lab'
     compiled: true
@@ -494,6 +704,74 @@ commands:
             The lab lesson's id
           type: string
           required: true
+  test:
+    about: |-
+      Test: lab (setup, the check fails, the solution, the check
+      passes)
+    compiled: true
+    commands:
+      lab:
+        about: |-
+          Test a lab end to end: setup, its check fails, the solution, its
+          check passes
+        about_long: |-
+          Test a lab end to end: setup, its check fails, the solution, its
+          check passes.
+
+          TEST a lab, or every offered lab with `--all true`, each in a
+          fresh directory under `--lab-root` (default
+          $AO_DATA/scratch/actr/labtest): `setup lab`, the check (expected
+          to fail), the solution (`solve:`, else the tasks when every task
+          is a command), the check and its parts (must pass). A verdict
+          per lab: pass; weak (its check passed before the solution — it
+          does not tell a done lab from an undone one); manual (its tasks
+          are done by hand); fail. Exit 1 when a lab fails. Run on a
+          training estate before a course, and as the gate of the labs on
+          an installed estate.
+        parameters:
+          all:
+            help: |-
+              Every lab that is offered (not planned)
+            value: ALL
+            possible_values:
+            - 'true'
+            - 'false'
+          lab-root:
+            help: |-
+              The directory the labs' fresh directories go into
+            type: path
+            value: LAB_ROOT
+          aoex:
+            help: |-
+              The aoex to run with (its directory goes first on PATH);
+              empty = the aoex on PATH
+            type: path
+            value: AOEX
+            env: AO_ACTR_AOEX
+          dry-run:
+            help: |-
+              List each lab's setup, solution and check, run nothing
+            value: DRY_RUN
+            possible_values:
+            - 'true'
+            - 'false'
+          output:
+            help: |-
+              text for a person, json for a program
+            type: enum
+            value: OUTPUT
+            default: text
+            possible_values:
+            - text
+            - json
+        positionals:
+        - name: id
+          help: |-
+            The lab lesson's id; absent = --all
+          type: string
+          required_when:
+          - all:
+            - 'false'
   video:
     about: 'The videos: the scene plan of a lesson''s script'
     compiled: true

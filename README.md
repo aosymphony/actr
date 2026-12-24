@@ -33,6 +33,10 @@ audiences — is the suite's, compiled in with it.
 | `aoex actr outline curriculum <course> [--out FILE]` | a course as a document (Markdown): its modules and lessons with objectives, families and sources, every lab's setup, tasks and check, every quiz's questions — never an answer; written to `--out`, else printed |
 | `aoex actr show lab <lab>` | a lab: its setup, its tasks and the check that grades it |
 | `aoex actr check lab <lab> [--lab-dir DIR] [--aoex PATH] [--dry-run true]` | GRADE a lab: its check command runs with `LAB` set to the lab directory (default `$AO_DATA/actr/labs/<lab>`), the given aoex first on PATH; pass exits 0, fail 1 |
+| `aoex actr setup lab <lab> [--lab-dir DIR] [--dry-run true]` | PREPARE a lab on the operator's own host: the labs it builds on first, then its setup; estate preconditions listed |
+| `aoex actr test lab <lab> \| --all true` | PROVE a lab end to end in a fresh directory: the check fails before the solution and passes after |
+| `aoex actr grade quiz <quiz> [--answers a,c,…]` | GRADE a quiz at its pass mark, the right answer and its source for a wrong one |
+| `aoex actr outline trainer \| slides <course> [--out FILE]` | the trainer guide (agenda, talking points, solutions, answer key) and the slide deck (never an answer) |
 | `aoex actr video plan <lesson>` | the scene plan of a video lesson's script (`specs/video/<lesson>.md`): each scene's kind, what it shows, its narration, its length |
 | `aoex actr build video <lesson> \| --all-pilot true [--scenes N,…]` | the video: MP4 (a chapter per scene), SRT and poster into `$AO_DATA/actr/video/<lesson>/`, by the suite's pipeline (tools: `$AO_HOME/config/acds/video.toml`) |
 | `aoex actr check [--fleet-root DIR]` | THE GATE: the catalogue against itself and against the fleet (the checkouts with `--fleet-root`, else `$AO_HOME`); errors exit 1 |
@@ -54,7 +58,7 @@ compiled in. Details: [docs/md/commands.md](docs/md/commands.md).
 
 ## Status
 
-Built: 17 courses (AO101 … AO324, 136 lessons; 5 planned where the feature is a documented gap), their labs with checks and quizzes, a video script for every ready video lesson (29: the three pilots ao101-principle, ao102-prot-intro, ao102-chains-and-packages and 26 more, slide and terminal scenes); `actr-lib`, `aoex actr`, man pages, the document verb (`outline curriculum`) and its results, the example `actr-customer-training`; the CLI surface spec, atomic cards and two CLI scenarios. **Not yet:** the videos of the 26 newer scripts are built by the video refresh after the release (`aoex actr build video --all-pilot true`). Guides: [overview](docs/md/overview.md) ·
+Built: 17 courses (AO101 … AO324, 136 lessons; 5 planned where the feature is a documented gap), their labs with checks and quizzes, a video script for every ready video lesson (29: the three pilots ao101-principle, ao102-prot-intro, ao102-chains-and-packages and 26 more, slide and terminal scenes); `actr-lib`, `aoex actr`, man pages, the document commands (`outline curriculum | trainer | slides`) and their results, every lab prepared (`setup lab`), proved (`test lab`) and scored by its checks with hints, every quiz graded (`grade quiz`), the example `actr-customer-training`; the CLI surface spec, atomic cards and two CLI scenarios. **Not yet:** the videos of the 26 newer scripts are built by the video refresh after the release (`aoex actr build video --all-pilot true`). Guides: [overview](docs/md/overview.md) ·
 [architecture](docs/md/architecture.md) · [commands](docs/md/commands.md) ·
 [configs](docs/md/configs.md) · [curriculum](docs/md/curriculum.md) ·
 the suite's [authoring guide](../acds/docs/md/authoring-guide.md).
