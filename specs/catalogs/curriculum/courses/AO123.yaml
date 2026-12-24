@@ -78,17 +78,17 @@ modules:
     title: Schedules — a command with its own schedule
     kind: lab
     minutes: 12
-    families: [wfen, pkmg]
+    families: [wfen, pkgm]
     objectives:
     - List the schedules and the commands each one runs
-    - Explain that a scheduled job is the command itself with its schedule and its scheduled parameters (pkmg synthesize nightly)
+    - Explain that a scheduled job is the command itself with its schedule and its scheduled parameters (pkgm synthesize nightly)
     - Read the calendars and the SLAs of the scheduler
     sources:
     - wfen/docs/md/commands.md#10.8
-    - pkmg/docs/md/commands.md#the-command-surface-index
+    - pkgm/docs/md/commands.md#the-command-surface-index
     lab:
       setup:
-      - an estate with the pkmg family installed
+      - an estate with the pkgm family installed
       tasks:
       - aoex wfen schedule list
       - aoex wfen calendar list
@@ -96,7 +96,7 @@ modules:
       check:
         command: aoex wfen schedule list
         expect-output: synthesize
-        proves: the scheduler holds pkmg's own nightly synthesize schedule, as its card declares
+        proves: the scheduler holds pkgm's own nightly synthesize schedule, as its card declares
   - id: ao123-queues
     title: Queues and the engines that serve them
     kind: lab
@@ -177,8 +177,8 @@ modules:
         answer: 1
         explain: Only composable commands become child runs.
         source: wfen/docs/md/processing.md#3.1
-      - q: Where is the nightly synthesize of pkmg defined?
+      - q: Where is the nightly synthesize of pkgm defined?
         choices: [in a crontab, in its own card (scheduled), in the GUI only]
         answer: 1
         explain: The card carries its own schedule; `aoex wfen schedule list` shows it.
-        source: pkmg/docs/md/commands.md#the-command-surface-index
+        source: pkgm/docs/md/commands.md#the-command-surface-index

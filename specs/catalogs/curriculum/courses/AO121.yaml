@@ -98,7 +98,7 @@ modules:
     title: Chains, packages and parquet in the GUI
     kind: video
     minutes: 10
-    families: [guip, pkmg]
+    families: [guip, pkgm]
     prerequisites: [ao102-chains-and-packages]
     objectives:
     - Explain that chains are discovered, not declared — the daemon scans its chain roots

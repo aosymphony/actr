@@ -39,14 +39,14 @@ tasks:
     aoex actr show curriculum AO124 > "${WORK}"/ao124.txt
     && grep -q 'ao124-restore-verify' "${WORK}"/ao124.txt
     && aoex actr show lab ao124-restore-verify > "${WORK}"/lab.txt
-    && grep -q 'pkmg verify --source' "${WORK}"/lab.txt
+    && grep -q 'pkgm verify --source' "${WORK}"/lab.txt
 - name: outline-a-course
   # the course document: written to --out (its directory made), every lesson
   # a heading, a quiz's questions without the answers; an unknown course is refused
   command: >-
     aoex actr outline curriculum AO124 --out "${WORK}"/doc/ao124.md
     && grep -q '^### ao124-restore-verify — ' "${WORK}"/doc/ao124.md
-    && grep -q 'pkmg verify --source' "${WORK}"/doc/ao124.md
+    && grep -q 'pkgm verify --source' "${WORK}"/doc/ao124.md
     && aoex actr outline curriculum AO124 | grep -q 'AO124'
     && ! aoex actr outline curriculum AO999 2> "${WORK}"/no-course.txt
     && grep -q 'AO999' "${WORK}"/no-course.txt
