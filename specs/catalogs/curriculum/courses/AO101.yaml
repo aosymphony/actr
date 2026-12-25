@@ -169,7 +169,7 @@ modules:
       - q: Which substrate kind is pkgm (pack / unpack)?
         choices: [library, operation, model, tool]
         answer: 1
-        explain: pkgm, pkcm, ctnr, crwl, frze, extr, trfm, emit and snap are operations of the data plane.
+        explain: pkgm, pkcm, pkct, crwl, frze, extr, trfm, emit and snap are operations of the data plane.
         source: ao/docs/md/substrates-and-products.md
       - q: What does `aoex pkgm pack` do before anything is packed?
         choices:

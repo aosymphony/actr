@@ -48,7 +48,7 @@ modules:
     title: Chains and packages
     kind: video
     minutes: 10
-    families: [pkgm, pkcm, ctnr]
+    families: [pkgm, pkcm, pkct]
     prerequisites: [ao102-prot-intro]
     objectives:
     - Explain a chain — a directory that contains `chain.meta` and its packages, recognised by its content, any name (`chain` preferred)
@@ -60,7 +60,7 @@ modules:
     - pkgm/docs/md/data-model.md#2
     - pkgm/docs/md/data-model.md#3
     - pkcm/README.md
-    - ctnr/README.md
+    - pkct/README.md
   - id: ao102-check-vs-verify
     title: Check and verify — two different questions
     kind: reading

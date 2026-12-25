@@ -84,7 +84,7 @@ modules:
     title: Inside a package — package-meta, containers, files-cud, files-location
     kind: reading
     minutes: 15
-    families: [pkgm, ctnr]
+    families: [pkgm, pkct]
     objectives:
     - Explain the one package-meta file, written last, and the containers-meta
     - Explain files-cud (what the package changed) and files-location (where each file of the view lives)
@@ -98,14 +98,14 @@ modules:
     title: Containers — archivers and partial reads
     kind: reading
     minutes: 10
-    families: [ctnr]
+    families: [pkct]
     prerequisites: [ao223-package-structure]
     objectives:
     - Name the container archivers (tar-zstd default; tar, tar-lz4, tar-gz, zip variants)
     - Explain seekable zstd frames — one small file read out of a large container — and the frame size an operator sets
     sources:
-    - ctnr/README.md
-    - ctnr/docs/md/gap-analysis.md#1
+    - pkct/README.md
+    - pkct/docs/md/gap-analysis.md#1
 - id: ao223-m3
   title: Integrity, copies and scale
   lessons:
@@ -146,18 +146,18 @@ modules:
     title: Distributed pack — workers, nodes and the worklist
     kind: reading
     minutes: 12
-    families: [pkgm, ctnr, wlen]
+    families: [pkgm, pkct, wlen]
     objectives:
     - Explain the container worklist, leases and the completion barrier
     - Explain where parallelism lives — workers per node, nodes, the shared target
     sources:
     - pkgm/docs/md/parallelization.md
-    - ctnr/README.md
+    - pkct/README.md
   - id: ao223-quiz
     title: Packaging administration — check yourself
     kind: quiz
     minutes: 8
-    families: [pkgm, ctnr]
+    families: [pkgm, pkct]
     prerequisites: [ao223-package-structure, ao223-sign-seal]
     objectives:
     - Confirm the package structure and integrity model
@@ -182,4 +182,4 @@ modules:
         choices: [tar-gz, tar-zstd (seekable frames), tar-lz4]
         answer: 1
         explain: tar-zstd is written as seekable zstd frames with a member index; tar-lz4 and tar-gz still decode whole.
-        source: ctnr/docs/md/gap-analysis.md#1
+        source: pkct/docs/md/gap-analysis.md#1

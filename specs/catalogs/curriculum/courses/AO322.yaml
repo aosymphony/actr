@@ -65,13 +65,13 @@ modules:
     title: A distributed pack and restore
     kind: reading
     minutes: 15
-    families: [pkgm, ctnr, wlen]
+    families: [pkgm, pkct, wlen]
     objectives:
     - Explain the four distribution strategies of pack and the locked invariants
     - Place a restore's containers on N nodes, capacity-weighted
     sources:
     - pkgm/docs/md/commands.md#14
-    - ctnr/README.md
+    - pkct/README.md
   - id: ao322-k8op
     title: AO on Kubernetes — the operator
     kind: reading
