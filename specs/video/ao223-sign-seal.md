@@ -6,7 +6,7 @@ title: "Sign, seal, encrypt — verifiable without a network"
 # Sign, seal, encrypt — verifiable without a network
 
 The video script of lesson ao223-sign-seal (course AO223). The facts are those of
-pkmg/README.md §Signing and pkmg/docs/md/merkle-integrity.md. Each scene's `visual` block is what the video build draws; the
+pkgm/README.md §Signing and pkgm/docs/md/merkle-integrity.md. Each scene's `visual` block is what the video build draws; the
 `at` numbers are the narration's sentences, counted from 1.
 
 ## 1. slide: Proof that travels with the data

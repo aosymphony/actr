@@ -20,7 +20,7 @@ layout: title
 title: "The GUI"
 blocks:
 - {type: lead, text: "one daemon · one frontend · every family", at: 1}
-- {type: pills, items: ["AO PROT", "AO WFEN", "AO PKMG"], at: 2}
+- {type: pills, items: ["AO PROT", "AO WFEN", "AO PKGM"], at: 2}
 - {type: note, text: "branded per family", at: 3}
 ```
 

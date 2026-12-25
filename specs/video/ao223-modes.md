@@ -6,7 +6,7 @@ title: "Full, delta and synthetic — and when to synthesize"
 # Full, delta and synthetic — and when to synthesize
 
 The video script of lesson ao223-modes (course AO223). The facts are those of
-pkmg/docs/md/commands.md and pkmg/specs/run/wf/base/synthesize.yaml. Each scene's `visual` block is what the video build draws; the
+pkgm/docs/md/commands.md and pkgm/specs/run/wf/base/synthesize.yaml. Each scene's `visual` block is what the video build draws; the
 `at` numbers are the narration's sentences, counted from 1.
 
 ## 1. slide: Three kinds of package

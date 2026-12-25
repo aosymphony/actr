@@ -72,13 +72,13 @@ blocks:
 
 ## 5. term: The chain on the command line
 
-**Shows:** A terminal: `aoex pkmg check chain` on the demo's chain, printing its state.
+**Shows:** A terminal: `aoex pkgm check chain` on the demo's chain, printing its state.
 
-**Narration:** After the demo you can look at its chain yourself. aoex pkmg check chain reads the chain without changing it and tells you its state: a chain, with its packages, ready to restore.
+**Narration:** After the demo you can look at its chain yourself. aoex pkgm check chain reads the chain without changing it and tells you its state: a chain, with its packages, ready to restore.
 
 ```visual
 commands:
-- run: aoex pkmg check chain --source $AO_DATA/prot/example/chains/demo-ba-re-vf-1/chain
+- run: aoex pkgm check chain --source $AO_DATA/prot/example/chains/demo-ba-re-vf-1/chain
   at: 2
 note: "the demo's chain, read without a change"
 ```
