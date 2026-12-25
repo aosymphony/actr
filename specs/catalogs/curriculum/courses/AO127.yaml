@@ -1,0 +1,177 @@
+code: AO127
+title: ICT service management for operators — services, products, experience
+level: operator
+track: products
+audience: [customer, partner, staff]
+prerequisites: [AO103, AO122]
+summary: >-
+  Keeping the registers of icsm day to day: the service catalogue with its
+  lifecycle stages, the products and portfolios the services belong to, the
+  experience agreements judged beside the service levels, and the register
+  of AI systems with its approval by another person.
+modules:
+- id: ao127-m1
+  title: The service catalogue and the lifecycle
+  lessons:
+  - id: ao127-model
+    title: What icsm keeps — offerings, their records and what they reference
+    kind: reading
+    minutes: 10
+    families: [icsm, icsf, asim]
+    objectives:
+    - Name the records icsm keeps — services, products, portfolios, experience agreements with their answers, AI systems — and the one store they are in
+    - Say what icsm references and does not own — the service-level policies and the CIs of icsf, the assets of asim
+    sources:
+    - icsm/README.md
+    - icsm/docs/md/assets.md#1
+  - id: ao127-lifecycle-lab
+    title: The lifecycle stages and the framework's practices
+    kind: lab
+    minutes: 10
+    families: [icsm]
+    prerequisites: [ao127-model]
+    objectives:
+    - Print the eight lifecycle stages and the moves the lifecycle allows
+    - Print the framework's definition tree and which family serves which part
+    sources:
+    - icsm/docs/md/commands.md#3
+    - icsm/docs/md/commands.md#1
+    lab:
+      setup:
+      - an estate with the icsm family installed
+      tasks:
+      - aoex icsm stages
+      - aoex icsm ontology
+      - aoex icsm mapping
+      hints:
+      - "`aoex icsm stages` prints the eight stages with the moves each allows"
+      - "the three commands only read: they need no store and no right"
+      check:
+        command: aoex icsm stages
+        expect-output: operate
+        proves: the operator reads the lifecycle a service and a product move through
+        fail: "icsm does not answer — is the family installed (`aoex install --family icsm`)?"
+  - id: ao127-services
+    title: The service catalogue — define, show, retire
+    kind: reading
+    minutes: 12
+    families: [icsm, icsf]
+    prerequisites: [ao127-model]
+    objectives:
+    - Explain what a catalogued service names — its owner, its stage, its service-level policies and its CIs
+    - Explain why a level or a CI that icsf does not hold is refused and nothing is written
+    - Read a service's journal — who changed what and when
+    sources:
+    - icsm/docs/md/commands.md#4
+    - icsm/docs/md/commands.md#4.1
+  - id: ao127-catalogue-lab
+    title: A service through its lifecycle
+    kind: lab
+    minutes: 15
+    families: [icsm]
+    prerequisites: [ao127-services]
+    objectives:
+    - Catalogue a service, move it to the next stage and read its journal
+    - List the services by status
+    sources:
+    - icsm/docs/md/commands.md#4.1
+    - icsm/docs/md/commands.md#4.3
+    lab:
+      setup:
+      - an estate with the icsm family installed and the right to change its records
+      tasks:
+      - aoex icsm define service --service lab-mail --name 'Lab mail' --owner lab-team --stage build
+      - aoex icsm define service --service lab-mail --stage transition
+      - aoex icsm show service --service lab-mail --history true
+      - aoex icsm list services
+      hints:
+      - "a new service needs `--name` and `--owner`; `--stage build` catalogues it before it is on offer"
+      - "the second call names only `--service` and `--stage`: it is the lifecycle's move from build to transition"
+      - "`show service --history true` prints each field an act changed"
+      check:
+        command: aoex icsm show service --service lab-mail
+        expect-output: lab-mail
+        proves: the service is catalogued with its owner and its stage
+        fail: "the service lab-mail is not in the catalogue — run the first task, with an account that may change icsm's records"
+- id: ao127-m2
+  title: Products, experience and AI systems
+  lessons:
+  - id: ao127-products
+    title: Products and portfolios
+    kind: reading
+    minutes: 10
+    families: [icsm]
+    prerequisites: [ao127-services]
+    objectives:
+    - Explain a product — its outcomes for its consumers, its services, its portfolio — and when it counts as live
+    - Read the gaps of a portfolio — a product without a live service or without an outcome
+    sources:
+    - icsm/docs/md/assets.md#3
+    - icsm/docs/md/gap-analysis.md#S8
+  - id: ao127-experience-lab
+    title: An experience agreement and its answers
+    kind: lab
+    minutes: 15
+    families: [icsm]
+    prerequisites: [ao127-catalogue-lab]
+    objectives:
+    - Define an experience agreement for a service — least score, window, least number of answers
+    - Record answers and read the standing; say why too few answers are no measurement
+    sources:
+    - icsm/docs/md/gap-analysis.md#S7
+    - icsm/docs/md/assets.md#1
+    lab:
+      setup:
+      - the service lab-mail of the lab ao127-catalogue-lab
+      tasks:
+      - aoex icsm define experience --service lab-mail --least-score 4.0 --window-days 30 --least-answers 2
+      - aoex icsm record experience --service lab-mail --score 5 --touchpoint portal
+      - aoex icsm record experience --service lab-mail --score 4 --touchpoint desk
+      - aoex icsm show experience --service lab-mail
+      - aoex icsm list experiences
+      hints:
+      - "the agreement is defined once per service: `define experience --service lab-mail`"
+      - "two answers are needed before the service counts as measured (`--least-answers 2`)"
+      check:
+        command: aoex icsm show experience --service lab-mail
+        expect-output: lab-mail
+        proves: the service's experience is judged from its recorded answers
+        fail: "no experience agreement for lab-mail — define it first, after the lab ao127-catalogue-lab"
+  - id: ao127-ai-systems
+    title: The register of AI systems
+    kind: reading
+    minutes: 8
+    families: [icsm]
+    objectives:
+    - Explain the register — risk class, assessment, human oversight, approval by another person
+    - Say why a prohibited system is never approved
+    sources:
+    - icsm/docs/md/gap-analysis.md#S9
+    - icsm/docs/md/assets.md#1
+  - id: ao127-quiz
+    title: ICT service management — check yourself
+    kind: quiz
+    minutes: 6
+    families: [icsm, icsf]
+    prerequisites: [ao127-services, ao127-products]
+    objectives:
+    - Confirm the registers of icsm and what they reference
+    sources:
+    - icsm/docs/md/assets.md
+    quiz:
+      questions:
+      - q: Where does icsm keep its services, products and AI systems?
+        choices: [in memory until the command ends, in its own store that every command opens, in icsf's CMDB]
+        answer: 1
+        explain: Every record of icsm is kept in icsm's store; icsf's store is only read for the levels and the CIs.
+        source: icsm/docs/md/assets.md#1
+      - q: A service is defined with a service-level policy that icsf does not hold. What happens?
+        choices: [the service is written without the level, the command is refused and nothing is written, the policy is created in icsf]
+        answer: 1
+        explain: A refused reference writes nothing; the levels are icsf's and are only referenced.
+        source: icsm/docs/md/commands.md#4.1
+      - q: Who may approve an AI system?
+        choices: [the account that assessed it, another person with the right to approve, nobody when its risk is limited]
+        answer: 1
+        explain: An AI system is approved by another person; a prohibited system is never approved.
+        source: icsm/docs/md/gap-analysis.md#S9
