@@ -6,7 +6,7 @@ title: "The GUI — one shell for every family"
 # The GUI — one shell for every family
 
 The video script of lesson ao101-gui-first-look (course AO101). The facts are those of
-fgui/README.md and fgui/docs/md/master.md. Each scene's `visual` block is what the video build draws; the
+guip/README.md and guip/docs/md/master.md. Each scene's `visual` block is what the video build draws; the
 `at` numbers are the narration's sentences, counted from 1.
 
 ## 1. slide: One shell

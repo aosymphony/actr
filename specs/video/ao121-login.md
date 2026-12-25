@@ -6,7 +6,7 @@ title: "Logging in — the layered login and the account icon"
 # Logging in — the layered login and the account icon
 
 The video script of lesson ao121-login (course AO121). The facts are those of
-fgui/README.md and fgui/docs/md/processing.md §7. Each scene's `visual` block is what the video build draws; the
+guip/README.md and guip/docs/md/processing.md §7. Each scene's `visual` block is what the video build draws; the
 `at` numbers are the narration's sentences, counted from 1.
 
 ## 1. slide: One login, three layers

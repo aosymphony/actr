@@ -20,7 +20,7 @@ layout: title
 title: "A bare node"
 blocks:
 - {type: lead, text: "the platform → the GUI → the products", at: 1}
-- {type: pills, items: ["ao", "fgui", "products"], at: 2}
+- {type: pills, items: ["ao", "guip", "products"], at: 2}
 ```
 
 ## 2. slide: One line

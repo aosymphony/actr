@@ -6,7 +6,7 @@ title: "The command window — parameters, policies, subcommands"
 # The command window — parameters, policies, subcommands
 
 The video script of lesson ao121-command-form (course AO121). The facts are those of
-fgui/README.md and fgui/docs/md/processing.md §2. Each scene's `visual` block is what the video build draws; the
+guip/README.md and guip/docs/md/processing.md §2. Each scene's `visual` block is what the video build draws; the
 `at` numbers are the narration's sentences, counted from 1.
 
 ## 1. slide: A command is a form

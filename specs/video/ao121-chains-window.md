@@ -6,7 +6,7 @@ title: "Chains, packages and parquet in the GUI"
 # Chains, packages and parquet in the GUI
 
 The video script of lesson ao121-chains-window (course AO121). The facts are those of
-fgui/docs/md/processing.md §5. Each scene's `visual` block is what the video build draws; the
+guip/docs/md/processing.md §5. Each scene's `visual` block is what the video build draws; the
 `at` numbers are the narration's sentences, counted from 1.
 
 ## 1. slide: Chains are found, not declared

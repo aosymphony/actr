@@ -6,7 +6,7 @@ title: "The runs table — history, child runs, output, acts"
 # The runs table — history, child runs, output, acts
 
 The video script of lesson ao121-runs-table (course AO121). The facts are those of
-fgui/docs/md/processing.md §3 and wfen/docs/md/processing.md §2. Each scene's `visual` block is what the video build draws; the
+guip/docs/md/processing.md §3 and wfen/docs/md/processing.md §2. Each scene's `visual` block is what the video build draws; the
 `at` numbers are the narration's sentences, counted from 1.
 
 ## 1. slide: Everything that runs
