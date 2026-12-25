@@ -58,7 +58,7 @@ What AO is: an asset-lifecycle platform driven from one CLI (`aoex`) or one GUI,
 | lesson | kind | min | families | |
 |---|---|---|---|---|
 | The estate — assets, state and status (`ao101-estate`) | reading | 15 | ao |  |
-| Editions — Community, Professional, Enterprise (`ao101-editions`) | video | 8 | ao, wfen, wlen |  |
+| Editions — Community, Standard, Professional, Enterprise (`ao101-editions`) | video | 8 | ao, wfen, wlen |  |
 
 **The two ways in**
 
