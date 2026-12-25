@@ -48,7 +48,7 @@ What AO is: an asset-lifecycle platform driven from one CLI (`aoex`) or one GUI,
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| The AO principle: activities and parameters (`ao101-principle`) | video | 8 | ao, prot, pkmg, migr, wfen, guip |  |
+| The AO principle: activities and parameters (`ao101-principle`) | video | 8 | ao, prot, pkgm, migr, wfen, guip |  |
 | AO in ten minutes (`ao101-what-is-ao`) | video | 10 | ao |  |
 | Families, repos and the fleet (`ao101-families`) | reading | 15 | ao, aoex |  |
 | Products, suites and substrates (`ao101-taxonomy`) | video | 12 | ao |  |
@@ -68,34 +68,34 @@ What AO is: an asset-lifecycle platform driven from one CLI (`aoex`) or one GUI,
 | The GUI — one shell for every family (`ao101-gui-first-look`) | video | 10 | guip |  |
 | AO Introduction — check yourself (`ao101-quiz`) | quiz | 10 | ao, aoex, wfen, wlen |  |
 
-- Lab `ao101-cli-first-look` is graded by `aoex plugin path pkmg` — the executor finds the pkmg family's binary — the CLI path into the estate works.
+- Lab `ao101-cli-first-look` is graded by `aoex plugin path pkgm` — the executor finds the pkgm family's binary — the CLI path into the estate works.
 
 ### AO102
 
 **Protection and packaging — an introduction** — Introduction · Protection and packaging · for Customers, Partners, Sales, AO staff · 1 h 00 min · take first: AO101
 
-How AO protects data and brings it back. Protect (prot) composes the pack / unpack substrate (pkmg) under policy: backup is pack, restore is unpack, archive is pack with retention, recover is a restore with verification. The course explains chains and packages, full, delta and synthetic packages, and why a chain can be verified offline — and shows the volume demo that proves it.
+How AO protects data and brings it back. Protect (prot) composes the pack / unpack substrate (pkgm) under policy: backup is pack, restore is unpack, archive is pack with retention, recover is a restore with verification. The course explains chains and packages, full, delta and synthetic packages, and why a chain can be verified offline — and shows the volume demo that proves it.
 
 **Protect**
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Protect in one picture — backup, restore, archive, recover (`ao102-prot-intro`) | video | 8 | prot, pkmg |  |
+| Protect in one picture — backup, restore, archive, recover (`ao102-prot-intro`) | video | 8 | prot, pkgm |  |
 | What prot protects — filesystems, databases, VMs, Kubernetes, storage (`ao102-what-prot-protects`) | reading | 12 | prot, snap, extr |  |
 
 **Chains and packages**
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Chains and packages (`ao102-chains-and-packages`) | video | 10 | pkmg, pkcm, ctnr |  |
-| Check and verify — two different questions (`ao102-check-vs-verify`) | reading | 8 | pkmg, pkcm |  |
+| Chains and packages (`ao102-chains-and-packages`) | video | 10 | pkgm, pkcm, ctnr |  |
+| Check and verify — two different questions (`ao102-check-vs-verify`) | reading | 8 | pkgm, pkcm |  |
 
 **Seeing it work**
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| The volume demo — backup, five changes, delta, restore, verify (`ao102-demo-walkthrough`) | video | 12 | prot, pkmg, util, wfen |  |
-| Protection and packaging — check yourself (`ao102-quiz`) | quiz | 10 | prot, pkmg, pkcm |  |
+| The volume demo — backup, five changes, delta, restore, verify (`ao102-demo-walkthrough`) | video | 12 | prot, pkgm, util, wfen |  |
+| Protection and packaging — check yourself (`ao102-quiz`) | quiz | 10 | prot, pkgm, pkcm |  |
 
 ### AO103
 
@@ -162,7 +162,7 @@ The family GUI as an operator uses it: logging in, starting a command from its f
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Chains, packages and parquet in the GUI (`ao121-chains-window`) | video | 10 | guip, pkmg |  |
+| Chains, packages and parquet in the GUI (`ao121-chains-window`) | video | 10 | guip, pkgm |  |
 | The Configuration window (`ao121-configuration`) | video | 10 | guip, cfgs |  |
 | Documents and the AI window (`ao121-documents-ai`) | reading | 8 | guip |  |
 | The Providers view of every family (`ao121-providers-view`) | video | 8 | guip, prvd | planned — The estate view providers × families and a Providers entry in every family GUI are queued, not built; today the Providers view is in the sdlc group, over a checkout, for developers and admins (guip/README.md, sdlc group). |
@@ -221,10 +221,10 @@ What an operator does with runs: find them in the history, read a run and its ch
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Schedules — a command with its own schedule (`ao123-schedules`) | lab | 12 | wfen, pkmg |  |
+| Schedules — a command with its own schedule (`ao123-schedules`) | lab | 12 | wfen, pkgm |  |
 | Queues and the engines that serve them (`ao123-queues`) | lab | 10 | wfen |  |
 
-- Lab `ao123-schedules` is graded by `aoex wfen schedule list` — the scheduler holds pkmg's own nightly synthesize schedule, as its card declares.
+- Lab `ao123-schedules` is graded by `aoex wfen schedule list` — the scheduler holds pkgm's own nightly synthesize schedule, as its card declares.
 - Lab `ao123-queues` is graded by `aoex wfen daemons` — the operator sees which workflow engines serve the queues.
 
 **The workload engine and the alerts**
@@ -248,22 +248,22 @@ Hands-on protection, in a lab directory of your own: make a test tree, back it u
 | lesson | kind | min | families | |
 |---|---|---|---|---|
 | A test tree that has every kind of file (`ao124-testdata`) | lab | 15 | util |  |
-| Back up full — your first chain (`ao124-backup-full`) | lab | 15 | prot, pkmg |  |
-| Change the tree, back up the delta, prove it (`ao124-backup-delta`) | lab | 20 | prot, pkmg, util |  |
+| Back up full — your first chain (`ao124-backup-full`) | lab | 15 | prot, pkgm |  |
+| Change the tree, back up the delta, prove it (`ao124-backup-delta`) | lab | 20 | prot, pkgm, util |  |
 
 - Lab `ao124-testdata` is graded by `aoex util testdata report --target ${LAB}/src` — the tree exists and the test-data tool knows its base — the starting point of every later lab.
-- Lab `ao124-backup-full` is graded by `aoex pkmg check chain --source ${LAB}/chain` — the backup wrote a chain — exit 0 is the state `chain`.
+- Lab `ao124-backup-full` is graded by `aoex pkgm check chain --source ${LAB}/chain` — the backup wrote a chain — exit 0 is the state `chain`.
 - Lab `ao124-backup-delta` is graded by `aoex util testdata check --target ${LAB}/src --chain ${LAB}/chain` — the delta's recorded crawl diff equals the tree's own change report — nothing missed, nothing extra.
 
 **Getting it back**
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Restore the head and verify it twice (`ao124-restore-verify`) | lab | 20 | prot, pkmg |  |
-| Restore only some paths (`ao124-selective-restore`) | reading | 8 | pkmg, prot |  |
+| Restore the head and verify it twice (`ao124-restore-verify`) | lab | 20 | prot, pkgm |  |
+| Restore only some paths (`ao124-selective-restore`) | reading | 8 | pkgm, prot |  |
 | Is the chain restorable? — without restoring (`ao124-restorable`) | lab | 10 | pkcm |  |
 
-- Lab `ao124-restore-verify` is graded by `aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src` — the restore is the head of the chain and equals the source tree in every path, type, size, mode, mtime, link and byte.
+- Lab `ao124-restore-verify` is graded by `aoex pkgm verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src` — the restore is the head of the chain and equals the source tree in every path, type, size, mode, mtime, link and byte.
 - Lab `ao124-restorable` is graded by `aoex pkcm verify --source ${LAB}/chain --restorable true` — everything a restore of the head needs is in the chain.
 
 **Holding and inspecting**
@@ -273,7 +273,7 @@ Hands-on protection, in a lab directory of your own: make a test tree, back it u
 | Place and release a legal hold (`ao124-legal-hold`) | lab | 12 | prot |  |
 | The chain's audit — history and integrity (`ao124-audit`) | lab | 10 | prot |  |
 | Restoring a VM or a Kubernetes namespace (`ao124-restore-vm-k8s`) | lab | 30 | prot, emit | planned — `aoex prot restore vm` and `restore k8s` are refused today — there is no emit writer for vm or k8s (prot/docs/md/commands.md, rst-rcv). |
-| Backup and restore — check yourself (`ao124-quiz`) | quiz | 8 | prot, pkmg |  |
+| Backup and restore — check yourself (`ao124-quiz`) | quiz | 8 | prot, pkgm |  |
 
 - Lab `ao124-legal-hold` is graded by `aoex prot archive hold --source ${LAB}/chain --list-only true` — the hold is recorded with the chain under its case id.
 - Lab `ao124-audit` is graded by `aoex prot audit verify --source ${LAB}/chain` — the chain's integrity holds — audit verify exits non-zero on a failure.
@@ -347,18 +347,18 @@ The pack / unpack substrate as an administrator keeps it: where chains live (fil
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Chain stores and chains on file stores (`ao223-chain-stores`) | lab | 12 | pkmg |  |
-| Chains on object stores and on tape (`ao223-object-tape`) | reading | 12 | pkmg, pkcm |  |
+| Chain stores and chains on file stores (`ao223-chain-stores`) | lab | 12 | pkgm |  |
+| Chains on object stores and on tape (`ao223-object-tape`) | reading | 12 | pkgm, pkcm |  |
 
-- Lab `ao223-chain-stores` is graded by `aoex pkmg list chain-stores --chain-family pkmg` — the store is registered for the family and the GUI's chain discovery will scan it.
+- Lab `ao223-chain-stores` is graded by `aoex pkgm list chain-stores --chain-family pkgm` — the store is registered for the family and the GUI's chain discovery will scan it.
 
 **Packages**
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Full, delta and synthetic — and when to synthesize (`ao223-modes`) | video | 12 | pkmg, pkcm |  |
-| Synthesize a full and verify it (`ao223-synthesize-lab`) | lab | 15 | pkmg, pkcm |  |
-| Inside a package — package-meta, containers, files-cud, files-location (`ao223-package-structure`) | reading | 15 | pkmg, ctnr |  |
+| Full, delta and synthetic — and when to synthesize (`ao223-modes`) | video | 12 | pkgm, pkcm |  |
+| Synthesize a full and verify it (`ao223-synthesize-lab`) | lab | 15 | pkgm, pkcm |  |
+| Inside a package — package-meta, containers, files-cud, files-location (`ao223-package-structure`) | reading | 15 | pkgm, ctnr |  |
 | Containers — archivers and partial reads (`ao223-containers`) | reading | 10 | ctnr |  |
 
 - Lab `ao223-synthesize-lab` is graded by `aoex pkcm verify --source ${LAB}/chain --restorable true` — the chain, with its new synthetic full as the head, is complete for a restore.
@@ -367,11 +367,11 @@ The pack / unpack substrate as an administrator keeps it: where chains live (fil
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Sign, seal, encrypt — verifiable without a network (`ao223-sign-seal`) | video | 12 | pkmg, pkcm |  |
-| Copies by policy — the 3-2-1-1-0 fan-out (`ao223-copies`) | reading | 10 | pkmg, pkcm, emit |  |
+| Sign, seal, encrypt — verifiable without a network (`ao223-sign-seal`) | video | 12 | pkgm, pkcm |  |
+| Copies by policy — the 3-2-1-1-0 fan-out (`ao223-copies`) | reading | 10 | pkgm, pkcm, emit |  |
 | Freezing a source — StableView (`ao223-freeze`) | reading | 8 | frze, snap |  |
-| Distributed pack — workers, nodes and the worklist (`ao223-distributed`) | reading | 12 | pkmg, ctnr, wlen |  |
-| Packaging administration — check yourself (`ao223-quiz`) | quiz | 8 | pkmg, ctnr |  |
+| Distributed pack — workers, nodes and the worklist (`ao223-distributed`) | reading | 12 | pkgm, ctnr, wlen |  |
+| Packaging administration — check yourself (`ao223-quiz`) | quiz | 8 | pkgm, ctnr |  |
 
 ### AO224
 
@@ -394,7 +394,7 @@ Running protection as a service: protection policies with their entries, retenti
 |---|---|---|---|---|
 | Housekeeping — plan, execute, prune (`ao224-housekeeping`) | video | 12 | prot |  |
 | A housekeeping plan under a legal hold (`ao224-housekeeping-lab`) | lab | 15 | prot |  |
-| Long-term archive — seal, tape, audit (`ao224-archive`) | reading | 12 | prot, pkmg |  |
+| Long-term archive — seal, tape, audit (`ao224-archive`) | reading | 12 | prot, pkgm |  |
 
 - Lab `ao224-housekeeping-lab` is graded by `aoex prot housekeeping plan --source ${LAB}/chain --max-age-days 0 --output-path ${LAB}/plan.json` — a plan is built read-only; the held packages stay in it as kept.
 
@@ -404,7 +404,7 @@ Running protection as a service: protection policies with their entries, retenti
 |---|---|---|---|---|
 | Governance checks and the evidence pack (`ao224-governance`) | lab | 12 | prot |  |
 | The change scan of a package — ransomware signals (`ao224-scan`) | reading | 8 | prot |  |
-| The volume demos as acceptance tests (`ao224-demos`) | lab | 45 | prot, pkmg, wfen, util |  |
+| The volume demos as acceptance tests (`ao224-demos`) | lab | 45 | prot, pkgm, wfen, util |  |
 | Protection administration — check yourself (`ao224-quiz`) | quiz | 8 | prot |  |
 
 - Lab `ao224-governance` is graded by `aoex prot governance check --max-age-hours 26` — the protected estate meets the recovery-point age the administrator requires.
@@ -456,7 +456,7 @@ Knowing the estate before protecting or moving it: disc's layers and engines, a 
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| The walkers — kernel mount or protocol (`ao226-walkers`) | reading | 10 | crwl, pkmg |  |
+| The walkers — kernel mount or protocol (`ao226-walkers`) | reading | 10 | crwl, pkgm |  |
 | Discover, sense, task — claims beside facts (`ao226-sense`) | reading | 8 | sens, disc |  |
 | Agent-based discovery (`ao226-agents`) | reading | 6 | disc | planned — Discovery is agentless; agent-based discovery is missing in the discovery matrix (disc/docs/md/gap-analysis.md, row D2). |
 | Discovery — check yourself (`ao226-quiz`) | quiz | 6 | disc, crwl |  |
@@ -512,7 +512,7 @@ wlen beyond one node: the cluster scheduler of the enterprise mode (partitions, 
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| A distributed pack and restore (`ao322-distributed-pack`) | reading | 15 | pkmg, ctnr, wlen |  |
+| A distributed pack and restore (`ao322-distributed-pack`) | reading | 15 | pkgm, ctnr, wlen |  |
 | AO on Kubernetes — the operator (`ao322-k8op`) | reading | 10 | k8op |  |
 | Workload federation across sites (`ao322-federation`) | reading | 8 | wlfd | planned — wlfd (workload federation) is declared PLANNED in REPOS.toml; its commands are not built beyond the first surface. |
 | The workload engine — check yourself (`ao322-quiz`) | quiz | 6 | wlen |  |
@@ -538,7 +538,7 @@ Running a migration with migr: choosing a pair from the catalog, instantiating i
 |---|---|---|---|---|
 | discover → extract → transform → emit (`ao323-four-verbs`) | video | 12 | migr, disc, extr, trfm, emit |  |
 | Lifting a scheduler's jobs with trfm (`ao323-trfm`) | lab | 15 | trfm |  |
-| Data movement by policy — pack/unpack, backup/restore, archive/restore (`ao323-data-movement`) | reading | 10 | migr, prot, pkmg |  |
+| Data movement by policy — pack/unpack, backup/restore, archive/restore (`ao323-data-movement`) | reading | 10 | migr, prot, pkgm |  |
 | Migration — check yourself (`ao323-quiz`) | quiz | 6 | migr, trfm |  |
 
 - Lab `ao323-trfm` is graded by `aoex trfm list` — the lift and lower drivers of this build are listed.
