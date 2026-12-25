@@ -42,6 +42,7 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `check` | unit | `actr-lib` `the_embedded_catalogue_checks_clean_against_the_fleet` | test | the embedded catalogue checks clean against the fleet |
 | `check lab` | cli | `lab-grading` | asserted | check lab passes and fails on the check command's result, with a stand-in aoex |
 | `check lab` | unit | `aoex-actr` `check_lab_dry_run_runs_nothing_and_a_planned_lab_is_refused` | test | check lab dry run runs nothing and a planned lab is refused |
+| `check lab` | integration | `acds:lms-interchange` (lms-interchange) | exit | acds export course (cmi5, SCORM 2004), show lti-config, check launch on a sandbox fleet and a platform key made with openssl. |
 | `delete policy` | — | — | — | excluded by the test plan |
 | `get policy` | — | — | — | excluded by the test plan |
 | `list curricula` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |

@@ -87,7 +87,7 @@ How AO protects data and brings it back. Protect (prot) composes the pack / unpa
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Chains and packages (`ao102-chains-and-packages`) | video | 10 | pkgm, pkcm, ctnr |  |
+| Chains and packages (`ao102-chains-and-packages`) | video | 10 | pkgm, pkcm, pkct |  |
 | Check and verify — two different questions (`ao102-check-vs-verify`) | reading | 8 | pkgm, pkcm |  |
 
 **Seeing it work**
@@ -358,8 +358,8 @@ The pack / unpack substrate as an administrator keeps it: where chains live (fil
 |---|---|---|---|---|
 | Full, delta and synthetic — and when to synthesize (`ao223-modes`) | video | 12 | pkgm, pkcm |  |
 | Synthesize a full and verify it (`ao223-synthesize-lab`) | lab | 15 | pkgm, pkcm |  |
-| Inside a package — package-meta, containers, files-cud, files-location (`ao223-package-structure`) | reading | 15 | pkgm, ctnr |  |
-| Containers — archivers and partial reads (`ao223-containers`) | reading | 10 | ctnr |  |
+| Inside a package — package-meta, containers, files-cud, files-location (`ao223-package-structure`) | reading | 15 | pkgm, pkct |  |
+| Containers — archivers and partial reads (`ao223-containers`) | reading | 10 | pkct |  |
 
 - Lab `ao223-synthesize-lab` is graded by `aoex pkcm verify --source ${LAB}/chain --restorable true` — the chain, with its new synthetic full as the head, is complete for a restore.
 
@@ -370,8 +370,8 @@ The pack / unpack substrate as an administrator keeps it: where chains live (fil
 | Sign, seal, encrypt — verifiable without a network (`ao223-sign-seal`) | video | 12 | pkgm, pkcm |  |
 | Copies by policy — the 3-2-1-1-0 fan-out (`ao223-copies`) | reading | 10 | pkgm, pkcm, emit |  |
 | Freezing a source — StableView (`ao223-freeze`) | reading | 8 | frze, snap |  |
-| Distributed pack — workers, nodes and the worklist (`ao223-distributed`) | reading | 12 | pkgm, ctnr, wlen |  |
-| Packaging administration — check yourself (`ao223-quiz`) | quiz | 8 | pkgm, ctnr |  |
+| Distributed pack — workers, nodes and the worklist (`ao223-distributed`) | reading | 12 | pkgm, pkct, wlen |  |
+| Packaging administration — check yourself (`ao223-quiz`) | quiz | 8 | pkgm, pkct |  |
 
 ### AO224
 
@@ -512,7 +512,7 @@ wlen beyond one node: the cluster scheduler of the enterprise mode (partitions, 
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| A distributed pack and restore (`ao322-distributed-pack`) | reading | 15 | pkgm, ctnr, wlen |  |
+| A distributed pack and restore (`ao322-distributed-pack`) | reading | 15 | pkgm, pkct, wlen |  |
 | AO on Kubernetes — the operator (`ao322-k8op`) | reading | 10 | k8op |  |
 | Workload federation across sites (`ao322-federation`) | reading | 8 | wlfd | planned — wlfd (workload federation) is declared PLANNED in REPOS.toml; its commands are not built beyond the first surface. |
 | The workload engine — check yourself (`ao322-quiz`) | quiz | 6 | wlen |  |
