@@ -70,7 +70,7 @@ What AO is: an asset-lifecycle platform driven from one CLI (`aoex`) or one GUI,
 | The GUI — one shell for every family (`ao101-gui-first-look`) | video | 10 | guip |  |
 | AO Introduction — check yourself (`ao101-quiz`) | quiz | 10 | ao, aoex, wfen, wlen |  |
 
-- Lab `ao101-cli-first-look` is graded by `aoex plugin path pkmg` — the executor finds the pkmg family's binary — the CLI path into the estate works.
+- Lab `ao101-cli-first-look` is graded by `aoex plugin path pkgm` — the executor finds the pkgm family's binary — the CLI path into the estate works.
 
 ### AO102
 
@@ -226,7 +226,7 @@ What an operator does with runs: find them in the history, read a run and its ch
 | Schedules — a command with its own schedule (`ao123-schedules`) | lab | 12 | wfen, pkgm |  |
 | Queues and the engines that serve them (`ao123-queues`) | lab | 10 | wfen |  |
 
-- Lab `ao123-schedules` is graded by `aoex wfen schedule list` — the scheduler holds pkmg's own nightly synthesize schedule, as its card declares.
+- Lab `ao123-schedules` is graded by `aoex wfen schedule list` — the scheduler holds pkgm's own nightly synthesize schedule, as its card declares.
 - Lab `ao123-queues` is graded by `aoex wfen daemons` — the operator sees which workflow engines serve the queues.
 
 **The workload engine and the alerts**
