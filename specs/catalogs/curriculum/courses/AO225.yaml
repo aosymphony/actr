@@ -80,8 +80,8 @@ modules:
     families: [moni, obsv]
     status: planned
     planned: >-
-      Log collection and distributed tracing are gaps in the monitoring
-      matrix (moni/docs/md/gap-analysis.md, rows C2 and C3: missing).
+      The lesson is not written yet. Log collection and distributed tracing
+      are there (moni/docs/md/gap-analysis.md, rows C2 and C3: full).
     objectives:
     - Collect and search logs, follow a trace
     sources:

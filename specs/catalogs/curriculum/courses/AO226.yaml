@@ -113,8 +113,9 @@ modules:
     families: [disc]
     status: planned
     planned: >-
-      Discovery is agentless; agent-based discovery is missing in the
-      discovery matrix (disc/docs/md/gap-analysis.md, row D2).
+      The lesson is not written yet. Discovery through an installed agent
+      is for Windows only; Linux and macOS are discovered without an agent
+      (disc/docs/md/gap-analysis.md, row D2: partial).
     objectives:
     - Discover hosts through an installed agent
     sources:
