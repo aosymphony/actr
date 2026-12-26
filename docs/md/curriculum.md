@@ -167,7 +167,7 @@ The family GUI as an operator uses it: logging in, starting a command from its f
 | Chains, packages and parquet in the GUI (`ao121-chains-window`) | video | 10 | guip, pkgm |  |
 | The Configuration window (`ao121-configuration`) | video | 10 | guip, cfgs |  |
 | Documents and the AI window (`ao121-documents-ai`) | reading | 8 | guip |  |
-| The Providers view of every family (`ao121-providers-view`) | video | 8 | guip, prvd | planned — The estate view providers × families and a Providers entry in every family GUI are queued, not built; today the Providers view is in the sdlc group, over a checkout, for developers and admins (guip/README.md, sdlc group). |
+| The Providers view of every family (`ao121-providers-view`) | video | 8 | guip, prvd | planned — The lesson is not written yet. The view itself is there: Providers under Common in the views of a family's GUI (guip/README.md, Views). |
 | Operating from the GUI — check yourself (`ao121-quiz`) | quiz | 8 | guip, wfen |  |
 
 ### AO122
@@ -274,7 +274,7 @@ Hands-on protection, in a lab directory of your own: make a test tree, back it u
 |---|---|---|---|---|
 | Place and release a legal hold (`ao124-legal-hold`) | lab | 12 | prot |  |
 | The chain's audit — history and integrity (`ao124-audit`) | lab | 10 | prot |  |
-| Restoring a VM or a Kubernetes namespace (`ao124-restore-vm-k8s`) | lab | 30 | prot, emit | planned — `aoex prot restore vm` and `restore k8s` are refused today — there is no emit writer for vm or k8s (prot/docs/md/commands.md, rst-rcv). |
+| Restoring a VM or a Kubernetes namespace (`ao124-restore-vm-k8s`) | lab | 30 | prot, emit | planned — The lab is not written yet; it needs a hypervisor and a cluster to restore into. The commands are there: `aoex prot restore vm` and `aoex prot restore k8s` (prot/docs/md/commands.md). |
 | Backup and restore — check yourself (`ao124-quiz`) | quiz | 8 | prot, pkgm |  |
 
 - Lab `ao124-legal-hold` is graded by `aoex prot archive hold --source ${LAB}/chain --list-only true` — the hold is recorded with the chain under its case id.
@@ -490,7 +490,7 @@ Keeping the estate healthy: moni's checks, triggers, health states and the probl
 | lesson | kind | min | families | |
 |---|---|---|---|---|
 | Dashboards, alert rules and views as manifests (`ao225-obsv-manifests`) | reading | 12 | obsv |  |
-| Logs and traces (`ao225-logs-tracing`) | reading | 8 | moni, obsv | planned — Log collection and distributed tracing are gaps in the monitoring matrix (moni/docs/md/gap-analysis.md, rows C2 and C3: missing). |
+| Logs and traces (`ao225-logs-tracing`) | reading | 8 | moni, obsv | planned — The lesson is not written yet. Log collection and distributed tracing are there (moni/docs/md/gap-analysis.md, rows C2 and C3: full). |
 | Monitoring and observability — check yourself (`ao225-quiz`) | quiz | 6 | moni, obsv |  |
 
 ### AO226
@@ -517,7 +517,7 @@ Knowing the estate before protecting or moving it: disc's layers and engines, a 
 |---|---|---|---|---|
 | The walkers — kernel mount or protocol (`ao226-walkers`) | reading | 10 | crwl, pkgm |  |
 | Discover, sense, task — claims beside facts (`ao226-sense`) | reading | 8 | sens, disc |  |
-| Agent-based discovery (`ao226-agents`) | reading | 6 | disc | planned — Discovery is agentless; agent-based discovery is missing in the discovery matrix (disc/docs/md/gap-analysis.md, row D2). |
+| Agent-based discovery (`ao226-agents`) | reading | 6 | disc | planned — The lesson is not written yet. Discovery through an installed agent is for Windows only; Linux and macOS are discovered without an agent (disc/docs/md/gap-analysis.md, row D2: partial). |
 | Discovery — check yourself (`ao226-quiz`) | quiz | 6 | disc, crwl |  |
 
 ## Advanced
@@ -573,7 +573,7 @@ wlen beyond one node: the closed source cluster scheduler (partitions, prioritie
 |---|---|---|---|---|
 | A distributed pack and restore (`ao322-distributed-pack`) | reading | 15 | pkgm, pkct, wlen |  |
 | AO on Kubernetes — the operator (`ao322-k8op`) | reading | 10 | k8op |  |
-| Workload federation across sites (`ao322-federation`) | reading | 8 | wlfd | planned — wlfd (workload federation) is declared PLANNED in REPOS.toml; its commands are not built beyond the first surface. |
+| Workload federation across sites (`ao322-federation`) | reading | 8 | wlfd | planned — The lesson is not written yet. The commands of wlfd are there (wlfd/README.md). |
 | The workload engine — check yourself (`ao322-quiz`) | quiz | 6 | wlen |  |
 
 ### AO323
