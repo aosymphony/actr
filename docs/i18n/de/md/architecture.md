@@ -1,6 +1,6 @@
 ---
 kind: architecture
-translated_from: {source: md/architecture.md, sha256: 40a414b5ae62c1270829ecc1db8442aa6752a0cfc8071af1644d260628d307f0, lang: de}
+translated_from: {source: md/architecture.md, sha256: 76e7dafecde06bbb3e7800f2d5fb59f671facb49e2e3a716281921d582022054, lang: de}
 ---
 
 # AO Academy, Kundenschulung — Architektur
@@ -22,10 +22,13 @@ translated_from: {source: md/architecture.md, sha256: 40a414b5ae62c1270829ecc1db
   Voraussetzung oder ein Kurs, der einem anderen Mitglied gehört (AO101 von actr), wird im
   Katalog dieses Mitglieds in der Flotte nachgeschlagen — in den Checkouts mit `--fleet-root`,
   sonst in der Installation (`$AO_HOME/<member>/specs/catalogs`).
-- **Die Bewertung** (Labs) gehört der Suite: Ein Prüfkommando
+- **Vorbereiten und Beweisen** (Labs) gehört der Suite: `setup lab` bereitet das Verzeichnis
+  eines Labs vor, zuerst die Labs, auf denen es aufbaut; `test lab` führt Vorbereitung, Prüfung,
+  Lösung und noch einmal die Prüfung in einem frischen Verzeichnis aus.
+- **Die Bewertung** (Labs, Quizze) gehört der Suite: Ein Prüfkommando
   läuft über `sh -c` mit gesetztem `LAB`, das gewählte aoex zuerst im PATH, und
   besteht bei seinem erwarteten Exit-Status und seiner erwarteten Ausgabe.
-- **Videos** werden von der Pipeline der Suite (piper, Playwright, ffmpeg) nach `$AO_DATA/actr/video/<lesson>/` gebaut.
+- **Videos** werden vom Video-Workflow der Suite (piper, Playwright, ffmpeg) nach `$AO_DATA/actr/video/<lesson>/` gebaut.
 - Keine Familie hängt zur Laufzeit von actr ab; actr liest die Dokumente der Familien
   und die Spezifikationen ihrer CLI-Oberfläche als Daten.
 

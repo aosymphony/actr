@@ -1,6 +1,6 @@
 ---
 kind: overview
-translated_from: {source: md/overview.md, sha256: 63b03a4576d746b595a96bc655cc7833869f3f86a82bbe12e422173c50eb49aa, lang: de}
+translated_from: {source: md/overview.md, sha256: d285ceffc0a3594072bbcbee8cd4e1cceeef7c31358fb4f0b377c3a3177f9e26, lang: de}
 ---
 
 # AO Academy, Kundenschulung — Übersicht
@@ -15,7 +15,7 @@ AO Academy ist eine Suite aus drei Mitgliedern — actr (Kundenschulung), acpc
 (Partnerzertifizierung), acse (Sales Enablement, intern) — und der Suite
 selbst, acds, die hält, was sie teilen: das Vokabular, die Lernpfade
 über die Mitglieder hinweg, das Katalogformat und seine Prüfung, den Lab-Bewerter,
-die Prüfungsbögen, die Video-Pipeline. `aoex acds list catalogues`
+die Prüfungsbögen, den Lernnachweis, den Video-Workflow. `aoex acds list catalogues`
 zeigt die Kurse aller Mitglieder zusammen; `aoex acds list paths` die Wege
 durch sie.
 
@@ -25,7 +25,7 @@ durch sie.
 |---|---|---|
 | Curriculum | `specs/catalogs/curriculum/courses/AO*.yaml` | eine Datei pro Kurs: Module → Lektionen mit Lernzielen, Familien, Voraussetzungen, Quellen, Dauer und Aufbau, Aufgaben und Prüfung eines Labs oder den Fragen eines Quiz |
 | Videoskripte | `specs/video/<lesson>.md` | Sprechertext und Szenen (slide, diagram, gui, term), jede mit dem Bild, das der Build zeichnet |
-| Kurskatalog | [docs/md/curriculum.md](curriculum.md) | erzeugt von `acds/scripts/gen-curriculum.py --member ao-actr` |
+| Kurskatalog | [docs/md/curriculum.md](curriculum.md) | erzeugt von `acds/scripts/gen-curriculum.py --member actr` |
 
 ## Die Regeln hinter dem Material
 
