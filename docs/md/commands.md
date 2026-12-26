@@ -61,4 +61,4 @@ write the file their `--out` names.
 | `aoex actr video plan <lesson>` | the scene plan of a video lesson's script (`specs/video/<lesson>.md`): each scene's kind, what it shows, its narration, its length |
 | `aoex actr build video <lesson> \| --all-pilot true [--scenes N,…]` | the video: MP4 (a chapter per scene), SRT and poster into `$AO_DATA/actr/video/<lesson>/`, by the suite's pipeline (tools: `$AO_HOME/config/acds/video.toml`) |
 | `aoex actr check [--fleet-root DIR]` | THE GATE: the catalogue against itself and against the fleet (the checkouts with `--fleet-root`, else `$AO_HOME`); errors exit 1 |
-| `aoex actr set \| get policy` | the fleet's parameter policies (ao-clap) |
+| `aoex actr set \| get policy` | the fleet's parameter policies (clap) |
