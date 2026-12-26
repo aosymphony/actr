@@ -103,7 +103,7 @@ modules:
       check:
         command: aoex wfen schedule list
         expect-output: synthesize
-        proves: the scheduler holds pkmg's own nightly synthesize schedule, as its card declares
+        proves: the scheduler holds pkgm's own nightly synthesize schedule, as its card declares
         fail: "wfen cannot list its schedules — is the workflow daemon running (`aoex wfen daemons`)?"
       parts:
       - command: aoex wfen calendar list

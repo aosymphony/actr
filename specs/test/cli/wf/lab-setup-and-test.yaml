@@ -5,7 +5,7 @@
 # setup commands run, the estate preconditions listed; `aoex actr test lab`
 # proves a lab end to end in a fresh directory (setup, the check fails, the
 # solution, the check passes). The scenario hands both a stand-in aoex in its
-# work directory that writes a chain on `prot backup` and answers `pkmg check
+# work directory that writes a chain on `prot backup` and answers `pkgm check
 # chain` by whether the chain is there — so no installed family is touched.
 name: lab-setup-and-test
 description: |-
@@ -23,7 +23,7 @@ tasks:
 - name: a-stand-in-aoex
   command: >-
     mkdir -p "${WORK}"/bin
-    && printf '#!/bin/sh\necho "$*" >> "$LAB/calls"\ncase "$1 $2" in\n"prot backup") mkdir -p "$LAB/chain" ;;\n"pkmg check") test -d "$LAB/chain" || exit 3 ;;\nesac\nexit 0\n' > "${WORK}"/bin/aoex
+    && printf '#!/bin/sh\necho "$*" >> "$LAB/calls"\ncase "$1 $2" in\n"prot backup") mkdir -p "$LAB/chain" ;;\n"pkgm check") test -d "$LAB/chain" || exit 3 ;;\nesac\nexit 0\n' > "${WORK}"/bin/aoex
     && chmod +x "${WORK}"/bin/aoex
 - name: setup-prepares-the-earlier-labs
   command: >-

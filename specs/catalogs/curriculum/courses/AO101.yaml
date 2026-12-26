@@ -120,15 +120,15 @@ modules:
       - an installed AO estate and a shell with `aoex` on PATH
       tasks:
       - aoex plugin list
-      - aoex plugin path pkmg
-      - aoex pkmg pack --help
+      - aoex plugin path pkgm
+      - aoex pkgm pack --help
       hints:
-      - "`aoex plugin list` names every installed family; pkmg must be among them"
-      - "`aoex plugin path pkmg` prints the path of the pkmg binary — a failure means pkmg is not installed: `aoex install pkmg`"
+      - "`aoex plugin list` names every installed family; pkgm must be among them"
+      - "`aoex plugin path pkgm` prints the path of the pkgm binary — a failure means pkgm is not installed: `aoex install pkgm`"
       check:
-        command: aoex plugin path pkmg
-        proves: the executor finds the pkmg family's binary — the CLI path into the estate works
-        fail: "pkmg is not found by aoex — is it installed and is aoex on PATH?"
+        command: aoex plugin path pkgm
+        proves: the executor finds the pkgm family's binary — the CLI path into the estate works
+        fail: "pkgm is not found by aoex — is it installed and is aoex on PATH?"
       parts:
       - command: aoex plugin list
         proves: the installed families are listed

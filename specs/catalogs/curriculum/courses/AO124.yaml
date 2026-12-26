@@ -56,11 +56,11 @@ modules:
       - the tree of ao124-testdata in ${LAB}/src
       tasks:
       - aoex prot backup --source ${LAB}/src --source-type fs --target ${LAB}/chain --target-type fs --target-copy-policy none --mode full
-      - aoex pkmg check chain --source ${LAB}/chain
+      - aoex pkgm check chain --source ${LAB}/chain
       hints:
       - "the source is ${LAB}/src, the target ${LAB}/chain, both of type fs"
       - "`--mode full` writes the first package of a new chain"
-      - "`aoex pkmg check chain --source ${LAB}/chain` tells what the directory is"
+      - "`aoex pkgm check chain --source ${LAB}/chain` tells what the directory is"
       check:
         command: aoex pkgm check chain --source ${LAB}/chain
         proves: the backup wrote a chain — exit 0 is the state `chain`
@@ -93,10 +93,10 @@ modules:
         proves: the delta's recorded crawl diff equals the tree's own change report — nothing missed, nothing extra
         fail: "the delta does not match the tree's changes — back up again with `--mode delta` after the last change"
       parts:
-      - command: aoex pkmg check chain --source ${LAB}/chain
+      - command: aoex pkgm check chain --source ${LAB}/chain
         proves: the chain is still a chain after the delta
         task: 4
-        fail: "task 4 is not done yet: `aoex pkmg check chain --source ${LAB}/chain` fails"
+        fail: "task 4 is not done yet: `aoex pkgm check chain --source ${LAB}/chain` fails"
 - id: ao124-m2
   title: Getting it back
   lessons:
@@ -117,7 +117,7 @@ modules:
       - the chain of ao124-backup-delta in ${LAB}/chain
       tasks:
       - aoex prot restore --source ${LAB}/chain --target ${LAB}/restore
-      - aoex pkmg verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
+      - aoex pkgm verify --source ${LAB}/chain --target ${LAB}/restore --reference ${LAB}/src
       hints:
       - "restore into an empty directory: `--target ${LAB}/restore`"
       - "verify against the chain and the source tree in one call with `--reference ${LAB}/src`"
@@ -158,7 +158,7 @@ modules:
       check:
         command: aoex pkcm verify --source ${LAB}/chain --restorable true
         proves: everything a restore of the head needs is in the chain
-        fail: "the chain is not restorable — check it with `aoex pkmg check chain --source ${LAB}/chain`"
+        fail: "the chain is not restorable — check it with `aoex pkgm check chain --source ${LAB}/chain`"
 - id: ao124-m3
   title: Holding and inspecting
   lessons:
