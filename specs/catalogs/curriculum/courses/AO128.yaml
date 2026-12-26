@@ -1,0 +1,169 @@
+code: AO128
+title: Scheduling physical work for operators — the board, the plan, the commitment
+level: operator
+track: products
+audience: [customer, partner, staff]
+prerequisites: [AO103, AO122]
+summary: >-
+  Planning the physical work of a plant day to day with wlph: the board of
+  resources and jobs, the plan that places every job on a day and says why
+  one does not fit, placing a job by hand, and committing the plan so that
+  the work orders get their dates and their performers.
+modules:
+- id: ao128-m1
+  title: The board
+  lessons:
+  - id: ao128-model
+    title: What wlph keeps — resources, work, the plan, the history
+    kind: reading
+    minutes: 10
+    families: [wlph, work, aspm]
+    objectives:
+    - Name what the board holds — resources with their capabilities, hours and windows, and the jobs that wait
+    - Say what wlph reads and does not own — the people and crews of work, the state of a machine's asset in aspm
+    - Explain why the plan is computed and never stored — the same board gives the same plan
+    sources:
+    - wlph/README.md
+    - wlph/docs/md/assets.md#1
+  - id: ao128-board-lab
+    title: Resources and work on the board
+    kind: lab
+    minutes: 15
+    families: [wlph]
+    prerequisites: [ao128-model]
+    objectives:
+    - Put a crew and a machine on the board with their capabilities
+    - Put a job on the board with what it needs and how long it takes
+    - List the resources and the work that waits
+    sources:
+    - wlph/docs/md/processing.md#1
+    - wlph/docs/md/processing.md#4
+    lab:
+      setup:
+      - an estate with the wlph family installed and the right to change its board
+      tasks:
+      - aoex wlph add resource --kind crew --code LAB-RIG --name 'lab riggers' --capabilities rigging
+      - aoex wlph add resource --kind machine --code LAB-CRANE --name 'lab crane' --capabilities lifting
+      - aoex wlph add work --code LAB-LIFT --name 'lab transformer lift' --needs rigging,lifting --duration 6h
+      - aoex wlph list resources --output text
+      - aoex wlph list work --output text
+      hints:
+      - "a resource is a `--kind` (crew, person, machine), a `--code` and the `--capabilities` it offers"
+      - "a job names what it `--needs`: the plan finds one resource per capability"
+      check:
+        command: aoex wlph list work --output text
+        expect-output: LAB-LIFT
+        proves: the job waits on the board with its needs
+        fail: "the job LAB-LIFT is not on the board — run the third task, with an account that may change wlph's board"
+  - id: ao128-plan
+    title: The plan — who does which job on which day, and what does not fit
+    kind: reading
+    minutes: 12
+    families: [wlph]
+    prerequisites: [ao128-model]
+    objectives:
+    - Explain the order of the plan — what is fixed, then earliest due, then the most urgent, then the longest
+    - Read an unplaced job's reason — no resource with the capability, windows that overlap too little, no hours left
+    - Explain a job over several days, a job after another, and time slots
+    sources:
+    - wlph/docs/md/processing.md#6
+    - wlph/README.md
+  - id: ao128-plan-lab
+    title: A plan over the board
+    kind: lab
+    minutes: 12
+    families: [wlph]
+    prerequisites: [ao128-board-lab, ao128-plan]
+    objectives:
+    - Compute a plan over the coming days and read what was placed where
+    - Add a job no resource can do and read why it is not placed
+    sources:
+    - wlph/docs/md/processing.md#6
+    - wlph/docs/md/commands.md
+    lab:
+      setup:
+      - the board of the lab ao128-board-lab
+      tasks:
+      - aoex wlph plan --days 7 --output text
+      - aoex wlph add work --code LAB-WELD --name 'lab weld' --needs welding --duration 2h
+      - aoex wlph plan --days 7 --output text
+      hints:
+      - "`plan` changes nothing: it reads the board and answers the placements"
+      - "the second plan lists LAB-WELD as NOT PLACED with its reason: no resource on the board offers welding"
+      check:
+        command: aoex wlph plan --days 7 --output text
+        expect-output: NOT PLACED
+        proves: the plan names the job it could not place and why
+        fail: "the plan places everything — add the job LAB-WELD (second task) and plan again"
+- id: ao128-m2
+  title: From the plan to the work orders
+  lessons:
+  - id: ao128-commit
+    title: Placing by hand and committing the plan
+    kind: reading
+    minutes: 10
+    families: [wlph, work]
+    prerequisites: [ao128-plan]
+    objectives:
+    - Explain `place work` and `unplace work` — a job fixed at a day, a time and its resources, and given back to the plan
+    - Explain `import work` and `commit plan` — the open work orders come onto the board, a committed plan gives them their date and their performers in work
+    - Say what a dry run of `commit plan` reports and what it leaves unchanged
+    - Name the two events of a committed plan for the notifier — a job not placed, a job placed after its due date
+    sources:
+    - wlph/docs/md/commands.md
+    - wlph/docs/md/assets.md#2
+  - id: ao128-place-lab
+    title: A job fixed by hand, and done
+    kind: lab
+    minutes: 12
+    families: [wlph]
+    prerequisites: [ao128-plan-lab, ao128-commit]
+    objectives:
+    - Fix a job at a day and see the plan keep it there
+    - Take a finished job off the board and find it in the history
+    sources:
+    - wlph/docs/md/commands.md
+    - wlph/docs/md/processing.md#5
+    lab:
+      setup:
+      - the board of the lab ao128-plan-lab
+      tasks:
+      - aoex wlph place work --code LAB-LIFT --day 2030-01-08
+      - aoex wlph plan --from 2030-01-07 --days 7 --output text
+      - aoex wlph work done --code LAB-LIFT
+      - aoex wlph work history --output text
+      hints:
+      - "`place work` fixes the job at its `--day` (`YYYY-MM-DD`): `list work --output text` shows it as `fixed`, a plan over that week keeps it on that day"
+      - "`work done` takes the job off the board; `work history` keeps it with who closed it and when"
+      check:
+        command: aoex wlph work history --output text
+        expect-output: LAB-LIFT
+        proves: the finished job left the board and stays in the history
+        fail: "LAB-LIFT is not in the history — run `aoex wlph work done --code LAB-LIFT`"
+  - id: ao128-quiz
+    title: Scheduling physical work — check yourself
+    kind: quiz
+    minutes: 6
+    families: [wlph, work]
+    prerequisites: [ao128-plan, ao128-commit]
+    objectives:
+    - Confirm what the board holds, how the plan answers and what a commitment changes
+    sources:
+    - wlph/docs/md/assets.md
+    quiz:
+      questions:
+      - q: A job needs a capability no resource on the board offers. What does `aoex wlph plan` do?
+        choices: [it fails with an error, it lists the job as not placed with the reason, it places the job on the resource with the most free hours]
+        answer: 1
+        explain: Every unplaced job comes back with its reason; the plan never hides work that does not fit.
+        source: wlph/docs/md/processing.md#6
+      - q: What does `aoex wlph plan` change on the board?
+        choices: [nothing, it fixes every placed job, it removes the jobs it could not place]
+        answer: 0
+        explain: The plan is computed from the board and answered; only place work and commit plan fix a job.
+        source: wlph/docs/md/processing.md#6
+      - q: What does `aoex wlph commit plan --dry-run true` do?
+        choices: [it commits the plan and reports it, it reports the work orders it would commit and changes nothing, it deletes the committed places]
+        answer: 1
+        explain: A dry run reports what would be committed; no work order gets a date and no event is raised.
+        source: wlph/docs/md/commands.md

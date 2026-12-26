@@ -30,12 +30,16 @@ modules:
       setup:
       - mkdir -p ${LAB}/chains
       tasks:
-      - aoex pkgm add chain-store --chain-store ${LAB}/chains --chain-family pkgm
-      - aoex pkgm list chain-stores --chain-family pkgm
+      - aoex pkmg add chain-store --chain-store ${LAB}/chains --chain-family pkmg
+      - aoex pkmg list chain-stores --chain-family pkmg
+      hints:
+      - "`aoex pkmg add chain-store --chain-store ${LAB}/chains --chain-family pkmg` registers the directory"
+      - "the list shows the stores of one chain family"
       check:
         command: aoex pkgm list chain-stores --chain-family pkgm
         expect-output: chains
         proves: the store is registered for the family and the GUI's chain discovery will scan it
+        fail: "pkmg lists no chain stores — add ${LAB}/chains first"
   - id: ao223-object-tape
     title: Chains on object stores and on tape
     kind: reading
@@ -76,10 +80,19 @@ modules:
       setup:
       - the chain of ao124-backup-delta in ${LAB}/chain
       tasks:
-      - aoex pkgm synthesize --source ${LAB}/chain --synthesize-when force
+      - aoex pkmg synthesize --source ${LAB}/chain --synthesize-when force
+      hints:
+      - "`--synthesize-when force` synthesizes even when the policy would wait"
+      - "the synthesized chain must stay restorable — that is what the check proves"
       check:
         command: aoex pkcm verify --source ${LAB}/chain --restorable true
         proves: the chain, with its new synthetic full as the head, is complete for a restore
+        fail: "the chain is not restorable after the synthesis — check it with `aoex pkmg check chain`"
+      parts:
+      - command: aoex pkmg check chain --source ${LAB}/chain
+        proves: the synthesized chain is a chain
+        task: 1
+        fail: "task 1 is not done yet: `aoex pkmg check chain --source ${LAB}/chain` fails"
   - id: ao223-package-structure
     title: Inside a package — package-meta, containers, files-cud, files-location
     kind: reading

@@ -48,7 +48,7 @@ modules:
     objectives:
     - Explain the split — wfen decides WHAT runs and in which order, wlen decides WHERE a unit of work runs and with what
     - "Explain that a step with `runner: ssh | slurm | htcondor` is handed to wlen, which places it on that backend"
-    - Name the two modes of each engine — tiny (open source, one node, capped) and enterprise
+    - Name the two modes of each engine — tiny (open source, one node, capped) and enterprise (closed source)
     sources:
     - wfen/README.md
     - wlen/README.md

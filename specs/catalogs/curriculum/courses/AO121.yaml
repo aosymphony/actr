@@ -87,10 +87,14 @@ modules:
       - In the prot GUI open the example group and start demo-ba-re-vf-1
       - Follow the run in the runs table; open the child runs backup-full, backup-delta, restore and verify-restore
       - aoex wfen history list --limit 5
+      hints:
+      - "the demo runs in the prot GUI's example group; start demo-ba-re-vf-1 and wait for its four child runs"
+      - "`aoex wfen history list --limit 20` shows the demo's runs once the workflow daemon recorded them"
       check:
         command: aoex wfen history list --limit 20
         expect-output: demo-ba-re-vf-1
         proves: the demo ran through the workflow engine and its run is in the engine's history
+        fail: "the run history cannot be read — is the workflow daemon running (`aoex wfen daemons`)?"
 - id: ao121-m3
   title: Reading what AO holds
   lessons:

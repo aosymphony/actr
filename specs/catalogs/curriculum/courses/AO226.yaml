@@ -30,9 +30,13 @@ modules:
       tasks:
       - aoex disc layer list
       - aoex disc engine list
+      hints:
+      - "`aoex disc layer list` and `disc engine list` show what discovery knows"
+      - "an empty list passes; an error means disc is not installed"
       check:
         command: aoex disc engine list
         proves: the discovery engines of this installation are known
+        fail: "disc cannot list its engines — is the disc family installed?"
   - id: ao226-fs-walk
     title: A parallel filesystem walk into the asset store
     kind: lab
@@ -51,9 +55,13 @@ modules:
       - aoex disc discover fs walk run --path ${LAB}/src --output-file ${LAB}/walk.json
       - aoex disc asset list
       - aoex disc export estate --output-file ${LAB}/estate.yaml
+      hints:
+      - "walk ${LAB}/src with `aoex disc discover fs walk run --path ${LAB}/src`"
+      - "the assets the walk found are listed by `aoex disc asset list`"
       check:
         command: aoex disc asset list
         proves: the walk's assets are in disc's asset store
+        fail: "disc lists no assets — run the walk over ${LAB}/src first"
   - id: ao226-exports
     title: Exports — estate manifest, asset graph, CMDB plan
     kind: reading

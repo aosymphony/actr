@@ -87,7 +87,7 @@ modules:
     - ao/docs/md/estate-concept.md#2
     - ao/docs/md/estate-concept.md#5
   - id: ao101-editions
-    title: Editions — Community, Standard, Professional, Enterprise
+    title: Open source and the closed source editions — Standard, Advanced, Enterprise
     kind: video
     minutes: 8
     families: [ao, wfen, wlen]
@@ -95,7 +95,7 @@ modules:
     objectives:
     - Explain that an edition is a named bundle of entitlements over one codebase — no per-edition builds
     - Name the three axes — scale, breadth, governance — and what each edition adds
-    - Explain why the tiny modes of wfen and wlen are community software and what the enterprise modes add
+    - Explain why the tiny modes of wfen and wlen are open source and what the closed source modes add
     sources:
     - ao/docs/md/editions.md#1
     - wfen/README.md#two-modes-tiny--enterprise
@@ -120,11 +120,20 @@ modules:
       - an installed AO estate and a shell with `aoex` on PATH
       tasks:
       - aoex plugin list
-      - aoex plugin path pkgm
-      - aoex pkgm pack --help
+      - aoex plugin path pkmg
+      - aoex pkmg pack --help
+      hints:
+      - "`aoex plugin list` names every installed family; pkmg must be among them"
+      - "`aoex plugin path pkmg` prints the path of the pkmg binary — a failure means pkmg is not installed: `aoex install pkmg`"
       check:
-        command: aoex plugin path pkgm
-        proves: the executor finds the pkgm family's binary — the CLI path into the estate works
+        command: aoex plugin path pkmg
+        proves: the executor finds the pkmg family's binary — the CLI path into the estate works
+        fail: "pkmg is not found by aoex — is it installed and is aoex on PATH?"
+      parts:
+      - command: aoex plugin list
+        proves: the installed families are listed
+        task: 1
+        fail: "task 1 is not done yet: `aoex plugin list` fails"
   - id: ao101-gui-first-look
     title: The GUI — one shell for every family
     kind: video
@@ -186,9 +195,9 @@ modules:
         source: ao/docs/md/editions.md#1
       - q: The tiny modes of wfen and wlen are …
         choices:
-        - a time-limited trial of the enterprise modes
-        - community software, free, and a permanent answer for sites that never outgrow them
+        - a time-limited trial of the closed source modes
+        - open source, free, and a permanent answer for sites that never outgrow them
         - only available in the Enterprise edition
         answer: 1
-        explain: The tiny engines are ruled pure community; the commercial line is integration with the scheduler a site already runs.
+        explain: The tiny engines are ruled pure open source; the commercial line is integration with the scheduler a site already runs.
         source: ao/docs/md/editions.md#1

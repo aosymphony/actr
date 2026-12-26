@@ -7,7 +7,7 @@ prerequisites: [AO123, AO222]
 summary: >-
   Designing work for wfen: writing and validating a card, composing
   sub-workflows, the step rules and data between steps, the graph editor,
-  Petri nets and event rulebooks in the enterprise mode, the scheduler's own
+  Petri nets and event rulebooks (closed source), the scheduler's own
   objects (calendars, timeframes, triggers, resources, SLAs), foreign
   automation products as runners (SAP among them), and the REST API.
 modules:
@@ -32,9 +32,31 @@ modules:
       tasks:
       - Write ${LAB}/hello.yaml — a card with a variable NAME and two steps, the second depending on the first
       - aoex wfen check --file ${LAB}/hello.yaml
+      solve:
+      - |-
+        cat > ${LAB}/hello.yaml <<'EOF'
+        name: hello
+        description: two steps, the second after the first
+        runner: shell
+        variables:
+          NAME: 'world'
+        tasks:
+        - name: greet
+          command: echo "hello ${NAME}"
+        - name: done
+          command: echo "done ${NAME}"
+        edges:
+        - from: greet
+          to: done
+        EOF
+      - "aoex wfen check --file ${LAB}/hello.yaml"
+      hints:
+      - "a card has a name, variables and tasks; a second task depends on the first through `edges:`"
+      - "`aoex wfen check --file ${LAB}/hello.yaml` names the line of an error"
       check:
         command: aoex wfen check --file ${LAB}/hello.yaml
         proves: the card is structurally valid for the card engine — it would run as written
+        fail: "the card does not check — read the error `aoex wfen check` names and fix that line"
   - id: ao321-step-rules
     title: Step rules, data between steps, dynamic mapping
     kind: reading
@@ -62,7 +84,7 @@ modules:
     - guip/README.md
     - wfgr/README.md
 - id: ao321-m2
-  title: The enterprise engine
+  title: The closed source engine
   lessons:
   - id: ao321-petri
     title: Petri nets — places, tokens, inhibitor and read arcs
@@ -94,9 +116,13 @@ modules:
       - aoex wfen timeframe list
       - aoex wfen trigger list
       - aoex wfen resource list
+      hints:
+      - "calendars, timeframes, triggers and resources are listed by `aoex wfen <object> list`"
+      - "the scheduler objects exist in both modes, standalone and cluster"
       check:
         command: aoex wfen calendar list
         proves: the scheduler's calendars are defined and their next days computed
+        fail: "wfen cannot list its calendars — is the workflow daemon running?"
   - id: ao321-rulebooks
     title: Event rulebooks as standing nets
     kind: reading
@@ -144,7 +170,7 @@ modules:
       - q: Which mode of wfen runs Petri nets, event sources and rulebooks?
         choices: [tiny, enterprise, both]
         answer: 1
-        explain: The tiny mode takes DAG workflows within its caps; Petri nets are enterprise.
+        explain: The tiny mode takes DAG workflows within its caps; Petri nets are closed source (mode enterprise).
         source: ao/docs/md/editions.md#1
       - q: How does wfen run a step on an SAP system?
         choices: [it does not, "`runner: sap` runs `aoex sapi step` through sapi", through a shell script]

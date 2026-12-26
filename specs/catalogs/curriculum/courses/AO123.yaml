@@ -32,9 +32,13 @@ modules:
       - aoex wfen history show <run-id>
       - aoex wfen history logs <run-id>
       - aoex wfen history report <run-id> --out ${LAB}/report.md
+      hints:
+      - "take a run id from `aoex wfen history list --limit 10`"
+      - "`--out ${LAB}/report.md` writes the run's report into the lab directory"
       check:
         command: aoex wfen history list --limit 10
         proves: the operator reads the engine's run history
+        fail: "the run history cannot be read — has any command run on this estate yet?"
   - id: ao123-child-runs
     title: Child runs — sub-workflows with their own record
     kind: reading
@@ -93,10 +97,23 @@ modules:
       - aoex wfen schedule list
       - aoex wfen calendar list
       - aoex wfen sla list
+      hints:
+      - "schedules, calendars and SLAs are workflow engine objects: `aoex wfen schedule list`, `calendar list`, `sla list`"
+      - "an empty list passes; an error means wfen is not installed or its daemon is down"
       check:
         command: aoex wfen schedule list
         expect-output: synthesize
-        proves: the scheduler holds pkgm's own nightly synthesize schedule, as its card declares
+        proves: the scheduler holds pkmg's own nightly synthesize schedule, as its card declares
+        fail: "wfen cannot list its schedules — is the workflow daemon running (`aoex wfen daemons`)?"
+      parts:
+      - command: aoex wfen calendar list
+        proves: the calendars are listed
+        task: 2
+        fail: "task 2 is not done yet: `aoex wfen calendar list` fails"
+      - command: aoex wfen sla list
+        proves: the SLAs are listed
+        task: 3
+        fail: "task 3 is not done yet: `aoex wfen sla list` fails"
   - id: ao123-queues
     title: Queues and the engines that serve them
     kind: lab
@@ -114,9 +131,13 @@ modules:
       tasks:
       - aoex wfen queue list
       - aoex wfen daemons
+      hints:
+      - "`aoex wfen daemons` shows the workflow daemons and their state"
+      - "a daemon that is not running is started with the estate's service manager, not by the lab"
       check:
         command: aoex wfen daemons
         proves: the operator sees which workflow engines serve the queues
+        fail: "the workflow daemons cannot be listed — is wfen installed?"
 - id: ao123-m3
   title: The workload engine and the alerts
   lessons:
@@ -138,9 +159,15 @@ modules:
       tasks:
       - aoex wlen cluster history
       - aoex wlen job status --job <job-id>
+      solve:
+      - "aoex wlen cluster history"
+      hints:
+      - "`aoex wlen cluster history` shows the workload engine's placements"
+      - "take a job id from the history for `aoex wlen job status --job <job-id>`"
       check:
         command: aoex wlen cluster history
         proves: the operator reads the workload engine's job records
+        fail: "wlen answers no cluster history — is the workload engine installed with ao?"
   - id: ao123-alerts
     title: Alerts and notifications from the engines
     kind: reading
