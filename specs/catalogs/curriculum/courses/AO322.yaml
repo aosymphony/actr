@@ -102,8 +102,8 @@ modules:
     families: [wlfd]
     status: planned
     planned: >-
-      wlfd (workload federation) is declared PLANNED in REPOS.toml; its
-      commands are not built beyond the first surface.
+      The lesson is not written yet. The commands of wlfd are there
+      (wlfd/README.md).
     objectives:
     - Federate workload across sites
     sources:

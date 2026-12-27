@@ -13,6 +13,8 @@ topic: results
 |---|---|---|
 | `build video <lesson>` | **the video lesson** (MP4), **its narration** (SRT) and **its poster** (PNG) | `$AO_DATA/actr/video/<lesson>/` |
 | `outline curriculum <course> --out FILE` | **the course outline** (Markdown) | `--out` |
+| `outline trainer <course> --out FILE` | **the trainer guide** (Markdown) | `--out` |
+| `outline slides <course> --out FILE` | **the slide deck** (Markdown) | `--out` |
 
 - They are declared in `specs/run/results.yaml` and folded into the cards' `results:`.
 - A document command given no `--out` prints it: no result is recorded.
@@ -22,6 +24,8 @@ topic: results
 
 - **check** — the gate: errors exit 1, warnings are listed.
 - **check lab** — a lab graded: pass exits 0, fail 1.
+- **test lab** — a lab proved: pass, weak, manual or fail; only fail exits 1.
+- **grade quiz** — a quiz graded: pass exits 0, fail 1.
 
 ## Events
 

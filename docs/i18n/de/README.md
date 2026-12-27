@@ -1,5 +1,5 @@
 ---
-translated_from: {source: ../README.md, sha256: 948cdf39ed278ac7debe0e40ad5ffe1a1f4060e41b41239a21f32011b865096b, lang: de}
+translated_from: {source: ../README.md, sha256: 2426d1179b5d58fd05a797662897636423e0d4fa922e59032cb6297eb2c90dd4, lang: de}
 ---
 
 # actr — AO Academy, die AO-Kurse
@@ -37,8 +37,12 @@ Zielgruppen — gehört der Suite und ist mit ihr eingebaut.
 | `aoex actr outline curriculum <course> [--out FILE]` | einen Kurs als Dokument (Markdown): seine Module und Lektionen mit Lernzielen, Familien und Quellen, Aufbau, Aufgaben und Prüfung jedes Labs, die Fragen jedes Quiz — nie eine Antwort; geschrieben nach `--out`, sonst ausgegeben |
 | `aoex actr show lab <lab>` | ein Lab: sein Aufbau, seine Aufgaben und die Prüfung, die es bewertet |
 | `aoex actr check lab <lab> [--lab-dir DIR] [--aoex PATH] [--dry-run true]` | ein Lab BEWERTEN: sein Prüfkommando läuft mit `LAB` auf das Lab-Verzeichnis gesetzt (Vorgabe `$AO_DATA/actr/labs/<lab>`), das angegebene aoex zuerst im PATH; bestanden endet mit 0, nicht bestanden mit 1 |
+| `aoex actr setup lab <lab> [--lab-dir DIR] [--dry-run true]` | ein Lab auf dem eigenen Host des Operators VORBEREITEN: zuerst die Labs, auf denen es aufbaut, dann sein Aufbau; was nur ein Bestand geben kann, wird als Voraussetzung gelistet |
+| `aoex actr test lab <lab> \| --all true` | ein Lab von Anfang bis Ende in einem frischen Verzeichnis BEWEISEN: Die Prüfung schlägt vor der Lösung fehl und besteht danach |
+| `aoex actr grade quiz <quiz> [--answers a,c,…]` | ein Quiz an seiner Bestehensgrenze BEWERTEN, bei einer falschen Antwort die richtige und ihre Quelle |
+| `aoex actr outline trainer \| slides <course> [--out FILE]` | den Trainerleitfaden (Ablauf, Sprechpunkte, Lösungen, Antwortschlüssel) und den Foliensatz (nie eine Antwort) |
 | `aoex actr video plan <lesson>` | den Szenenplan des Skripts einer Videolektion (`specs/video/<lesson>.md`): Art jeder Szene, was sie zeigt, ihr Sprechertext, ihre Länge |
-| `aoex actr build video <lesson> \| --all-pilot true [--scenes N,…]` | das Video: MP4 (ein Kapitel pro Szene), SRT und Titelbild nach `$AO_DATA/actr/video/<lesson>/`, über die Pipeline der Suite (Werkzeuge: `$AO_HOME/config/acds/video.toml`) |
+| `aoex actr build video <lesson> \| --all-pilot true [--scenes N,…]` | das Video: MP4 (ein Kapitel pro Szene), SRT und Titelbild nach `$AO_DATA/actr/video/<lesson>/`, über den Video-Workflow der Suite (Werkzeuge: `$AO_HOME/config/acds/video.toml`) |
 | `aoex actr check [--fleet-root DIR]` | DIE PRÜFUNG: der Katalog gegen sich selbst und gegen die Flotte (die Checkouts mit `--fleet-root`, sonst `$AO_HOME`); Fehler enden mit 1 |
 | `aoex actr set \| get policy` | die Parameter-Richtlinien der Flotte (clap) |
 
@@ -58,7 +62,7 @@ eingebaute. Einzelheiten: [docs/md/commands.md](docs/md/commands.md).
 
 ## Status
 
-Gebaut: 17 Kurse (AO101 … AO324, 136 Lektionen; 5 geplant, wo die Funktion eine dokumentierte Lücke ist), ihre Labs mit Prüfungen und Quizzen, drei Pilot-Videoskripte (ao101-principle, ao102-prot-intro, ao102-chains-and-packages); `actr-lib`, `aoex actr`, Man-Pages, das Dokument-Kommando (`outline curriculum`) und seine Ergebnisse, das Beispiel `actr-customer-training`; die Spezifikation der CLI-Oberfläche, atomare Karten und zwei CLI-Szenarien. **Noch nicht:** die Skripte der anderen Videolektionen. Anleitungen: [Übersicht](docs/md/overview.md) ·
+Gebaut: 19 Kurse (AO101 … AO324, 151 Lektionen; 5 geplant, wo die Funktion eine dokumentierte Lücke ist), ihre Labs mit Prüfungen und Quizzen, ein Videoskript für jede fertige Videolektion (29); `actr-lib`, `aoex actr`, Man-Pages, die Dokument-Kommandos (`outline curriculum | trainer | slides`) und ihre Ergebnisse, jedes Lab vorbereitet (`setup lab`), bewiesen (`test lab`) und von seinen Prüfungen mit Hinweisen bewertet, jedes Quiz bewertet (`grade quiz`), das Beispiel `actr-customer-training`; die Spezifikation der CLI-Oberfläche, atomare Karten und die CLI-Szenarien. Ein Skript ist die Quelle seines Videos; die Videos selbst werden mit `aoex actr build video --all-pilot true` gebaut und nicht mit der Familie ausgeliefert. **Noch nicht:** eine Lab-Umgebung je Lernendem. Anleitungen: [Übersicht](docs/md/overview.md) ·
 [Architektur](docs/md/architecture.md) · [Kommandos](docs/md/commands.md) ·
 [Konfiguration](docs/md/configs.md) · [Curriculum](docs/md/curriculum.md) ·
 der [Autorenleitfaden](../acds/docs/md/authoring-guide.md) der Suite.

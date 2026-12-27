@@ -21,10 +21,13 @@ kind: architecture
   prerequisite or course another member owns (actr's AO101) is looked up in
   that member's catalogue in the fleet — the checkouts with `--fleet-root`,
   else the installation (`$AO_HOME/<member>/specs/catalogs`).
-- **Grading** (labs) is the suite's: a check command
+- **Preparing and proving** (labs) is the suite's: `setup lab` prepares a lab's
+  directory, the labs it builds on first; `test lab` runs setup, check,
+  solution and check again in a fresh directory.
+- **Grading** (labs, quizzes) is the suite's: a check command
   runs through `sh -c` with `LAB` set, the chosen aoex first on PATH, and
   passes on its expected exit status and output.
-- **Videos** are built by the suite's pipeline (piper, Playwright, ffmpeg) into `$AO_DATA/actr/video/<lesson>/`.
+- **Videos** are built by the suite's video workflow (piper, Playwright, ffmpeg) into `$AO_DATA/actr/video/<lesson>/`.
 - No family depends on actr at run time; actr reads the families' documents
   and CLI surface specs as data.
 

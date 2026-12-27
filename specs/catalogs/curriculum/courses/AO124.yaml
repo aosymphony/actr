@@ -218,8 +218,9 @@ modules:
     families: [prot, emit]
     status: planned
     planned: >-
-      `aoex prot restore vm` and `restore k8s` are refused today — there is
-      no emit writer for vm or k8s (prot/docs/md/commands.md, rst-rcv).
+      The lab is not written yet; it needs a hypervisor and a cluster to
+      restore into. The commands are there: `aoex prot restore vm` and
+      `aoex prot restore k8s` (prot/docs/md/commands.md).
     objectives:
     - Restore a VM's recovery point into a hypervisor and a namespace into a cluster
     sources:
