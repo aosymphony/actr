@@ -50,7 +50,7 @@ modules:
         command: aoex icsm stages
         expect-output: operate
         proves: the operator reads the lifecycle a service and a product move through
-        fail: "icsm does not answer — is the family installed (`aoex install --family icsm`)?"
+        fail: "icsm does not answer — is the family installed (`aoex icsm install`)?"
   - id: ao127-services
     title: The service catalogue — define, show, retire
     kind: reading

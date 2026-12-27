@@ -44,7 +44,7 @@ modules:
     families: [ao, aoex]
     prerequisites: [ao221-bootstrap]
     objectives:
-    - Install a family with `aoex install --family <family>` — it brings every family it requires, engines included
+    - Install a family with `aoex <family> install` — it brings every family it requires, engines included
     - Verify an installed family with `aoex verify --family <family>`
     - Read a family's install closure — require, require-wf, require-wl, require-indirect
     sources:
@@ -160,7 +160,7 @@ modules:
         answer: 1
         explain: Config, state and secrets are never in an account's home.
         source: ao/docs/md/deployment-layout.md#config-state-and-secrets--never-an-accounts-home
-      - q: "`aoex install --family prot` installs …"
+      - q: "`aoex prot install` installs …"
         choices:
         - only prot
         - prot and every family it requires, the engines included
