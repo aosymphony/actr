@@ -58,7 +58,7 @@ blocks:
 
 ```visual
 blocks:
-- {type: code, lines: [{text: "aoex install --family prot", at: 1}, {text: "aoex verify --family prot", at: 1}]}
+- {type: code, lines: [{text: "aoex prot install", at: 1}, {text: "aoex verify --family prot", at: 1}]}
 - {type: statement, text: "Install, then verify — every family the same way.", at: 2}
 ```
 
