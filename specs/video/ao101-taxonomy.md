@@ -11,23 +11,23 @@ ao/docs/md/substrates-and-products.md and ao/REPOS.toml. Each scene's `visual` b
 
 ## 1. slide: A fleet of families
 
-**Shows:** The title "Products, suites and substrates" and the line "every family is one of four classes".
+**Shows:** The title "Products, suites and substrates" and the line "every family is one of five classes".
 
-**Narration:** AO ships as a fleet of families: one family, one repository. Every family has one class, and the class tells you how to read it. There are four: a product, a suite, a substrate and a utility. Once you can read the class, you know whether you buy it, use it, or find it inside something else.
+**Narration:** AO ships as a fleet of families: one family, one repository. Every family has one class, and the class tells you how to read it. There are five: a product, a suite, a substrate, commons and a utility. Once you can read the class, you know whether you buy it, use it, or find it inside something else.
 
 ```visual
 layout: title
 title: "Products, suites and substrates"
 blocks:
-- {type: lead, text: "every family is one of four classes", at: 1}
-- {type: pills, items: ["product", "suite", "substrate", "utility"], at: 2}
+- {type: lead, text: "every family is one of five classes", at: 1}
+- {type: pills, items: ["product", "suite", "substrate", "commons", "utility"], at: 2}
 ```
 
-## 2. slide: The four classes
+## 2. slide: The five classes
 
-**Shows:** A table: product — adopted for its own sake; suite — a collection of products, nothing of its own; substrate — built into others; utility — used directly by a person.
+**Shows:** A table: product — adopted for its own sake; suite — a collection of products, nothing of its own; substrate — built into others; commons — code the families share; utility — used directly by a person.
 
-**Narration:** A product is adopted for its own sake: protect, migrate, the workflow engine. A suite is a collection of products; its commands are its members' commands, and it keeps no records of its own. A substrate is built into others and never adopted for itself. A utility is used directly by a person, and no other family needs it to run.
+**Narration:** A product is adopted for its own sake: protect, migrate, the workflow engine. A suite is a collection of products; its commands are its members' commands, and it keeps no records of its own. A substrate is built into others and never adopted for itself. Commons is the code the families share: it is compiled into them, and nobody installs it. A utility is used directly by a person, and no other family needs it to run.
 
 ```visual
 blocks:
@@ -36,8 +36,9 @@ blocks:
   rows:
   - {cells: ["product", "adopted for its own sake", "prot · migr · wfen"], at: 1}
   - {cells: ["suite", "a collection of products, nothing of its own", "eams · icts · acds"], at: 2}
-  - {cells: ["substrate", "built into others", "pkgm · crwl · onto"], at: 3}
-  - {cells: ["utility", "used directly by a person", "parq · util · stnd"], at: 4}
+  - {cells: ["substrate", "built into others", "pkgm · crwl · cfgs"], at: 3}
+  - {cells: ["commons", "code the families share, compiled in", "base · fndn · lang"], at: 4}
+  - {cells: ["utility", "used directly by a person", "parq · util · stnd"], at: 5}
 ```
 
 ## 3. slide: Six kinds of substrate
@@ -79,15 +80,15 @@ blocks:
 
 ## 5. slide: What to remember
 
-**Shows:** Three lines: "four classes"; "six substrate kinds"; "the classification line tells you how to read a family".
+**Shows:** Three lines: "five classes"; "six substrate kinds"; "the classification line tells you how to read a family".
 
-**Narration:** To remember: four classes — product, suite, substrate, utility. Six kinds of substrate. And the classification line at the top of every README tells you how to read the family. Next: the editions.
+**Narration:** To remember: five classes — product, suite, substrate, commons, utility. Six kinds of substrate. And the classification line at the top of every README tells you how to read the family. Next: the editions.
 
 ```visual
 blocks:
 - type: bullets
   items:
-  - {text: "four classes: product · suite · substrate · utility", at: 2}
+  - {text: "five classes: product · suite · substrate · commons · utility", at: 2}
   - {text: "six substrate kinds", at: 3}
   - {text: "the classification line says how to read a family", at: 4}
 ```

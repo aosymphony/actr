@@ -63,7 +63,7 @@ modules:
     families: [ao]
     prerequisites: [ao101-families]
     objectives:
-    - Tell a product (adopted for its own sake), a suite (an umbrella of member products, no records of its own) and a substrate (built into others) apart
+    - Tell a product (adopted for its own sake), a suite (an umbrella of member products, no records of its own), a substrate (built into others) and commons (code the families share, compiled into them) apart
     - Name the six substrate kinds — library, service, operation, model, platform, tool — with one example each
     - Read a family's classification line, for example "substrate · operation of pkgm"
     sources:
@@ -154,7 +154,7 @@ modules:
     families: [ao, aoex, wfen, wlen]
     prerequisites: [ao101-principle, ao101-editions, ao101-cli-first-look]
     objectives:
-    - Confirm the vocabulary of the course — activity, parameter, policy, family, product, suite, substrate, estate, edition
+    - Confirm the vocabulary of the course — activity, parameter, policy, family, product, suite, substrate, commons, estate, edition
     sources:
     - ao/docs/md/substrates-and-products.md
     quiz:
