@@ -132,7 +132,7 @@ modules:
     - cfgs/README.md
     - prvd/README.md
     - stnd/README.md
-    - docs/README.md
+    - docu/README.md
   - id: ao103-quiz
     title: The product families — check yourself
     kind: quiz
