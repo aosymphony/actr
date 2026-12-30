@@ -78,16 +78,16 @@ modules:
     sources:
     - mftr/README.md
     - mftr/docs/md/why-we-win.md#4
-  - id: ao103-dmsp
-    title: Document management (dmsp)
+  - id: ao103-docp
+    title: Document management (docp)
     kind: reading
     minutes: 8
-    families: [dmsp]
+    families: [docp]
     objectives:
     - Explain libraries, document types, documents and their immutable versions, check-out and check-in
     - Explain the hash-chained audit trail and the full-text search trimmed by read rights
     sources:
-    - dmsp/README.md
+    - docp/README.md
 - id: ao103-m3
   title: The suites
   lessons:
@@ -121,12 +121,12 @@ modules:
     title: Accounts, configuration, providers, standards, documentation
     kind: video
     minutes: 12
-    families: [usrm, cfgs, prvd, stnd, docs]
+    families: [usrm, cfgs, prvd, stnd, docu]
     objectives:
     - Explain the account plane (the user family) — users with roles, MFA, service accounts, sessions — and segregation of duties
     - Explain cfgs — every family's settings changed by the same rules in the GUI and on the command line
     - Explain providers (prvd) — one outside system declared beside the code in each family that serves it
-    - Explain stnd — the standards catalogue families reference by requirement id — and docs, the documentation tooling
+    - Explain stnd — the standards catalogue families reference by requirement id — and docu, the documentation tooling
     sources:
     - usrm/README.md
     - cfgs/README.md

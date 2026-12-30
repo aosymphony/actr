@@ -11,7 +11,7 @@ the usrm, cfgs, prvd, stnd and docs READMEs. Each scene's `visual` block is what
 
 ## 1. slide: What every family shares
 
-**Shows:** The title "Shared services" and five pills: usrm, cfgs, prvd, stnd, docs.
+**Shows:** The title "Shared services" and five pills: usrm, cfgs, prvd, stnd, docu.
 
 **Narration:** Every AO family stands on the same shared services. Five matter from the first day: accounts, configuration, providers, standards and documentation. Each is a family of its own, and each works the same way for every product.
 
@@ -20,7 +20,7 @@ layout: title
 title: "Shared services"
 blocks:
 - {type: lead, text: "what every family stands on", at: 1}
-- {type: pills, items: ["usrm", "cfgs", "prvd", "stnd", "docs"], at: 2}
+- {type: pills, items: ["usrm", "cfgs", "prvd", "stnd", "docu"], at: 2}
 ```
 
 ## 2. slide: Accounts
@@ -57,14 +57,14 @@ blocks:
 
 **Shows:** Two columns: stnd — the catalogue of standards, referenced by requirement id; docs — the documentation tooling.
 
-**Narration:** The standards family is a catalogue of rules and standards, for example the European operational-resilience rules. Families reference a requirement by its id, so a feature can say which requirement it serves. The docs family is the tooling that turns every family's documents into readable and printable form.
+**Narration:** The standards family is a catalogue of rules and standards, for example the European operational-resilience rules. Families reference a requirement by its id, so a feature can say which requirement it serves. The docu family is the tooling that turns every family's documents into readable and printable form.
 
 ```visual
 blocks:
 - type: columns
   columns:
   - {head: "stnd", lines: ["a catalogue of standards", "referenced by requirement id"], at: 1}
-  - {head: "docs", lines: ["the documentation tooling"], at: 2}
+  - {head: "docu", lines: ["the documentation tooling"], at: 2}
 ```
 
 ## 5. term: Reading them

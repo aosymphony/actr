@@ -119,7 +119,7 @@ The applications beyond protection, one lesson each at introduction level: disco
 |---|---|---|---|---|
 | Monitoring (moni) and observability (obsv) (`ao103-monitor-observe`) | reading | 10 | moni, obsv |  |
 | Managed file transfer (mftr) (`ao103-mftr`) | reading | 8 | mftr |  |
-| Document management (dmsp) (`ao103-dmsp`) | reading | 8 | dmsp |  |
+| Document management (docp) (`ao103-docp`) | reading | 8 | docp |  |
 
 **The suites**
 
@@ -132,7 +132,7 @@ The applications beyond protection, one lesson each at introduction level: disco
 
 | lesson | kind | min | families | |
 |---|---|---|---|---|
-| Accounts, configuration, providers, standards, documentation (`ao103-shared-services`) | video | 12 | usrm, cfgs, prvd, stnd, docs |  |
+| Accounts, configuration, providers, standards, documentation (`ao103-shared-services`) | video | 12 | usrm, cfgs, prvd, stnd, docu |  |
 | The product families — check yourself (`ao103-quiz`) | quiz | 10 | disc, migr, wfen, wlen, moni, obsv, eamp |  |
 
 ## Operator
