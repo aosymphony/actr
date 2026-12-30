@@ -5,6 +5,7 @@
 name: grade quiz
 kind: atomic
 group: execute
+after_loss: repeatable
 description: |-
   Score a learner's answers to a quiz lesson
 runner: shell
