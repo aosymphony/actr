@@ -57,11 +57,11 @@ modules:
       - aoex verify --family stnd
       hints:
       - "`aoex verify --family stnd` checks an installed family against its manifest"
-      - "a family that is not installed is installed with `aoex install stnd`"
+      - "a family that is not installed is installed with `aoex stnd install`"
       check:
         command: aoex verify --family stnd
         proves: the family's installation matches what its install card declares
-        fail: "stnd does not verify — reinstall it with `aoex install stnd`"
+        fail: "stnd does not verify — reinstall it with `aoex stnd install`"
 - id: ao221-m2
   title: Daemons and configuration
   lessons:
