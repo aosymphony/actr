@@ -1,0 +1,15 @@
+# THE HAND-KEPT PART OF ACTR'S COMMAND EXAMPLES — read by op/ao scripts/build/gen-command-examples.py,
+# which writes specs/example/commands.yaml. Keys: values, results, titles, phrases, drop, exceptions, commands.
+family: actr
+values:
+  grade quiz id: 'ao124-quiz'
+  show curriculum id: 'AO124'
+  id: 'ao124-restore-verify'
+  lesson: 'ao102-prot-intro'
+results:
+  build video: 'The files `<lesson>.mp4`, its subtitles and its poster under `$AO_DATA/actr/video/<lesson>/`'
+  list curricula: 'One line per course: code, track, lessons, minutes, title, audience'
+  outline curriculum: 'The course as Markdown: modules and lessons with their objectives, labs and quizzes'
+  outline slides: 'The slides as Markdown, separated by `---`; never an answer of the quiz'
+  outline trainer: 'The guide as Markdown: agenda, talking points, the solution of every lab, the key of the quiz'
+  video plan: 'One entry per scene: its kind, what it shows and what is said'

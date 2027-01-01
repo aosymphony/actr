@@ -37,34 +37,34 @@ A scenario with cases names them; `exit` in the check column means only the exit
 |---|---|---|---|---|
 | `build video` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
 | `build video` | unit | `aoex-actr` `build_video_takes_one_lesson_or_the_pilot_set_never_both` | test | build video takes one lesson or the pilot set never both |
-| `check` | cli | `catalogue-check` | asserted | check proves a small catalogue's sources, anchors and lab commands against a fleet of checkouts and an installation, and names what a fleet lacks with exit 1. |
+| `check` | cli | `catalogue-check` | asserted | check proves a small catalogue's sources, anchors and lab commands against a fleet of checkouts and an installation, and names what a fleet lacks with exit 1. ([example](command-examples.md#actr-check)) |
 | `check` | unit | `actr-lib` `the_embedded_catalogue_parses_and_checks_clean_alone` | test | the embedded catalogue parses and checks clean alone |
 | `check` | unit | `actr-lib` `the_embedded_catalogue_checks_clean_against_the_fleet` | test | the embedded catalogue checks clean against the fleet |
-| `check lab` | cli | `lab-grading` | asserted | check lab passes and fails on the check command's result, with a stand-in aoex |
+| `check lab` | cli | `lab-grading` | asserted | check lab passes and fails on the check command's result, with a stand-in aoex ([example](command-examples.md#actr-check-lab)) |
 | `check lab` | unit | `aoex-actr` `check_lab_dry_run_runs_nothing_and_a_planned_lab_is_refused` | test | check lab dry run runs nothing and a planned lab is refused |
 | `check lab` | integration | `acds:lms-interchange` (lms-interchange) | exit | acds export course (cmi5, SCORM 2004), show lti-config, check launch on a sandbox fleet and a platform key made with openssl. |
 | `delete policy` | — | — | — | excluded by the test plan |
 | `get policy` | — | — | — | excluded by the test plan |
 | `grade quiz` | cli | `quiz-and-trainer` | asserted | grade quiz scores right and wrong answers |
 | `grade quiz` | unit | `aoex-actr` `grade_quiz_scores_the_answers_and_refuses_a_lesson_that_is_none` | test | grade quiz scores the answers and refuses a lesson that is none |
-| `list curricula` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
+| `list curricula` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans ([example](command-examples.md#actr-list-curricula)) |
 | `list curricula` | unit | `aoex-actr` `list_curricula_filters_by_known_levels_and_refuses_an_unknown_one` | test | list curricula filters by known levels and refuses an unknown one |
-| `outline curriculum` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
+| `outline curriculum` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans ([example](command-examples.md#actr-outline-curriculum)) |
 | `outline curriculum` | unit | `aoex-actr` `outline_curriculum_writes_the_course_document_and_never_an_answer` | test | outline curriculum writes the course document and never an answer |
-| `outline slides` | cli | `quiz-and-trainer` | exit | grade quiz scores right and wrong answers |
+| `outline slides` | cli | `quiz-and-trainer` | exit | grade quiz scores right and wrong answers ([example](command-examples.md#actr-outline-slides)) |
 | `outline slides` | unit | `aoex-actr` `outline_slides_writes_a_deck_without_an_answer` | test | outline slides writes a deck without an answer |
-| `outline trainer` | cli | `quiz-and-trainer` | exit | grade quiz scores right and wrong answers |
+| `outline trainer` | cli | `quiz-and-trainer` | exit | grade quiz scores right and wrong answers ([example](command-examples.md#actr-outline-trainer)) |
 | `outline trainer` | unit | `aoex-actr` `outline_trainer_writes_the_guide_with_the_answers` | test | outline trainer writes the guide with the answers |
 | `set policy` | — | — | — | excluded by the test plan |
-| `setup lab` | cli | `lab-setup-and-test` | asserted | setup lab prepares the earlier labs and test lab proves a lab (its check fails before the solution and passes after), with a stand-in aoex. |
+| `setup lab` | cli | `lab-setup-and-test` | asserted | setup lab prepares the earlier labs and test lab proves a lab (its check fails before the solution and passes after), with a stand-in aoex. ([example](command-examples.md#actr-setup-lab)) |
 | `setup lab` | unit | `aoex-actr` `setup_lab_dry_run_lists_the_earlier_labs_and_makes_nothing` | test | setup lab dry run lists the earlier labs and makes nothing |
-| `show curriculum` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
+| `show curriculum` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans ([example](command-examples.md#actr-show-curriculum)) |
 | `show curriculum` | unit | `aoex-actr` `show_curriculum_takes_a_course_or_a_lesson_and_refuses_an_unknown_id` | test | show curriculum takes a course or a lesson and refuses an unknown id |
-| `show lab` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
+| `show lab` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans ([example](command-examples.md#actr-show-lab)) |
 | `show lab` | unit | `aoex-actr` `show_lab_shows_a_lab_and_refuses_a_lesson_that_is_none` | test | show lab shows a lab and refuses a lesson that is none |
-| `test lab` | cli | `lab-setup-and-test` | asserted | setup lab prepares the earlier labs and test lab proves a lab (its check fails before the solution and passes after), with a stand-in aoex. |
+| `test lab` | cli | `lab-setup-and-test` | asserted | setup lab prepares the earlier labs and test lab proves a lab (its check fails before the solution and passes after), with a stand-in aoex. ([example](command-examples.md#actr-test-lab)) |
 | `test lab` | unit | `aoex-actr` `test_lab_takes_one_lab_or_all_and_a_dry_run_runs_nothing` | test | test lab takes one lab or all and a dry run runs nothing |
-| `video plan` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
+| `video plan` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans ([example](command-examples.md#actr-video-plan)) |
 | `video plan` | unit | `aoex-actr` `video_plan_reads_the_scenes_of_a_script_and_refuses_a_lesson_without_one` | test | video plan reads the scenes of a script and refuses a lesson without one |
 
 ## 3. Not tested yet
