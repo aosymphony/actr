@@ -58,9 +58,9 @@ A scenario with cases names them; `exit` in the check column means only the exit
 | `set policy` | — | — | — | excluded by the test plan |
 | `setup lab` | cli | `lab-setup-and-test` | asserted | setup lab prepares the earlier labs and test lab proves a lab (its check fails before the solution and passes after), with a stand-in aoex. ([example](command-examples.md#actr-setup-lab)) |
 | `setup lab` | unit | `aoex-actr` `setup_lab_dry_run_lists_the_earlier_labs_and_makes_nothing` | test | setup lab dry run lists the earlier labs and makes nothing |
-| `show curriculum` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
+| `show curriculum` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans ([example](command-examples.md#actr-show-curriculum)) |
 | `show curriculum` | unit | `aoex-actr` `show_curriculum_takes_a_course_or_a_lesson_and_refuses_an_unknown_id` | test | show curriculum takes a course or a lesson and refuses an unknown id |
-| `show lab` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans |
+| `show lab` | cli | `curriculum-and-videos` | asserted | the compiled-in curriculum lists, shows and plans ([example](command-examples.md#actr-show-lab)) |
 | `show lab` | unit | `aoex-actr` `show_lab_shows_a_lab_and_refuses_a_lesson_that_is_none` | test | show lab shows a lab and refuses a lesson that is none |
 | `test lab` | cli | `lab-setup-and-test` | asserted | setup lab prepares the earlier labs and test lab proves a lab (its check fails before the solution and passes after), with a stand-in aoex. ([example](command-examples.md#actr-test-lab)) |
 | `test lab` | unit | `aoex-actr` `test_lab_takes_one_lab_or_all_and_a_dry_run_runs_nothing` | test | test lab takes one lab or all and a dry run runs nothing |
