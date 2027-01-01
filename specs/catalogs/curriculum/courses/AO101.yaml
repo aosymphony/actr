@@ -124,7 +124,7 @@ modules:
       - aoex pkgm pack --help
       hints:
       - "`aoex plugin list` names every installed family; pkgm must be among them"
-      - "`aoex plugin path pkgm` prints the path of the pkgm binary — a failure means pkgm is not installed: `aoex install pkgm`"
+      - "`aoex plugin path pkgm` prints the path of the pkgm binary — a failure means pkgm is not installed: `aoex pkgm install`"
       check:
         command: aoex plugin path pkgm
         proves: the executor finds the pkgm family's binary — the CLI path into the estate works
