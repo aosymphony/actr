@@ -300,7 +300,7 @@ Shows: `--aoex`, `--lab-dir`, `--output json`. Tested in [`lab-setup-and-test`](
 **See what would happen, and change nothing**
 
 ```sh
-aoex actr setup lab ao124-backup-delta --lab-dir /srv/demo/dry --dry-run
+aoex actr setup lab ao124-backup-delta --lab-dir /srv/demo/dry --dry-run true
 ```
 
 Shows: `--dry-run true`. Result: What it would do; nothing is changed. Tested in [`lab-setup-and-test`](../../specs/test/cli/wf/lab-setup-and-test.yaml).
